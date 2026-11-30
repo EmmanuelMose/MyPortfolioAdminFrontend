@@ -136,20 +136,57 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
+  width: 96px;
+  height: 96px;
   border-radius: 10px;
   background: linear-gradient(135deg, rgba(66, 230, 66, 0.1), rgba(66, 155, 66, 0.05));
   border: 1px solid rgba(66, 230, 66, 0.2);
   color: #42e642;
   flex-shrink: 0;
   overflow: hidden;
+  position: relative;
 }
 
 .cert-card-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.cert-pdf-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cert-pdf-thumb iframe {
+  width: 200%;
+  height: 200%;
+  border: none;
+  transform: scale(0.5);
+  transform-origin: top left;
+  pointer-events: none;
+  background: #ffffff;
+}
+
+.cert-pdf-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #ff3b3b;
+  color: #ffffff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .cert-card-main {
@@ -204,6 +241,39 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+}
+
+.cert-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  line-height: 1;
+  background: #141414;
+  border: 1px solid #2c2c2c;
+  color: #cfcfcf;
+  text-decoration: none;
+}
+
+.cert-link:hover {
+  background: #1f1f1f;
+  border-color: #4a4a4a;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08);
 }
 
 .cert-card-actions {
@@ -266,40 +336,6 @@
   background: rgba(66, 230, 66, 0.05);
 }
 
-.cert-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-  margin-bottom: 1rem;
-}
-
-.cert-field label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #b8b8b8;
-  text-align: left;
-}
-
-.cert-field input {
-  width: 100%;
-  padding: 0.6rem 0.85rem;
-  border-radius: 9px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.cert-field input:focus {
-  border-color: #42e642;
-  background: #101010;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
-}
-
 .cert-confirm-overlay {
   position: fixed;
   inset: 0;
@@ -359,8 +395,7 @@
 }
 
 .cert-confirm-cancel,
-.cert-confirm-delete,
-.cert-confirm-approve {
+.cert-confirm-delete {
   padding: 0.55rem 1.1rem;
   border-radius: 8px;
   font-size: 0.8rem;
@@ -380,25 +415,6 @@
 .cert-confirm-cancel:hover {
   background: #1a1a1a;
   color: #ffffff;
-}
-
-.cert-confirm-approve {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: linear-gradient(135deg, #42e642, #429b42);
-  color: #000000;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
-}
-
-.cert-confirm-approve:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
-}
-
-.cert-confirm-approve:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .cert-confirm-delete {
@@ -421,7 +437,7 @@
     padding: 1rem;
   }
   .cert-card-main {
-    flex-basis: calc(100% - 88px);
+    flex-basis: calc(100% - 108px);
   }
   .cert-card-actions {
     width: 100%;
@@ -437,10 +453,9 @@
   .cert-header h2 { font-size: 1.15rem; }
   .cert-subtitle { font-size: 0.76rem; }
   .cert-card-main { flex-basis: 100%; }
-  .cert-card-thumb { width: 100%; height: 150px; }
+  .cert-card-thumb { width: 100%; height: 160px; }
   .cert-card-thumb img { object-fit: cover; }
   .cert-confirm-actions { flex-direction: column-reverse; }
   .cert-confirm-cancel,
-  .cert-confirm-delete,
-  .cert-confirm-approve { width: 100%; justify-content: center; }
+  .cert-confirm-delete { width: 100%; }
 }

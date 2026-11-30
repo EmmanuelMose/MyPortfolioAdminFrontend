@@ -38,6 +38,12 @@ const toFormData = (data: CertificationPayload): FormData => {
   return fd;
 };
 
+export const isPdfUrl = (url?: string | null): boolean => {
+  if (!url) return false;
+  const clean = url.split("?")[0].toLowerCase();
+  return clean.endsWith(".pdf");
+};
+
 export const listCertifications = async () => {
   const response = await axios.get(`${ApiDomain}/certifications`, { headers: authHeaders() });
   return response.data;
@@ -69,12 +75,5 @@ export const updateCertification = async (id: number, data: CertificationPayload
 
 export const deleteCertification = async (id: number) => {
   const response = await axios.delete(`${ApiDomain}/certifications/${id}`, { headers: authHeaders() });
-  return response.data;
-};
-
-export const requestCertificationDownload = async (id: number, requesterEmail: string) => {
-  const response = await axios.post(`${ApiDomain}/certifications/${id}/request-download`, {
-    requesterEmail,
-  });
   return response.data;
 };

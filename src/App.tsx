@@ -13,6 +13,8 @@ import HeroSkills from "./dashboad/AdminDashboard/hero-skills/HeroSkills";
 import SocialLinks from "./dashboad/AdminDashboard/social-links/SocialLinks";
 import Experience from "./dashboad/AdminDashboard/experience/Experience";
 import Projects from "./dashboad/AdminDashboard/projects/Projects";
+import Certifications from "./dashboad/AdminDashboard/certifications/Certifications";
+import DownloadRequests from "./dashboad/AdminDashboard/download-requests/DownloadRequests";
 import Admins from "./dashboad/AdminDashboard/admins/Admins";
 
 const ProtectedRoute = () => {
@@ -47,6 +49,8 @@ const routes = [
           { path: "social-links", element: <SocialLinks /> },
           { path: "experience", element: <Experience /> },
           { path: "projects", element: <Projects /> },
+          { path: "certifications", element: <Certifications /> },
+          { path: "download-requests", element: <DownloadRequests /> },
           {
             element: <RoleRoute roles={["super_admin"]} />,
             children: [

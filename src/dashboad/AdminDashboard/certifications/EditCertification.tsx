@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Save, X, Loader2, Upload, Award, Building2 } from "lucide-react";
 import {
   updateCertification,
+  isPdfUrl,
   type Certification,
   type CertificationPayload,
 } from "../../../Features/certifications/certifications";
@@ -31,9 +32,34 @@ const EditCertification = ({ certification, onCancel, onUpdated }: Props) => {
     imageUrl: certification.imageUrl || "",
     displayOrder: certification.displayOrder,
   });
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const existingUrl = certification.imageCloudinaryUrl || certification.imageUrl || "";
+  const existingIsPdf = isPdfUrl(existingUrl);
+
+  const handleFilePick = (f: File | null) => {
+    if (!f) {
+      setFile(null);
+      setFileName("");
+      return;
+    }
+    const allowed = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+      "image/svg+xml",
+    ];
+    if (!allowed.includes(f.type)) {
+      toast.error("File must be a PDF or an image");
+      return;
+    }
+    setFile(f);
+    setFileName(f.name);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +80,7 @@ const EditCertification = ({ certification, onCancel, onUpdated }: Props) => {
         description: form.description.trim() || null,
         imageUrl: form.imageUrl.trim() || null,
         displayOrder: form.displayOrder,
-        imageFile,
+        imageFile: file,
       };
       const response = await updateCertification(certification.id, payload);
       toast.success(response?.message || "Certification updated");
@@ -115,35 +141,42 @@ const EditCertification = ({ certification, onCancel, onUpdated }: Props) => {
           <input
             type="number"
             value={form.displayOrder}
-            onChange={(e) => setForm({ ...form, displayOrder: Math.max(0, Number(e.target.value)) })}
+            onChange={(e) =>
+              setForm({ ...form, displayOrder: Math.max(0, Number(e.target.value)) })
+            }
             min={0}
             disabled={saving}
           />
         </div>
 
         <div className="ec-field">
-          <label>External Image URL</label>
+          <label>External File URL</label>
           <input
             type="url"
             value={form.imageUrl}
             onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+            placeholder="https://example.com/file.pdf"
             disabled={saving}
           />
         </div>
 
-        <div className="ec-field">
-          <label>Replace Image</label>
+        <div className="ec-field ec-field-full">
+          <label>
+            Replace File (PDF or Image)
+            {existingUrl && (
+              <span className="ec-existing-note">
+                {" "}
+                — current: {existingIsPdf ? "PDF" : "Image"}
+              </span>
+            )}
+          </label>
           <label className="ec-file-input">
             <Upload size={14} />
-            <span>{fileName || "Choose new image..."}</span>
+            <span>{fileName || "Choose new PDF or image..."}</span>
             <input
               type="file"
-              accept="image/*"
-              onChange={(e) => {
-                const file = e.target.files?.[0] || null;
-                setImageFile(file);
-                setFileName(file?.name || "");
-              }}
+              accept="application/pdf,image/*"
+              onChange={(e) => handleFilePick(e.target.files?.[0] || null)}
               disabled={saving}
             />
           </label>

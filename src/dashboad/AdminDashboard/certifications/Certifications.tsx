@@ -1,10 +1,19 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Loader2, Award, Image as ImageIcon, Download } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  Award,
+  Image as ImageIcon,
+  FileText,
+  ExternalLink,
+} from "lucide-react";
 import {
   listCertifications,
   deleteCertification,
-  requestCertificationDownload,
+  isPdfUrl,
   type Certification,
 } from "../../../Features/certifications/certifications";
 import CreateCertification from "./CreateCertification";
@@ -22,8 +31,6 @@ const extractMessage = (err: any, fallback: string) => {
   return fallback;
 };
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 const Certifications = () => {
   const [items, setItems] = useState<Certification[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,10 +38,6 @@ const Certifications = () => {
   const [editTarget, setEditTarget] = useState<Certification | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Certification | null>(null);
   const [showAll, setShowAll] = useState(false);
-
-  const [requestTarget, setRequestTarget] = useState<Certification | null>(null);
-  const [requesterEmail, setRequesterEmail] = useState("");
-  const [requesting, setRequesting] = useState(false);
 
   const formRef = useRef<HTMLDivElement | null>(null);
 
@@ -95,28 +98,10 @@ const Certifications = () => {
     }
   };
 
-  const openRequest = (item: Certification) => {
-    setRequestTarget(item);
-    setRequesterEmail("");
-  };
-
-  const submitRequest = async () => {
-    if (!requestTarget) return;
-    const email = requesterEmail.trim().toLowerCase();
-    if (!email) return toast.error("Enter your email address");
-    if (!emailRegex.test(email)) return toast.error("Enter a valid email address");
-
-    setRequesting(true);
-    try {
-      const response = await requestCertificationDownload(requestTarget.id, email);
-      toast.success(response?.message || "Request submitted. Check your email.");
-      setRequestTarget(null);
-      setRequesterEmail("");
-    } catch (err: any) {
-      toast.error(extractMessage(err, "Failed to submit request"));
-    } finally {
-      setRequesting(false);
-    }
+  const openFile = (item: Certification) => {
+    const url = item.imageCloudinaryUrl || item.imageUrl;
+    if (!url) return toast.error("No file attached to this certification");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const visibleItems = showAll ? items : items.slice(0, INITIAL_VISIBLE);
@@ -128,7 +113,9 @@ const Certifications = () => {
       <div className="cert-header">
         <div className="cert-header-text">
           <h2>Certifications</h2>
-          <p className="cert-subtitle">Showcase credentials — manage, reorder, and share downloads</p>
+          <p className="cert-subtitle">
+            Manage credentials — upload as an image or a PDF document
+          </p>
         </div>
         {!formOpen && (
           <button className="cert-add-btn" onClick={openCreate}>
@@ -141,7 +128,11 @@ const Certifications = () => {
       <div ref={formRef} className="cert-form-anchor">
         {showCreate && <CreateCertification onCancel={closeForms} onCreated={handleSaved} />}
         {editTarget && (
-          <EditCertification certification={editTarget} onCancel={closeForms} onUpdated={handleSaved} />
+          <EditCertification
+            certification={editTarget}
+            onCancel={closeForms}
+            onUpdated={handleSaved}
+          />
         )}
       </div>
 
@@ -158,45 +149,60 @@ const Certifications = () => {
       ) : (
         <>
           <div className="cert-list">
-            {visibleItems.map((item) => (
-              <div className="cert-card" key={item.id}>
-                <div className="cert-card-thumb">
-                  {item.imageCloudinaryUrl || item.imageUrl ? (
-                    <img src={item.imageCloudinaryUrl || item.imageUrl || ""} alt={item.title} />
-                  ) : (
-                    <ImageIcon size={18} />
-                  )}
-                </div>
+            {visibleItems.map((item) => {
+              const fileUrl = item.imageCloudinaryUrl || item.imageUrl || "";
+              const isPdf = isPdfUrl(fileUrl);
+              const hasFile = !!fileUrl;
 
-                <div className="cert-card-main">
-                  <div className="cert-card-head">
-                    <h4>{item.title}</h4>
-                    <span className="cert-card-issuer">{item.issuer}</span>
+              return (
+                <div className="cert-card" key={item.id}>
+                  <div className="cert-card-thumb">
+                    {hasFile && !isPdf ? (
+                      <img src={fileUrl} alt={item.title} />
+                    ) : hasFile && isPdf ? (
+                      <FileText size={22} />
+                    ) : (
+                      <ImageIcon size={18} />
+                    )}
                   </div>
-                  {item.description && <p className="cert-card-desc">{item.description}</p>}
-                </div>
 
-                <div className="cert-card-actions">
-                  <button
-                    className="cert-action-btn"
-                    onClick={() => openRequest(item)}
-                    title="Request download"
-                  >
-                    <Download size={14} />
-                  </button>
-                  <button className="cert-action-btn" onClick={() => openEdit(item)} title="Edit">
-                    <Pencil size={14} />
-                  </button>
-                  <button
-                    className="cert-action-btn cert-action-danger"
-                    onClick={() => setConfirmDelete(item)}
-                    title="Delete"
-                  >
-                    <Trash2 size={14} />
-                  </button>
+                  <div className="cert-card-main">
+                    <div className="cert-card-head">
+                      <h4>{item.title}</h4>
+                      <span className="cert-card-issuer">{item.issuer}</span>
+                    </div>
+                    {item.description && <p className="cert-card-desc">{item.description}</p>}
+
+                    {hasFile && (
+                      <div className="cert-card-links">
+                        <button
+                          type="button"
+                          className="cert-link"
+                          onClick={() => openFile(item)}
+                          title={isPdf ? "Open PDF" : "View image"}
+                        >
+                          <ExternalLink size={13} />
+                          {isPdf ? "Open PDF" : "View Image"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="cert-card-actions">
+                    <button className="cert-action-btn" onClick={() => openEdit(item)} title="Edit">
+                      <Pencil size={14} />
+                    </button>
+                    <button
+                      className="cert-action-btn cert-action-danger"
+                      onClick={() => setConfirmDelete(item)}
+                      title="Delete"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {hasMore && (
@@ -207,39 +213,6 @@ const Certifications = () => {
             </div>
           )}
         </>
-      )}
-
-      {requestTarget && (
-        <div className="cert-confirm-overlay" onClick={() => setRequestTarget(null)}>
-          <div className="cert-confirm-card" onClick={(e) => e.stopPropagation()}>
-            <h4>Request download</h4>
-            <p>
-              Enter your email to request a download link for{" "}
-              <strong>{requestTarget.title}</strong>. An administrator will review and approve your
-              request.
-            </p>
-            <div className="cert-field">
-              <label>Your Email</label>
-              <input
-                type="email"
-                value={requesterEmail}
-                onChange={(e) => setRequesterEmail(e.target.value)}
-                placeholder="you@example.com"
-                disabled={requesting}
-                autoFocus
-              />
-            </div>
-            <div className="cert-confirm-actions">
-              <button className="cert-confirm-cancel" onClick={() => setRequestTarget(null)}>
-                Cancel
-              </button>
-              <button className="cert-confirm-approve" onClick={submitRequest} disabled={requesting}>
-                {requesting ? <Loader2 size={14} className="cert-spin" /> : <Download size={14} />}
-                Send Request
-              </button>
-            </div>
-          </div>
-        </div>
       )}
 
       {confirmDelete && (

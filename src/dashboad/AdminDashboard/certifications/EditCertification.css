@@ -75,6 +75,10 @@
   min-width: 0;
 }
 
+.ec-field-full {
+  grid-column: 1 / -1;
+}
+
 .ec-field label {
   font-size: 0.72rem;
   font-weight: 600;
@@ -85,6 +89,11 @@
 
 .ec-field:focus-within label {
   color: #42e642;
+}
+
+.ec-existing-note {
+  font-weight: 500;
+  color: #7a7a7a;
 }
 
 .ec-input-wrapper {
