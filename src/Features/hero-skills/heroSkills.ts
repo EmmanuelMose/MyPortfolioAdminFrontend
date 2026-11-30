@@ -46,3 +46,12 @@ export const deleteHeroSkill = async (id: number) => {
   });
   return response.data;
 };
+
+export type HeroSkill = {
+  id: number;
+  title: string;
+  displayOrder: number;
+  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};

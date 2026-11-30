@@ -3,45 +3,50 @@ import { ApiDomain } from "../../utils/APIDomain";
 
 const authHeaders = () => {
   const token = localStorage.getItem("token");
-  return token
-    ? { Authorization: `Bearer ${token}` }
-    : ({} as Record<string, string>);
+  return {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "multipart/form-data",
+  } as Record<string, string>;
 };
 
-const authMultipartHeaders = () => {
-  const token = localStorage.getItem("token");
-  return token
-    ? {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "multipart/form-data",
-      }
-    : ({ "Content-Type": "multipart/form-data" } as Record<string, string>);
+export type SocialLink = {
+  id: number;
+  platformName: string;
+  url: string;
+  platformIconCloudinaryUrl?: string | null;
+  platformIconUrl?: string | null;
+  displayOrder: number;
+  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export const listSocialLinks = async () => {
+  const token = localStorage.getItem("token");
   const response = await axios.get(`${ApiDomain}/social-links`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  return response.data;
+};
+
+export const createSocialLink = async (formData: FormData) => {
+  const response = await axios.post(`${ApiDomain}/social-links`, formData, {
     headers: authHeaders(),
   });
   return response.data;
 };
 
-export const createSocialLink = async (data: FormData) => {
-  const response = await axios.post(`${ApiDomain}/social-links`, data, {
-    headers: authMultipartHeaders(),
-  });
-  return response.data;
-};
-
-export const updateSocialLink = async (id: number, data: FormData) => {
-  const response = await axios.put(`${ApiDomain}/social-links/${id}`, data, {
-    headers: authMultipartHeaders(),
+export const updateSocialLink = async (id: number, formData: FormData) => {
+  const response = await axios.put(`${ApiDomain}/social-links/${id}`, formData, {
+    headers: authHeaders(),
   });
   return response.data;
 };
 
 export const deleteSocialLink = async (id: number) => {
+  const token = localStorage.getItem("token");
   const response = await axios.delete(`${ApiDomain}/social-links/${id}`, {
-    headers: authHeaders(),
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   return response.data;
 };

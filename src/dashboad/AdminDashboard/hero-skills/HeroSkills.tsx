@@ -1,32 +1,15 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { toast } from "sonner";
 import {
   listHeroSkills,
-  createHeroSkill,
   updateHeroSkill,
   deleteHeroSkill,
+  type HeroSkill,
 } from "../../../Features/hero-skills/heroSkills";
-import {
-  Plus,
-  Pencil,
-  Trash2,
-  Save,
-  X,
-  Loader2,
-  Sparkles,
-  CheckCircle,
-  XCircle,
-} from "lucide-react";
+import { Plus, Pencil, Trash2, Loader2, Sparkles, CheckCircle, XCircle } from "lucide-react";
+import CreateHeroSkill from "./CreateHeroSkill";
+import EditHeroSkill from "./EditHeroSkill";
 import "./HeroSkills.css";
-
-type HeroSkill = {
-  id: number;
-  title: string;
-  displayOrder: number;
-  isActive: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-};
 
 const extractMessage = (err: any, fallback: string) => {
   const status = err?.response?.status;
@@ -40,15 +23,12 @@ const extractMessage = (err: any, fallback: string) => {
 const HeroSkills = () => {
   const [skills, setSkills] = useState<HeroSkill[]>([]);
   const [loading, setLoading] = useState(true);
-  const [adding, setAdding] = useState(false);
-  const [newTitle, setNewTitle] = useState("");
-  const [creating, setCreating] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [editTitle, setEditTitle] = useState("");
-  const [editOrder, setEditOrder] = useState<number>(0);
-  const [savingId, setSavingId] = useState<number | null>(null);
-  const [togglingId, setTogglingId] = useState<number | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [editTarget, setEditTarget] = useState<HeroSkill | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<HeroSkill | null>(null);
+  const [togglingId, setTogglingId] = useState<number | null>(null);
+
+  const formRef = useRef<HTMLDivElement | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -70,72 +50,40 @@ const HeroSkills = () => {
     load();
   }, [load]);
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const title = newTitle.trim();
-    if (!title) return toast.error("Enter a skill name");
-    if (title.length < 2) return toast.error("Skill name is too short");
-
-    setCreating(true);
-    try {
-      const response = await createHeroSkill({
-        title,
-        displayOrder: skills.length,
-        isActive: true,
-      });
-      toast.success(response?.message || "Skill added");
-      setNewTitle("");
-      setAdding(false);
-      await load();
-    } catch (err: any) {
-      toast.error(extractMessage(err, "Failed to create skill"));
-    } finally {
-      setCreating(false);
-    }
+  const scrollToForm = () => {
+    setTimeout(() => {
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
   };
 
-  const startEdit = (skill: HeroSkill) => {
-    setEditingId(skill.id);
-    setEditTitle(skill.title);
-    setEditOrder(skill.displayOrder);
+  const openCreate = () => {
+    setEditTarget(null);
+    setShowCreate(true);
+    scrollToForm();
   };
 
-  const cancelEdit = () => {
-    setEditingId(null);
-    setEditTitle("");
-    setEditOrder(0);
+  const openEdit = (skill: HeroSkill) => {
+    setShowCreate(false);
+    setEditTarget(skill);
+    scrollToForm();
   };
 
-  const handleSaveEdit = async (skill: HeroSkill) => {
-    const title = editTitle.trim();
-    if (!title) return toast.error("Skill name cannot be empty");
-    if (title.length < 2) return toast.error("Skill name is too short");
+  const closeForms = () => {
+    setShowCreate(false);
+    setEditTarget(null);
+  };
 
-    setSavingId(skill.id);
-    try {
-      const response = await updateHeroSkill(skill.id, {
-        title,
-        displayOrder: editOrder,
-      });
-      toast.success(response?.message || "Skill updated");
-      cancelEdit();
-      await load();
-    } catch (err: any) {
-      toast.error(extractMessage(err, "Failed to update skill"));
-    } finally {
-      setSavingId(null);
-    }
+  const handleSaved = async () => {
+    closeForms();
+    await load();
   };
 
   const handleToggleActive = async (skill: HeroSkill) => {
     setTogglingId(skill.id);
     try {
-      const response = await updateHeroSkill(skill.id, {
-        isActive: !skill.isActive,
-      });
+      const response = await updateHeroSkill(skill.id, { isActive: !skill.isActive });
       toast.success(
-        response?.message ||
-          (skill.isActive ? "Skill hidden" : "Skill visible")
+        response?.message || (skill.isActive ? "Skill hidden" : "Skill visible")
       );
       await load();
     } catch (err: any) {
@@ -157,57 +105,40 @@ const HeroSkills = () => {
     }
   };
 
+  const formOpen = showCreate || !!editTarget;
+  const nextOrder = skills.length + 1;
+
   return (
     <div className="skills-page">
       <div className="skills-header">
-        <div>
+        <div className="skills-header-text">
           <h2>Hero Skills</h2>
-          <p className="skills-subtitle">
-            Skills that appear in your portfolio hero section
-          </p>
+          <p className="skills-subtitle">Skills that appear in your portfolio hero section</p>
         </div>
-        {!adding && (
-          <button
-            className="skills-add-btn"
-            onClick={() => setAdding(true)}
-          >
+        {!formOpen && (
+          <button className="skills-add-btn" onClick={openCreate}>
             <Plus size={15} />
             Add Skill
           </button>
         )}
       </div>
 
-      {adding && (
-        <form onSubmit={handleCreate} className="skills-add-form">
-          <div className="skills-add-input-wrapper">
-            <Sparkles className="skills-add-icon" size={15} />
-            <input
-              type="text"
-              placeholder="e.g. React, TypeScript, Node.js"
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              autoFocus
-              disabled={creating}
-              maxLength={255}
-            />
-          </div>
-          <button type="submit" className="skills-add-submit" disabled={creating}>
-            {creating ? <Loader2 size={14} className="skills-spin" /> : <Save size={14} />}
-            {creating ? "Adding..." : "Add"}
-          </button>
-          <button
-            type="button"
-            className="skills-add-cancel"
-            onClick={() => {
-              setAdding(false);
-              setNewTitle("");
-            }}
-            disabled={creating}
-          >
-            <X size={14} />
-          </button>
-        </form>
-      )}
+      <div ref={formRef} className="skills-form-anchor">
+        {showCreate && (
+          <CreateHeroSkill
+            nextOrder={nextOrder}
+            onCancel={closeForms}
+            onCreated={handleSaved}
+          />
+        )}
+        {editTarget && (
+          <EditHeroSkill
+            skill={editTarget}
+            onCancel={closeForms}
+            onUpdated={handleSaved}
+          />
+        )}
+      </div>
 
       {loading ? (
         <div className="skills-loading">
@@ -221,118 +152,67 @@ const HeroSkills = () => {
         </div>
       ) : (
         <div className="skills-list">
-          {skills.map((skill) => (
+          {skills.map((skill, index) => (
             <div
               key={skill.id}
               className={`skills-item ${!skill.isActive ? "skills-item-inactive" : ""}`}
             >
-              {editingId === skill.id ? (
-                <>
-                  <div className="skills-edit-row">
-                    <input
-                      type="text"
-                      value={editTitle}
-                      onChange={(e) => setEditTitle(e.target.value)}
-                      className="skills-edit-input"
-                      maxLength={255}
-                      disabled={savingId === skill.id}
-                      autoFocus
-                    />
-                    <input
-                      type="number"
-                      value={editOrder}
-                      onChange={(e) => setEditOrder(Number(e.target.value))}
-                      className="skills-edit-order"
-                      min={0}
-                      title="Display order"
-                      disabled={savingId === skill.id}
-                    />
-                  </div>
-                  <div className="skills-edit-actions">
-                    <button
-                      className="skills-action-btn skills-action-save"
-                      onClick={() => handleSaveEdit(skill)}
-                      disabled={savingId === skill.id}
-                    >
-                      {savingId === skill.id ? (
-                        <Loader2 size={14} className="skills-spin" />
-                      ) : (
-                        <Save size={14} />
-                      )}
-                    </button>
-                    <button
-                      className="skills-action-btn"
-                      onClick={cancelEdit}
-                      disabled={savingId === skill.id}
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="skills-item-main">
-                    <span className="skills-item-order">{skill.displayOrder + 1}</span>
-                    <span className="skills-item-title">{skill.title}</span>
-                    <span
-                      className={`skills-pill ${
-                        skill.isActive ? "skills-pill-active" : "skills-pill-inactive"
-                      }`}
-                    >
-                      {skill.isActive ? <CheckCircle size={11} /> : <XCircle size={11} />}
-                      {skill.isActive ? "Visible" : "Hidden"}
-                    </span>
-                  </div>
-                  <div className="skills-item-actions">
-                    <button
-                      className="skills-action-btn"
-                      onClick={() => handleToggleActive(skill)}
-                      disabled={togglingId === skill.id}
-                      title={skill.isActive ? "Hide skill" : "Show skill"}
-                    >
-                      {togglingId === skill.id ? (
-                        <Loader2 size={14} className="skills-spin" />
-                      ) : skill.isActive ? (
-                        <XCircle size={14} />
-                      ) : (
-                        <CheckCircle size={14} />
-                      )}
-                    </button>
-                    <button
-                      className="skills-action-btn"
-                      onClick={() => startEdit(skill)}
-                      title="Edit skill"
-                    >
-                      <Pencil size={14} />
-                    </button>
-                    <button
-                      className="skills-action-btn skills-action-danger"
-                      onClick={() => setConfirmDelete(skill)}
-                      title="Delete skill"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                </>
-              )}
+              <div className="skills-item-order">{index + 1}</div>
+
+              <div className="skills-item-main">
+                <span className="skills-item-title">{skill.title}</span>
+                <span
+                  className={`skills-pill ${
+                    skill.isActive ? "skills-pill-active" : "skills-pill-inactive"
+                  }`}
+                >
+                  {skill.isActive ? <CheckCircle size={11} /> : <XCircle size={11} />}
+                  {skill.isActive ? "Visible" : "Hidden"}
+                </span>
+              </div>
+
+              <div className="skills-item-actions">
+                <button
+                  className="skills-action-btn"
+                  onClick={() => handleToggleActive(skill)}
+                  disabled={togglingId === skill.id}
+                  title={skill.isActive ? "Hide skill" : "Show skill"}
+                >
+                  {togglingId === skill.id ? (
+                    <Loader2 size={14} className="skills-spin" />
+                  ) : skill.isActive ? (
+                    <XCircle size={14} />
+                  ) : (
+                    <CheckCircle size={14} />
+                  )}
+                </button>
+                <button
+                  className="skills-action-btn"
+                  onClick={() => openEdit(skill)}
+                  title="Edit skill"
+                >
+                  <Pencil size={14} />
+                </button>
+                <button
+                  className="skills-action-btn skills-action-danger"
+                  onClick={() => setConfirmDelete(skill)}
+                  title="Delete skill"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
             </div>
           ))}
         </div>
       )}
 
       {confirmDelete && (
-        <div
-          className="skills-confirm-overlay"
-          onClick={() => setConfirmDelete(null)}
-        >
-          <div
-            className="skills-confirm-card"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="skills-confirm-overlay" onClick={() => setConfirmDelete(null)}>
+          <div className="skills-confirm-card" onClick={(e) => e.stopPropagation()}>
             <h4>Delete this skill?</h4>
             <p>
-              <strong>{confirmDelete.title}</strong> will be permanently removed
-              from your hero skills.
+              <strong>{confirmDelete.title}</strong> will be permanently removed from your hero
+              skills.
             </p>
             <div className="skills-confirm-actions">
               <button
