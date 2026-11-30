@@ -12,6 +12,7 @@ import HeroProfile from "./dashboad/AdminDashboard/hero-profile/HeroProfile";
 import HeroSkills from "./dashboad/AdminDashboard/hero-skills/HeroSkills";
 import SocialLinks from "./dashboad/AdminDashboard/social-links/SocialLinks";
 import Experience from "./dashboad/AdminDashboard/experience/Experience";
+import Education from "./dashboad/AdminDashboard/education/Education";
 import Projects from "./dashboad/AdminDashboard/projects/Projects";
 import Certifications from "./dashboad/AdminDashboard/certifications/Certifications";
 import DownloadRequests from "./dashboad/AdminDashboard/download-requests/DownloadRequests";
@@ -48,6 +49,7 @@ const routes = [
           { path: "hero-skills", element: <HeroSkills /> },
           { path: "social-links", element: <SocialLinks /> },
           { path: "experience", element: <Experience /> },
+          { path: "education", element: <Education /> },
           { path: "projects", element: <Projects /> },
           { path: "certifications", element: <Certifications /> },
           { path: "download-requests", element: <DownloadRequests /> },
