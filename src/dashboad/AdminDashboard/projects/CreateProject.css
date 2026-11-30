@@ -1,0 +1,385 @@
+.cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.3rem;
+  border: 1px solid rgba(66, 230, 66, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  animation: cp-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  scroll-margin-top: 1rem;
+}
+
+@keyframes cp-fade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cp-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cp-form-header h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cp-form-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #141414;
+  border: 1px solid #262626;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.cp-form-close:hover:not(:disabled) {
+  border-color: rgba(255, 85, 85, 0.5);
+  color: #ff7777;
+  background: rgba(255, 85, 85, 0.08);
+  transform: rotate(90deg);
+}
+
+.cp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cp-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b8b8b8;
+  text-align: left;
+  transition: color 0.25s ease;
+}
+
+.cp-field:focus-within label {
+  color: #42e642;
+}
+
+.cp-field input,
+.cp-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 9px;
+  border: 1.5px solid #262626;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-family: inherit;
+  line-height: 1.55;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  resize: vertical;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.cp-field input::placeholder,
+.cp-field textarea::placeholder {
+  color: #555555;
+}
+
+.cp-field input:hover,
+.cp-field textarea:hover {
+  border-color: #3a3a3a;
+  background: #101010;
+}
+
+.cp-field input:focus,
+.cp-field textarea:focus {
+  border-color: #42e642;
+  background: #101010;
+  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+}
+
+.cp-file-input {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 9px;
+  border: 1.5px dashed #262626;
+  background: #0d0d0d;
+  color: #8a8a8a;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cp-file-input:hover {
+  border-color: rgba(66, 230, 66, 0.5);
+  color: #42e642;
+}
+
+.cp-file-input span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.cp-file-input input {
+  display: none;
+}
+
+.cp-stack-area {
+  border: 1.5px solid #262626;
+  border-radius: 9px;
+  background: #0d0d0d;
+  padding: 0.55rem 0.65rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cp-stack-area:focus-within {
+  border-color: #42e642;
+  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+}
+
+.cp-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cp-stack-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.55rem 0.28rem 0.65rem;
+  border-radius: 20px;
+  background: rgba(66, 230, 66, 0.1);
+  border: 1px solid rgba(66, 230, 66, 0.35);
+  color: #8ef58e;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: default;
+  user-select: none;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.cp-stack-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 85, 85, 0.15);
+  border: none;
+  color: #ff8888;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.cp-stack-remove:hover:not(:disabled) {
+  background: rgba(255, 85, 85, 0.35);
+  color: #ffffff;
+}
+
+.cp-stack-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 20px;
+  background: transparent;
+  border: 1px dashed #3a3a3a;
+  color: #8a8a8a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cp-stack-add:hover:not(:disabled) {
+  border-color: rgba(66, 230, 66, 0.5);
+  color: #42e642;
+  background: rgba(66, 230, 66, 0.05);
+}
+
+.cp-stack-input-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+
+.cp-stack-input-row input {
+  width: 130px;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  border: 1.5px solid #262626;
+  background: #101010;
+  color: #ffffff;
+  font-size: 0.75rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.cp-stack-input-row input:focus {
+  border-color: #42e642;
+}
+
+.cp-stack-add-confirm {
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #42e642, #429b42);
+  border: none;
+  color: #000000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cp-stack-add-confirm:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.cp-stack-add-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #141414;
+  border: 1px solid #262626;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.cp-stack-add-cancel:hover:not(:disabled) {
+  border-color: rgba(255, 85, 85, 0.5);
+  color: #ff7777;
+}
+
+.cp-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: #141414;
+  border: 1.5px solid #262626;
+  color: #b8b8b8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cp-toggle-on {
+  background: rgba(66, 230, 66, 0.12);
+  border-color: rgba(66, 230, 66, 0.45);
+  color: #42e642;
+}
+
+.cp-toggle:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.cp-form-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding-top: 0.2rem;
+}
+
+.cp-cancel-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1.5px solid #262626;
+  color: #b8b8b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.cp-cancel-btn:hover:not(:disabled) {
+  border-color: rgba(255, 85, 85, 0.5);
+  color: #ff7777;
+  background: rgba(255, 85, 85, 0.08);
+}
+
+.cp-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #42e642, #429b42);
+  color: #000000;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  white-space: nowrap;
+}
+
+.cp-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
+}
+
+.cp-submit-btn:disabled,
+.cp-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cp-spin {
+  animation: cp-spin 0.8s linear infinite;
+}
+
+@keyframes cp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .cp-grid { grid-template-columns: 1fr; }
+  .cp-form-actions { flex-direction: column-reverse; }
+  .cp-cancel-btn,
+  .cp-submit-btn { width: 100%; justify-content: center; }
+}
