@@ -1,12 +1,12 @@
-import axios from 'axios';
-import { ApiDomain } from '../../utils/APIDomain';
+import axios from "axios";
+import { ApiDomain } from "../../utils/APIDomain";
 
 const getAuthHeaders = () => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
   return {
     headers: {
       Authorization: `Bearer ${token}`,
-      'Content-Type': 'multipart/form-data',
+      "Content-Type": "multipart/form-data",
     },
   };
 };
@@ -27,9 +27,9 @@ export const updateHeroProfile = async (formData: FormData) => {
 };
 
 export const deleteHeroProfile = async () => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
   const response = await axios.delete(`${ApiDomain}/hero-profile`, {
-    headers: { Authorization: `Bearer ${token}` }
+    headers: { Authorization: `Bearer ${token}` },
   });
   return response.data;
 };
