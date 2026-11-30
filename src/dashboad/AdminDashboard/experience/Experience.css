@@ -21,11 +21,19 @@
   font-weight: 800;
   letter-spacing: -0.5px;
   margin-bottom: 0.25rem;
+  line-height: 1.25;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-subtitle {
   font-size: 0.83rem;
   color: #8a8a8a;
+  line-height: 1.55;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-add-btn {
@@ -40,14 +48,41 @@
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease, background 0.3s ease;
   box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
   flex-shrink: 0;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-add-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #8ef58e, #42e642);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.exp-add-btn > * {
+  position: relative;
+  z-index: 1;
 }
 
 .exp-add-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(66, 230, 66, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+}
+
+.exp-add-btn:hover::before {
+  opacity: 1;
+}
+
+.exp-add-btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .exp-form {
@@ -58,13 +93,14 @@
   border: 1px solid rgba(66, 230, 66, 0.25);
   border-radius: 14px;
   background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
-  animation: exp-fade 0.25s ease;
+  animation: exp-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes exp-fade {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -83,6 +119,10 @@
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
+  line-height: 1.35;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-form-close {
@@ -96,12 +136,15 @@
   border: 1px solid #262626;
   color: #8a8a8a;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
 }
 
 .exp-form-close:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.4);
+  border-color: rgba(255, 85, 85, 0.5);
   color: #ff7777;
+  background: rgba(255, 85, 85, 0.08);
+  transform: rotate(90deg);
 }
 
 .exp-form-grid {
@@ -121,6 +164,15 @@
   font-size: 0.72rem;
   font-weight: 600;
   color: #b8b8b8;
+  line-height: 1.4;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.exp-field:focus-within label {
+  color: #42e642;
 }
 
 .exp-input-wrapper {
@@ -134,11 +186,12 @@
   left: 0.7rem;
   color: #6a6a6a;
   pointer-events: none;
-  transition: color 0.25s ease;
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .exp-field:focus-within .exp-input-icon {
   color: #42e642;
+  transform: scale(1.1);
 }
 
 .exp-field input,
@@ -151,9 +204,14 @@
   color: #ffffff;
   font-size: 0.82rem;
   font-family: inherit;
+  line-height: 1.55;
   outline: none;
-  transition: all 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
   resize: vertical;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-input-wrapper input {
@@ -165,10 +223,28 @@
   color: #555555;
 }
 
+.exp-field input:hover,
+.exp-field textarea:hover {
+  border-color: #3a3a3a;
+  background: #101010;
+}
+
 .exp-field input:focus,
 .exp-field textarea:focus {
   border-color: #42e642;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.1);
+  background: #101010;
+  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15),
+    0 6px 20px rgba(66, 230, 66, 0.1);
+}
+
+.exp-date-hint {
+  font-size: 0.68rem;
+  color: #42e642;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-form-actions {
@@ -187,12 +263,16 @@
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
 }
 
 .exp-cancel-btn:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.4);
+  border-color: rgba(255, 85, 85, 0.5);
   color: #ff7777;
+  background: rgba(255, 85, 85, 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 85, 85, 0.15);
 }
 
 .exp-submit-btn {
@@ -207,13 +287,40 @@
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease;
   box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-submit-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #8ef58e, #42e642);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.exp-submit-btn > * {
+  position: relative;
+  z-index: 1;
 }
 
 .exp-submit-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(66, 230, 66, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
+}
+
+.exp-submit-btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.exp-submit-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 .exp-submit-btn:disabled,
@@ -230,6 +337,7 @@
   padding: 3rem 1rem;
   color: #8a8a8a;
   font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .exp-spin {
@@ -254,11 +362,36 @@
   color: #6a6a6a;
   font-size: 0.85rem;
   text-align: center;
+  line-height: 1.55;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.exp-empty:hover {
+  border-color: rgba(66, 230, 66, 0.4);
+  background: rgba(66, 230, 66, 0.02);
+}
+
+.exp-empty p {
+  max-width: 340px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-empty-icon {
   color: #42e642;
   opacity: 0.6;
+  animation: exp-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes exp-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 
 .exp-list {
@@ -275,12 +408,47 @@
   border-radius: 12px;
   background: #080808;
   border: 1px solid #1a1a1a;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  animation: exp-card-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes exp-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.exp-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #42e642, #429b42);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .exp-card:hover {
-  border-color: #262626;
-  background: #0b0b0b;
+  border-color: rgba(66, 230, 66, 0.35);
+  background: #0c0c0c;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(66, 230, 66, 0.08);
+}
+
+.exp-card:hover::before {
+  transform: scaleY(1);
 }
 
 .exp-card-icon {
@@ -294,51 +462,101 @@
   border: 1px solid rgba(66, 230, 66, 0.2);
   color: #42e642;
   flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exp-card:hover .exp-card-icon {
+  background: linear-gradient(135deg, rgba(66, 230, 66, 0.18), rgba(66, 155, 66, 0.1));
+  border-color: rgba(66, 230, 66, 0.45);
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 6px 20px rgba(66, 230, 66, 0.2);
 }
 
 .exp-card-main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  align-items: flex-start;
+  gap: 0.4rem;
   min-width: 0;
+  width: 100%;
 }
 
 .exp-card-head {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .exp-card-head h4 {
-  font-size: 0.9rem;
+  display: block;
+  width: 100%;
+  font-size: 0.92rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
+  line-height: 1.4;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.exp-card:hover .exp-card-head h4 {
+  color: #42e642;
 }
 
 .exp-card-company {
-  font-size: 0.76rem;
+  display: block;
+  width: 100%;
+  font-size: 0.78rem;
   color: #42e642;
   font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.exp-card:hover .exp-card-company {
+  color: #8ef58e;
 }
 
 .exp-card-period {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.72rem;
   color: #7a7a7a;
   font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  width: 100%;
+  transition: color 0.25s ease;
+}
+
+.exp-card:hover .exp-card-period {
+  color: #a8a8a8;
 }
 
 .exp-card-desc {
+  display: block;
+  width: 100%;
   font-size: 0.8rem;
   color: #b8b8b8;
-  line-height: 1.55;
-  margin-top: 0.35rem;
+  line-height: 1.65;
+  margin: 0.3rem 0 0;
   white-space: pre-line;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-card-actions {
@@ -359,31 +577,45 @@
   border: 1px solid #262626;
   color: #b8b8b8;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .exp-action-btn:hover:not(:disabled) {
   background: #1a1a1a;
-  border-color: rgba(66, 230, 66, 0.4);
+  border-color: rgba(66, 230, 66, 0.5);
   color: #42e642;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 14px rgba(66, 230, 66, 0.2);
+}
+
+.exp-action-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
 }
 
 .exp-action-danger:hover:not(:disabled) {
   background: rgba(255, 85, 85, 0.1);
-  border-color: rgba(255, 85, 85, 0.5);
+  border-color: rgba(255, 85, 85, 0.55);
   color: #ff7777;
+  box-shadow: 0 4px 14px rgba(255, 85, 85, 0.25);
 }
 
 .exp-confirm-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
   padding: 1rem;
+  animation: exp-overlay-in 0.25s ease;
+}
+
+@keyframes exp-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .exp-confirm-card {
@@ -393,18 +625,19 @@
   padding: 1.4rem 1.3rem 1.1rem;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-  animation: exp-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(66, 230, 66, 0.1);
+  animation: exp-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes exp-pop {
   from {
     opacity: 0;
-    transform: scale(0.94);
+    transform: scale(0.92) translateY(10px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -413,13 +646,20 @@
   font-weight: 700;
   margin-bottom: 0.5rem;
   color: #ffffff;
+  line-height: 1.4;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-confirm-card p {
   font-size: 0.82rem;
   color: #b8b8b8;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 1.2rem;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .exp-confirm-card p strong {
@@ -440,8 +680,9 @@
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid transparent;
+  white-space: nowrap;
 }
 
 .exp-confirm-cancel {
@@ -453,6 +694,8 @@
 .exp-confirm-cancel:hover {
   background: #1a1a1a;
   color: #ffffff;
+  border-color: #333;
+  transform: translateY(-1px);
 }
 
 .exp-confirm-delete {
@@ -462,8 +705,12 @@
 }
 
 .exp-confirm-delete:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(255, 68, 68, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 68, 68, 0.5);
+}
+
+.exp-confirm-delete:active {
+  transform: translateY(0) scale(0.98);
 }
 
 @media (max-width: 768px) {
@@ -496,14 +743,19 @@
 
   .exp-card {
     flex-wrap: wrap;
+    padding: 0.95rem 1rem;
+  }
+
+  .exp-card-main {
+    flex-basis: calc(100% - 55px);
   }
 
   .exp-card-actions {
     width: 100%;
     justify-content: flex-end;
-    padding-top: 0.5rem;
+    padding-top: 0.55rem;
     border-top: 1px dashed #1e1e1e;
-    margin-top: 0.3rem;
+    margin-top: 0.4rem;
   }
 }
 
@@ -521,7 +773,15 @@
   }
 
   .exp-card-head h4 {
-    font-size: 0.85rem;
+    font-size: 0.87rem;
+  }
+
+  .exp-card-company {
+    font-size: 0.74rem;
+  }
+
+  .exp-card-desc {
+    font-size: 0.78rem;
   }
 
   .exp-confirm-card {

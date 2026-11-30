@@ -5,7 +5,7 @@ import {
   updateHeroProfile,
   createHeroProfile,
 } from "../../../../src/Features/hero-profile/heroProfile";
-import { Eye, X, Pencil, Download, User, FileText, Image as ImageIcon } from "lucide-react";
+import { X, Pencil, Download, User, FileText, Image as ImageIcon } from "lucide-react";
 import "./HeroProfile.css";
 
 type FormState = {
@@ -32,7 +32,6 @@ const HeroProfile = () => {
   const [isExisting, setIsExisting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
   const [editing, setEditing] = useState(false);
 
   useEffect(() => {
@@ -68,14 +67,6 @@ const HeroProfile = () => {
     };
     fetchProfile();
   }, []);
-
-  useEffect(() => {
-    const onEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowPreview(false);
-    };
-    if (showPreview) document.addEventListener("keydown", onEsc);
-    return () => document.removeEventListener("keydown", onEsc);
-  }, [showPreview]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -148,14 +139,6 @@ const HeroProfile = () => {
     ? "#"
     : existing?.cvCloudinaryUrl || formData.cvUploadUrl;
 
-  const previewData = {
-    fullName: formData.fullName || "Your Name",
-    greeting: formData.greeting || "Hello, I'm",
-    bio: formData.bio || "Your bio will appear here.",
-    profileImage: currentImageSrc,
-    cv: currentCvSrc,
-  };
-
   if (loading) {
     return (
       <div className="hero-loading-state">
@@ -170,11 +153,6 @@ const HeroProfile = () => {
       <div className="hero-profile-header">
         <div>
           <h2>{isExisting ? "Hero Profile" : "Create Hero Profile"}</h2>
-          <p className="hero-profile-subtitle">
-            {isExisting
-              ? "This is how visitors see your hero section"
-              : "Fill in your details to publish your hero section"}
-          </p>
         </div>
         <div className="hero-header-actions">
           {isExisting && !editing && (
@@ -187,20 +165,22 @@ const HeroProfile = () => {
               Edit Profile
             </button>
           )}
-          <button
-            type="button"
-            className="hero-preview-btn hero-preview-btn-ghost"
-            onClick={() => setShowPreview(true)}
-            disabled={!formData.fullName}
-          >
-            <Eye size={15} />
-            Preview
-          </button>
         </div>
       </div>
 
       {!editing && existing && (
         <div className="hero-display">
+          <div className="hero-display-image-wrapper">
+            {currentImageSrc ? (
+              <img
+                src={currentImageSrc}
+                alt={existing.fullName}
+                className="hero-display-image"
+              />
+            ) : (
+              <div className="hero-display-image-placeholder">No image</div>
+            )}
+          </div>
           <div className="hero-display-text">
             <span className="hero-display-greeting">{existing.greeting}</span>
             <h1 className="hero-display-name">{existing.fullName}</h1>
@@ -215,17 +195,6 @@ const HeroProfile = () => {
                 <Download size={15} />
                 Download CV
               </a>
-            )}
-          </div>
-          <div className="hero-display-image-wrapper">
-            {currentImageSrc ? (
-              <img
-                src={currentImageSrc}
-                alt={existing.fullName}
-                className="hero-display-image"
-              />
-            ) : (
-              <div className="hero-display-image-placeholder">No image</div>
             )}
           </div>
         </div>
@@ -387,55 +356,6 @@ const HeroProfile = () => {
             </button>
           </div>
         </form>
-      )}
-
-      {showPreview && (
-        <div className="hero-preview-overlay" onClick={() => setShowPreview(false)}>
-          <div className="hero-preview-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="hero-preview-modal-header">
-              <div>
-                <span className="hero-preview-label">Live Preview</span>
-                <h3>How visitors see your hero section</h3>
-              </div>
-              <button
-                className="hero-preview-close"
-                onClick={() => setShowPreview(false)}
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div className="hero-preview-body">
-              <div className="hero-preview-content">
-                <div className="hero-preview-text">
-                  <span className="hero-preview-greeting">{previewData.greeting}</span>
-                  <h1 className="hero-preview-name">{previewData.fullName}</h1>
-                  <p className="hero-preview-bio">{previewData.bio}</p>
-                  {previewData.cv && (
-                    <a
-                      href={previewData.cv}
-                      className="hero-preview-cv"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Download CV
-                    </a>
-                  )}
-                </div>
-                <div className="hero-preview-image-wrapper">
-                  {previewData.profileImage ? (
-                    <img
-                      src={previewData.profileImage}
-                      alt={previewData.fullName}
-                      className="hero-preview-image"
-                    />
-                  ) : (
-                    <div className="hero-preview-image-placeholder">No image</div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       )}
     </div>
   );
