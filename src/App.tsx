@@ -22,6 +22,7 @@ import Resume from "./dashboad/AdminDashboard/resume/Resume";
 import DownloadRequests from "./dashboad/AdminDashboard/download-requests/DownloadRequests";
 import Admins from "./dashboad/AdminDashboard/admins/Admins";
 import Settings from "./dashboad/AdminDashboard/settings/Settings";
+import Logs from "./dashboad/AdminDashboard/logs/Logs";
 
 const ProtectedRoute = () => {
   const { user } = useAuth();
@@ -67,7 +68,7 @@ const routes = [
             children: [
               { path: "admins", element: <Admins /> },
               { path: "settings", element: <Settings /> },
-              { path: "logs", element: <div>Logs Page</div> },
+              { path: "logs", element: <Logs /> },
             ],
           },
         ],
