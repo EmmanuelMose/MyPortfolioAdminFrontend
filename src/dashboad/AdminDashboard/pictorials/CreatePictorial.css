@@ -1,0 +1,247 @@
+.cpic-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.3rem;
+  border: 1px solid rgba(66, 230, 66, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  animation: cpic-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  scroll-margin-top: 1rem;
+}
+
+@keyframes cpic-fade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cpic-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cpic-form-header h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cpic-form-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #141414;
+  border: 1px solid #262626;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.cpic-form-close:hover:not(:disabled) {
+  border-color: rgba(255, 85, 85, 0.5);
+  color: #ff7777;
+  background: rgba(255, 85, 85, 0.08);
+  transform: rotate(90deg);
+}
+
+.cpic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.cpic-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cpic-field-full {
+  grid-column: 1 / -1;
+}
+
+.cpic-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b8b8b8;
+  text-align: left;
+  transition: color 0.25s ease;
+}
+
+.cpic-field:focus-within label {
+  color: #42e642;
+}
+
+.cpic-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cpic-input-icon {
+  position: absolute;
+  left: 0.7rem;
+  color: #6a6a6a;
+  pointer-events: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  z-index: 2;
+}
+
+.cpic-field:focus-within .cpic-input-icon {
+  color: #42e642;
+  transform: scale(1.1);
+}
+
+.cpic-field input,
+.cpic-field textarea,
+.cpic-field select {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 9px;
+  border: 1.5px solid #262626;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-family: inherit;
+  line-height: 1.55;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  resize: vertical;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.cpic-input-wrapper input,
+.cpic-input-wrapper select {
+  padding-left: 2.2rem;
+}
+
+.cpic-field input::placeholder,
+.cpic-field textarea::placeholder {
+  color: #555555;
+}
+
+.cpic-field input:hover,
+.cpic-field textarea:hover,
+.cpic-field select:hover {
+  border-color: #3a3a3a;
+  background: #101010;
+}
+
+.cpic-field input:focus,
+.cpic-field textarea:focus,
+.cpic-field select:focus {
+  border-color: #42e642;
+  background: #101010;
+  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+}
+
+.cpic-file-input {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 9px;
+  border: 1.5px dashed #262626;
+  background: #0d0d0d;
+  color: #8a8a8a;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cpic-file-input:hover {
+  border-color: rgba(66, 230, 66, 0.5);
+  color: #42e642;
+}
+
+.cpic-file-input span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.cpic-file-input input {
+  display: none;
+}
+
+.cpic-form-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding-top: 0.2rem;
+}
+
+.cpic-cancel-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1.5px solid #262626;
+  color: #b8b8b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.cpic-cancel-btn:hover:not(:disabled) {
+  border-color: rgba(255, 85, 85, 0.5);
+  color: #ff7777;
+  background: rgba(255, 85, 85, 0.08);
+}
+
+.cpic-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #42e642, #429b42);
+  color: #000000;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  white-space: nowrap;
+}
+
+.cpic-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
+}
+
+.cpic-submit-btn:disabled,
+.cpic-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cpic-spin {
+  animation: cpic-spin 0.8s linear infinite;
+}
+
+@keyframes cpic-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .cpic-grid { grid-template-columns: 1fr; }
+  .cpic-form-actions { flex-direction: column-reverse; }
+  .cpic-cancel-btn,
+  .cpic-submit-btn { width: 100%; justify-content: center; }
+}
