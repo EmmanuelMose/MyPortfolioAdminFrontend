@@ -28,7 +28,6 @@ export type Pictorial = {
 export type PictorialPayload = {
   category?: PictorialCategory;
   title?: string | null;
-  description?: string | null;
   imageUrl?: string | null;
   displayOrder?: number;
   imageFile?: File | null;
@@ -38,7 +37,6 @@ const toFormData = (data: PictorialPayload): FormData => {
   const fd = new FormData();
   if (data.category !== undefined) fd.append("category", data.category);
   if (data.title !== undefined) fd.append("title", data.title ?? "");
-  if (data.description !== undefined) fd.append("description", data.description ?? "");
   if (data.imageUrl !== undefined) fd.append("imageUrl", data.imageUrl ?? "");
   if (data.displayOrder !== undefined) fd.append("displayOrder", String(data.displayOrder));
   if (data.imageFile) fd.append("imageFile", data.imageFile);

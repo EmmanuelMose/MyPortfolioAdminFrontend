@@ -8,12 +8,23 @@ import {
   type Pictorial,
   type PictorialCategory,
 } from "../../../Features/pictorials/pictorials";
-import { Plus, Pencil, Trash2, Loader2, ImageIcon, Image as ImagePlaceholder } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  ImageIcon,
+  Image as ImagePlaceholder,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
 import CreatePictorial from "./CreatePictorial";
 import EditPictorial from "./EditPictorial";
 import "./Pictorials.css";
 
-const INITIAL_VISIBLE = 3;
+const INITIAL_VISIBLE = 5;
 
 const extractMessage = (err: any, fallback: string) => {
   const status = err?.response?.status;
@@ -32,24 +43,22 @@ const Pictorials = () => {
   const [editTarget, setEditTarget] = useState<Pictorial | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Pictorial | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const formRef = useRef<HTMLDivElement | null>(null);
 
-  const load = useCallback(
-    async (category: PictorialCategory) => {
-      setLoading(true);
-      try {
-        const response = await listPictorialsByCategory(category);
-        if (response?.success && response.data) setItems(response.data);
-        else toast.error("Unexpected response from server");
-      } catch (err: any) {
-        toast.error(extractMessage(err, "Failed to load pictorials"));
-      } finally {
-        setLoading(false);
-      }
-    },
-    []
-  );
+  const load = useCallback(async (category: PictorialCategory) => {
+    setLoading(true);
+    try {
+      const response = await listPictorialsByCategory(category);
+      if (response?.success && response.data) setItems(response.data);
+      else toast.error("Unexpected response from server");
+    } catch (err: any) {
+      toast.error(extractMessage(err, "Failed to load pictorials"));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     load(activeCategory);
@@ -100,11 +109,48 @@ const Pictorials = () => {
     if (category === activeCategory) return;
     setActiveCategory(category);
     closeForms();
+    setLightboxIndex(null);
   };
 
   const visibleItems = showAll ? items : items.slice(0, INITIAL_VISIBLE);
   const hasMore = items.length > INITIAL_VISIBLE;
   const formOpen = showCreate || !!editTarget;
+
+  const openLightbox = (index: number) => setLightboxIndex(index);
+  const closeLightbox = () => setLightboxIndex(null);
+
+  const nextImage = () => {
+    setLightboxIndex((prev) => {
+      if (prev === null) return null;
+      return prev === visibleItems.length - 1 ? 0 : prev + 1;
+    });
+  };
+
+  const prevImage = () => {
+    setLightboxIndex((prev) => {
+      if (prev === null) return null;
+      return prev === 0 ? visibleItems.length - 1 : prev - 1;
+    });
+  };
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, visibleItems.length]);
+
+  const activeLightbox =
+    lightboxIndex !== null && visibleItems[lightboxIndex]
+      ? visibleItems[lightboxIndex]
+      : null;
+  const activeLightboxImage = activeLightbox
+    ? activeLightbox.imageCloudinaryUrl || activeLightbox.imageUrl || ""
+    : "";
 
   return (
     <div className="pic-page">
@@ -162,24 +208,28 @@ const Pictorials = () => {
       ) : (
         <>
           <div className="pic-grid">
-            {visibleItems.map((item) => {
+            {visibleItems.map((item, idx) => {
               const image = item.imageCloudinaryUrl || item.imageUrl || "";
               return (
                 <div className="pic-card" key={item.id}>
-                  <div className="pic-card-thumb">
+                  <button
+                    type="button"
+                    className="pic-card-thumb"
+                    onClick={() => openLightbox(idx)}
+                    title="Click to view"
+                  >
                     {image ? (
                       <img src={image} alt={item.title || "Pictorial"} />
                     ) : (
-                      <ImagePlaceholder size={22} />
+                      <ImagePlaceholder size={28} />
                     )}
-                  </div>
+                    <span className="pic-expand-btn" aria-hidden="true">
+                      <Maximize2 size={14} />
+                    </span>
+                  </button>
 
-                  <div className="pic-card-main">
-                    {item.title && <h4>{item.title}</h4>}
-                    {item.description && (
-                      <p className="pic-card-desc">{item.description}</p>
-                    )}
-                    <span className="pic-card-cat">{categoryLabel(item.category)}</span>
+                  <div className="pic-card-title">
+                    {item.title || "Untitled"}
                   </div>
 
                   <div className="pic-card-actions">
@@ -188,14 +238,14 @@ const Pictorials = () => {
                       onClick={() => openEdit(item)}
                       title="Edit"
                     >
-                      <Pencil size={14} />
+                      <Pencil size={13} />
                     </button>
                     <button
                       className="pic-action-btn pic-action-danger"
                       onClick={() => setConfirmDelete(item)}
                       title="Delete"
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={13} />
                     </button>
                   </div>
                 </div>
@@ -211,6 +261,63 @@ const Pictorials = () => {
             </div>
           )}
         </>
+      )}
+
+      {activeLightbox && activeLightboxImage && (
+        <div className="pic-lightbox" onClick={closeLightbox}>
+          <button
+            type="button"
+            className="pic-lightbox-close"
+            onClick={(e) => {
+              e.stopPropagation();
+              closeLightbox();
+            }}
+            aria-label="Close"
+          >
+            <X size={20} />
+          </button>
+
+          {visibleItems.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="pic-lightbox-nav pic-lightbox-prev"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevImage();
+                }}
+                aria-label="Previous"
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <button
+                type="button"
+                className="pic-lightbox-nav pic-lightbox-next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextImage();
+                }}
+                aria-label="Next"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </>
+          )}
+
+          <div
+            className="pic-lightbox-body"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeLightboxImage}
+              alt={activeLightbox.title || "Pictorial"}
+              className="pic-lightbox-image"
+            />
+            {activeLightbox.title && (
+              <div className="pic-lightbox-title">{activeLightbox.title}</div>
+            )}
+          </div>
+        </div>
       )}
 
       {confirmDelete && (

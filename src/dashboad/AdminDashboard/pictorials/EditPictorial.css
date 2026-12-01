@@ -118,7 +118,6 @@
 }
 
 .epic-field input,
-.epic-field textarea,
 .epic-field select {
   width: 100%;
   padding: 0.6rem 0.85rem;
@@ -131,7 +130,6 @@
   line-height: 1.55;
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-  resize: vertical;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -143,14 +141,12 @@
 }
 
 .epic-field input:hover,
-.epic-field textarea:hover,
 .epic-field select:hover {
   border-color: #3a3a3a;
   background: #101010;
 }
 
 .epic-field input:focus,
-.epic-field textarea:focus,
 .epic-field select:focus {
   border-color: #42e642;
   background: #101010;

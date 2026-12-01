@@ -29,13 +29,11 @@ const EditPictorial = ({ pictorial, onCancel, onUpdated }: Props) => {
   const [form, setForm] = useState<{
     category: PictorialCategory;
     title: string;
-    description: string;
     imageUrl: string;
     displayOrder: number;
   }>({
     category: pictorial.category,
     title: pictorial.title || "",
-    description: pictorial.description || "",
     imageUrl: pictorial.imageUrl || "",
     displayOrder: pictorial.displayOrder,
   });
@@ -48,17 +46,15 @@ const EditPictorial = ({ pictorial, onCancel, onUpdated }: Props) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (form.title && form.title.trim().length > 255) {
-      return toast.error("Title is too long (max 255 chars)");
-    }
+    if (!form.title.trim()) return toast.error("Title is required");
+    if (form.title.trim().length > 255) return toast.error("Title is too long (max 255 chars)");
     if (form.displayOrder < 0) return toast.error("Display order must be a non-negative number");
 
     setSaving(true);
     try {
       const payload: PictorialPayload = {
         category: form.category,
-        title: form.title.trim() || null,
-        description: form.description.trim() || null,
+        title: form.title.trim(),
         imageUrl: form.imageUrl.trim() || null,
         displayOrder: form.displayOrder,
         imageFile,
@@ -109,12 +105,13 @@ const EditPictorial = ({ pictorial, onCancel, onUpdated }: Props) => {
         </div>
 
         <div className="epic-field epic-field-full">
-          <label>Title</label>
+          <label>Title *</label>
           <input
             type="text"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
             maxLength={255}
+            required
             disabled={saving}
           />
         </div>
@@ -168,16 +165,6 @@ const EditPictorial = ({ pictorial, onCancel, onUpdated }: Props) => {
             />
           </label>
         </div>
-      </div>
-
-      <div className="epic-field">
-        <label>Description</label>
-        <textarea
-          value={form.description}
-          onChange={(e) => setForm({ ...form, description: e.target.value })}
-          rows={3}
-          disabled={saving}
-        />
       </div>
 
       <div className="epic-form-actions">
