@@ -18,8 +18,10 @@ import Projects from "./dashboad/AdminDashboard/projects/Projects";
 import Certifications from "./dashboad/AdminDashboard/certifications/Certifications";
 import CommunityMoments from "./dashboad/AdminDashboard/community-moments/CommunityMoments";
 import Pictorials from "./dashboad/AdminDashboard/pictorials/Pictorials";
+import Resume from "./dashboad/AdminDashboard/resume/Resume";
 import DownloadRequests from "./dashboad/AdminDashboard/download-requests/DownloadRequests";
 import Admins from "./dashboad/AdminDashboard/admins/Admins";
+import Settings from "./dashboad/AdminDashboard/settings/Settings";
 
 const ProtectedRoute = () => {
   const { user } = useAuth();
@@ -58,12 +60,13 @@ const routes = [
           { path: "certifications", element: <Certifications /> },
           { path: "community-moments", element: <CommunityMoments /> },
           { path: "pictorials", element: <Pictorials /> },
+          { path: "resume", element: <Resume /> },
           { path: "download-requests", element: <DownloadRequests /> },
           {
             element: <RoleRoute roles={["super_admin"]} />,
             children: [
               { path: "admins", element: <Admins /> },
-              { path: "settings", element: <div>Settings Page</div> },
+              { path: "settings", element: <Settings /> },
               { path: "logs", element: <div>Logs Page</div> },
             ],
           },
