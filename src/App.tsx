@@ -1,3 +1,4 @@
+
 import { BrowserRouter, useRoutes, Navigate, Outlet } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -19,6 +20,7 @@ import Certifications from "./dashboad/AdminDashboard/certifications/Certificati
 import CommunityMoments from "./dashboad/AdminDashboard/community-moments/CommunityMoments";
 import Pictorials from "./dashboad/AdminDashboard/pictorials/Pictorials";
 import Resume from "./dashboad/AdminDashboard/resume/Resume";
+import Contact from "./dashboad/AdminDashboard/contact/Contact";
 import DownloadRequests from "./dashboad/AdminDashboard/download-requests/DownloadRequests";
 import Admins from "./dashboad/AdminDashboard/admins/Admins";
 import Settings from "./dashboad/AdminDashboard/settings/Settings";
@@ -27,14 +29,17 @@ import Logs from "./dashboad/AdminDashboard/logs/Logs";
 const ProtectedRoute = () => {
   const { user } = useAuth();
   const token = localStorage.getItem("token");
+
   return token && user ? <Outlet /> : <Navigate to="/login" replace />;
 };
 
 const RoleRoute = ({ roles }: { roles: ("super_admin" | "admin")[] }) => {
   const { user } = useAuth();
+
   if (!user || !roles.includes(user.role)) {
     return <Navigate to="/dashboard/hero" replace />;
   }
+
   return <Outlet />;
 };
 
@@ -50,7 +55,10 @@ const routes = [
         path: "/dashboard",
         element: <AdminDashboard />,
         children: [
-          { index: true, element: <Navigate to="/dashboard/hero" replace /> },
+          {
+            index: true,
+            element: <Navigate to="/dashboard/hero" replace />,
+          },
           { path: "hero", element: <HeroProfile /> },
           { path: "hero-skills", element: <HeroSkills /> },
           { path: "social-links", element: <SocialLinks /> },
@@ -62,6 +70,7 @@ const routes = [
           { path: "community-moments", element: <CommunityMoments /> },
           { path: "pictorials", element: <Pictorials /> },
           { path: "resume", element: <Resume /> },
+          { path: "contact", element: <Contact /> },
           { path: "download-requests", element: <DownloadRequests /> },
           {
             element: <RoleRoute roles={["super_admin"]} />,
@@ -86,6 +95,7 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <AppRoutes />
+
         <Toaster
           position="top-right"
           closeButton
