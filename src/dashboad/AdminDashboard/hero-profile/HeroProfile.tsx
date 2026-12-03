@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { Pencil, Loader2, User, FileText, Image as ImageIcon, Eye } from "lucide-react";
+import { Pencil, Loader2, User, Image as ImageIcon, Eye, Download } from "lucide-react";
 import { getHeroProfile } from "../../../Features/hero-profile/heroProfile";
 import { useAuth } from "../../../context/AuthContext";
+import { downloadFromApi } from "../../../utils/downloadFile";
 import CreateHeroProfile from "./CreateHeroProfile";
 import EditHeroProfile from "./EditHeroProfile";
 import "./HeroProfile.css";
@@ -37,6 +38,7 @@ const HeroProfile = () => {
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -67,6 +69,25 @@ const HeroProfile = () => {
 
   const cvUrl = profile?.cvCloudinaryUrl || profile?.cvUploadUrl || "";
   const imageUrl = profile?.profileImageCloudinaryUrl || profile?.profileImageUrl || "";
+
+  const buildCvFilename = () => {
+    const baseName = profile?.fullName
+      ? profile.fullName.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9._-]/g, "")
+      : "CV";
+    return `${baseName}_CV.pdf`;
+  };
+
+  const handleDownloadCv = async () => {
+    if (!profile) return;
+    setDownloading(true);
+    try {
+      await downloadFromApi("/hero-profile/download-cv", buildCvFilename());
+    } catch {
+      toast.error("Failed to download CV");
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -140,16 +161,15 @@ const HeroProfile = () => {
             {cvUrl && (
               <div className="hero-cv-actions">
                 {isSuperAdmin ? (
-                  <a
-                    href={cvUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={handleDownloadCv}
                     className="hero-cv-btn hero-cv-download"
-                    title="Open CV"
+                    title="Download CV"
+                    disabled={downloading}
                   >
-                    <FileText size={14} />
-                    Open CV
-                  </a>
+                    {downloading ? <Loader2 size={14} className="hero-spin" /> : <Download size={14} />}
+                    {downloading ? "Downloading..." : "Download CV"}
+                  </button>
                 ) : (
                   <span className="hero-cv-note" title="Admins cannot download the CV">
                     <Eye size={14} />

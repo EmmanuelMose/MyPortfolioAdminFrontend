@@ -3,9 +3,7 @@ import { ApiDomain } from "../../utils/APIDomain";
 
 const authHeaders = () => {
   const token = localStorage.getItem("token");
-  return token
-    ? { Authorization: `Bearer ${token}` }
-    : ({} as Record<string, string>);
+  return token ? { Authorization: `Bearer ${token}` } : ({} as Record<string, string>);
 };
 
 export type Resume = {

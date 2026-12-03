@@ -11,6 +11,19 @@ const getAuthHeaders = () => {
   };
 };
 
+export type HeroProfileResponse = {
+  id: number;
+  fullName: string;
+  greeting: string;
+  bio: string;
+  cvCloudinaryUrl?: string | null;
+  cvUploadUrl?: string | null;
+  profileImageCloudinaryUrl?: string | null;
+  profileImageUrl?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
 export const getHeroProfile = async () => {
   const response = await axios.get(`${ApiDomain}/hero-profile`);
   return response.data;

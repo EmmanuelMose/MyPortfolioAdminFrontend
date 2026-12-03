@@ -819,3 +819,16 @@
     width: 100%;
   }
 }
+.resume-action-primary {
+  background: linear-gradient(135deg, #42e642, #429b42);
+  color: #000000;
+  border: none;
+  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+}
+
+.resume-action-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4bff4b, #4aad4a);
+  color: #000000;
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(66, 230, 66, 0.45);
+}

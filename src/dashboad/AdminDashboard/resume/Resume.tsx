@@ -7,6 +7,8 @@ import {
   deleteResume,
   type Resume as ResumeType,
 } from "../../../Features/resume/resume";
+import { downloadFromApi } from "../../../utils/downloadFile";
+import { useAuth } from "../../../context/AuthContext";
 import "./Resume.css";
 
 const extractMessage = (err: any, fallback: string) => {
@@ -36,6 +38,9 @@ const formatDate = (raw?: string | null): string => {
 };
 
 const Resume = () => {
+  const { user } = useAuth();
+  const isSuperAdmin = user?.role === "super_admin";
+
   const [resume, setResume] = useState<ResumeType | null>(null);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -46,6 +51,7 @@ const Resume = () => {
   const [toggling, setToggling] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [fileError, setFileError] = useState("");
 
   const formRef = useRef<HTMLDivElement | null>(null);
@@ -202,6 +208,24 @@ const Resume = () => {
     }
   };
 
+  const buildFilename = (r: ResumeType) => {
+    const source = fileNameFromUrl(displayUrl(r));
+    const ext = source.includes(".") ? source.split(".").pop() || "pdf" : "pdf";
+    return `Resume_${r.id}.${ext}`;
+  };
+
+  const handleDownload = async () => {
+    if (!resume) return;
+    setDownloading(true);
+    try {
+      await downloadFromApi("/resume/download", buildFilename(resume));
+    } catch {
+      toast.error("Failed to download resume");
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   return (
     <div className="resume-page">
       <div className="resume-header">
@@ -259,10 +283,7 @@ const Resume = () => {
                     id="resume-file-input"
                     className="resume-file-input"
                   />
-                  <label
-                    htmlFor="resume-file-input"
-                    className="resume-file-label"
-                  >
+                  <label htmlFor="resume-file-input" className="resume-file-label">
                     Choose File
                   </label>
                   <span className="resume-file-hint">No file chosen</span>
@@ -314,11 +335,7 @@ const Resume = () => {
               >
                 Cancel
               </button>
-              <button
-                type="submit"
-                className="resume-submit-btn"
-                disabled={saving}
-              >
+              <button type="submit" className="resume-submit-btn" disabled={saving}>
                 {saving ? <span className="resume-spin" /> : null}
                 {saving ? "Saving..." : resume ? "Update Resume" : "Upload Resume"}
               </button>
@@ -355,7 +372,6 @@ const Resume = () => {
                 {resume.isActive ? "Active" : "Inactive"}
               </span>
             </div>
-            <p className="resume-card-link">{displayUrl(resume)}</p>
             {resume.updatedAt && (
               <p className="resume-card-meta">
                 Last updated: {formatDate(resume.updatedAt)}
@@ -364,15 +380,16 @@ const Resume = () => {
           </div>
 
           <div className="resume-card-actions">
-            <a
-              href={displayUrl(resume)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="resume-action-btn"
-              title="View resume"
-            >
-              View
-            </a>
+            {isSuperAdmin && (
+              <button
+                className="resume-action-btn resume-action-primary"
+                onClick={handleDownload}
+                disabled={downloading}
+                title="Download resume"
+              >
+                {downloading ? <span className="resume-spin" /> : "Download"}
+              </button>
+            )}
             <button
               className="resume-action-btn"
               onClick={handleToggleActive}
@@ -381,13 +398,15 @@ const Resume = () => {
             >
               {toggling ? <span className="resume-spin" /> : resume.isActive ? "Deactivate" : "Activate"}
             </button>
-            <button
-              className="resume-action-btn resume-action-danger"
-              onClick={() => setConfirmDelete(true)}
-              title="Delete resume"
-            >
-              Delete
-            </button>
+            {isSuperAdmin && (
+              <button
+                className="resume-action-btn resume-action-danger"
+                onClick={() => setConfirmDelete(true)}
+                title="Delete resume"
+              >
+                Delete
+              </button>
+            )}
           </div>
         </div>
       )}
