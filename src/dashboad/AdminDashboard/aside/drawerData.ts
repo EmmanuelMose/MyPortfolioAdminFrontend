@@ -97,6 +97,12 @@ export const adminDrawerData: DrawerData[] = [
     roles: ["super_admin"],
   },
   {
+    id: "security",
+    name: "Security",
+    link: "/dashboard/security",
+    roles: ["super_admin"],
+  },
+  {
     id: "logs",
     name: "Activity Logs",
     link: "/dashboard/logs",

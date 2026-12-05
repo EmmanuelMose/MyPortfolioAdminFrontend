@@ -1,0 +1,323 @@
+.security-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2rem;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  min-height: 100%;
+}
+
+.security-header h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 0.25rem;
+}
+
+.security-subtitle {
+  font-size: 0.83rem;
+  color: #8a8a8a;
+  margin: 0;
+}
+
+.security-card {
+  background: linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 1.5rem;
+  max-width: 720px;
+}
+
+.security-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1.2rem;
+}
+
+.security-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(66, 230, 66, 0.1);
+  border: 1px solid rgba(66, 230, 66, 0.3);
+  color: #42e642;
+  flex-shrink: 0;
+}
+
+.security-card-head h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.security-card-head p {
+  font-size: 0.75rem;
+  color: #8a8a8a;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.security-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #42e642, #429b42);
+  color: #000000;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+}
+
+.security-primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+}
+
+.security-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.security-spin {
+  animation: security-spin 0.8s linear infinite;
+}
+
+@keyframes security-spin {
+  to { transform: rotate(360deg); }
+}
+
+.security-setup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.security-qr-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 12px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.security-qr {
+  width: 200px;
+  height: 200px;
+  display: block;
+}
+
+.security-manual {
+  text-align: center;
+}
+
+.security-manual-label {
+  font-size: 0.72rem;
+  color: #8a8a8a;
+  margin: 0 0 0.4rem;
+}
+
+.security-manual-key {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  color: #42e642;
+  word-break: break-all;
+}
+
+.security-verify-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed #1e1e1e;
+}
+
+.security-verify-block label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b8b8b8;
+}
+
+.security-code-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.security-code-input {
+  flex: 1;
+  min-width: 160px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 9px;
+  border: 1.5px solid #262626;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-size: 1.1rem;
+  letter-spacing: 8px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.security-code-input:focus {
+  border-color: #42e642;
+  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+}
+
+.security-result {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.security-warning {
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 204, 102, 0.08);
+  border: 1px solid rgba(255, 204, 102, 0.35);
+  border-radius: 9px;
+  font-size: 0.75rem;
+  color: #ffcc66;
+  line-height: 1.5;
+}
+
+.security-warning code {
+  background: rgba(255, 204, 102, 0.15);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  font-family: "Courier New", monospace;
+}
+
+.security-result-block {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.security-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  gap: 0.5rem;
+}
+
+.security-result-head h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b8b8b8;
+  margin: 0;
+  letter-spacing: 0.4px;
+}
+
+.security-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 7px;
+  background: #141414;
+  border: 1px solid #262626;
+  color: #b8b8b8;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.security-copy-btn:hover {
+  border-color: #42e642;
+  color: #42e642;
+}
+
+.security-result-code {
+  display: block;
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  color: #42e642;
+  word-break: break-all;
+  padding: 0.4rem 0;
+}
+
+.security-backup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 0.4rem;
+}
+
+.security-backup-code {
+  padding: 0.4rem 0.55rem;
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.security-steps {
+  font-size: 0.75rem;
+  color: #b8b8b8;
+  line-height: 1.7;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.security-steps code {
+  background: #1a1a1a;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-family: "Courier New", monospace;
+  color: #42e642;
+}
+
+.security-secondary-btn {
+  align-self: flex-start;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9px;
+  background: #141414;
+  border: 1px solid #262626;
+  color: #b8b8b8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.security-secondary-btn:hover {
+  border-color: rgba(66, 230, 66, 0.5);
+  color: #42e642;
+}
+
+@media (max-width: 768px) {
+  .security-page {
+    padding: 1.2rem 0.9rem;
+  }
+  .security-card {
+    padding: 1.2rem;
+  }
+  .security-qr {
+    width: 170px;
+    height: 170px;
+  }
+}

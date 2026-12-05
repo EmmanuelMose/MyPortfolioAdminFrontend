@@ -1,4 +1,3 @@
-
 import { BrowserRouter, useRoutes, Navigate, Outlet } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -7,6 +6,7 @@ import LandingPage from "./dashboad/pages/LandingPage";
 import Login from "./dashboad/pages/Login";
 import Register from "./dashboad/pages/Register";
 import ForgotPassword from "./dashboad/pages/ForgetPassword";
+import Verify2FA from "./dashboad/pages/Verify2FA";
 
 import AdminDashboard from "./dashboad/AdminDashboard/AdminDashboard";
 import HeroProfile from "./dashboad/AdminDashboard/hero-profile/HeroProfile";
@@ -25,27 +25,34 @@ import DownloadRequests from "./dashboad/AdminDashboard/download-requests/Downlo
 import Admins from "./dashboad/AdminDashboard/admins/Admins";
 import Settings from "./dashboad/AdminDashboard/settings/Settings";
 import Logs from "./dashboad/AdminDashboard/logs/Logs";
+import Security from "./dashboad/AdminDashboard/security/Security";
 
 const ProtectedRoute = () => {
-  const { user } = useAuth();
-  const token = localStorage.getItem("token");
+  const { user, token } = useAuth();
+  
+  // Hard fallback: If React state hasn't updated yet, check localStorage directly
+  const savedToken = localStorage.getItem("token");
+  const savedUser = localStorage.getItem("user");
 
-  return token && user ? <Outlet /> : <Navigate to="/login" replace />;
+  if ((!token && !savedToken) || (!user && !savedUser)) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return <Outlet />;
 };
 
 const RoleRoute = ({ roles }: { roles: ("super_admin" | "admin")[] }) => {
   const { user } = useAuth();
-
   if (!user || !roles.includes(user.role)) {
     return <Navigate to="/dashboard/hero" replace />;
   }
-
   return <Outlet />;
 };
 
 const routes = [
   { path: "/", element: <LandingPage /> },
   { path: "/login", element: <Login /> },
+  { path: "/login/verify-2fa", element: <Verify2FA /> },
   { path: "/register", element: <Register /> },
   { path: "/forgot-password", element: <ForgotPassword /> },
   {
@@ -55,10 +62,7 @@ const routes = [
         path: "/dashboard",
         element: <AdminDashboard />,
         children: [
-          {
-            index: true,
-            element: <Navigate to="/dashboard/hero" replace />,
-          },
+          { index: true, element: <Navigate to="/dashboard/hero" replace /> },
           { path: "hero", element: <HeroProfile /> },
           { path: "hero-skills", element: <HeroSkills /> },
           { path: "social-links", element: <SocialLinks /> },
@@ -78,6 +82,7 @@ const routes = [
               { path: "admins", element: <Admins /> },
               { path: "settings", element: <Settings /> },
               { path: "logs", element: <Logs /> },
+              { path: "security", element: <Security /> },
             ],
           },
         ],
@@ -92,10 +97,9 @@ function AppRoutes() {
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthProvider>
         <AppRoutes />
-
         <Toaster
           position="top-right"
           closeButton
@@ -116,8 +120,8 @@ function App() {
             },
           }}
         />
-      </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
