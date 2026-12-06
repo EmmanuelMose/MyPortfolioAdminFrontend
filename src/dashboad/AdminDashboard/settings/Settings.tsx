@@ -15,6 +15,9 @@ type FieldDef = {
   placeholder: string;
   multiline?: boolean;
   required?: boolean;
+  type?: "text" | "number" | "toggle" | "email" | "phone";
+  maxLength?: number;
+  publicVisible?: boolean;
 };
 
 const KNOWN_FIELDS: FieldDef[] = [
@@ -24,50 +27,66 @@ const KNOWN_FIELDS: FieldDef[] = [
     description: "Shown in the browser tab and site header",
     placeholder: "Emmanuel Guru Portfolio",
     required: true,
-  },
-  {
-    key: "footer_copyright",
-    label: "Footer Copyright",
-    description: "Appears at the bottom of every public page",
-    placeholder: "© 2026 Emmanuel Guru. All rights reserved.",
-    multiline: true,
-  },
-  {
-    key: "super_admin_whatsapp",
-    label: "Super Admin WhatsApp",
-    description: "Contact number displayed on the public site",
-    placeholder: "+254712345678",
-  },
-  {
-    key: "max_admin_limit",
-    label: "Maximum Admin Limit",
-    description: "Maximum number of registered admins allowed",
-    placeholder: "5",
-  },
-  {
-    key: "contact_email",
-    label: "Contact Email",
-    description: "Public contact email address",
-    placeholder: "hello@example.com",
-  },
-  {
-    key: "contact_phone",
-    label: "Contact Phone",
-    description: "Public contact phone number",
-    placeholder: "+254712345678",
+    publicVisible: true,
+    maxLength: 120,
   },
   {
     key: "site_description",
     label: "Site Description",
-    description: "SEO meta description for the public site",
-    placeholder: "Portfolio of Emmanuel Guru...",
+    description: "SEO meta description used by search engines and social previews",
+    placeholder: "Portfolio of Emmanuel Guru — full-stack developer...",
     multiline: true,
+    publicVisible: true,
+    maxLength: 300,
+  },
+  {
+    key: "contact_email",
+    label: "Contact Email",
+    description: "Public email address shown on the contact section",
+    placeholder: "hello@example.com",
+    type: "email",
+    publicVisible: true,
+    maxLength: 120,
+  },
+  {
+    key: "contact_phone",
+    label: "Contact Phone",
+    description: "Public phone number displayed on the site",
+    placeholder: "+254712345678",
+    type: "phone",
+    publicVisible: true,
+    maxLength: 40,
+  },
+  {
+    key: "super_admin_whatsapp",
+    label: "Super Admin WhatsApp",
+    description: "WhatsApp number used for OTP and direct chat with visitors",
+    placeholder: "+254712345678",
+    type: "phone",
+    maxLength: 40,
+  },
+  {
+    key: "footer_copyright",
+    label: "Footer Copyright",
+    description: "Copyright text shown at the bottom of every public page",
+    placeholder: "© 2026 Emmanuel Guru. All rights reserved.",
+    multiline: true,
+    publicVisible: true,
+    maxLength: 200,
+  },
+  {
+    key: "max_admin_limit",
+    label: "Maximum Admin Limit",
+    description: "Maximum number of invited + registered admins allowed",
+    placeholder: "5",
+    type: "number",
   },
   {
     key: "maintenance_mode",
     label: "Maintenance Mode",
-    description: "Set to true to show a maintenance notice",
+    description: "When ON, the public site shows a maintenance notice",
     placeholder: "false",
+    type: "toggle",
   },
 ];
 
@@ -125,22 +144,8 @@ const Settings = () => {
     setValues((prev) => ({ ...prev, [key]: value }));
   };
 
-  const isDirty = () => {
-    const allKeys = new Set([
-      ...Object.keys(values),
-      ...Object.keys(originalValues),
-    ]);
-    for (const key of allKeys) {
-      if ((values[key] || "") !== (originalValues[key] || "")) return true;
-    }
-    return false;
-  };
-
   const changedEntries = () => {
-    const allKeys = new Set([
-      ...Object.keys(values),
-      ...Object.keys(originalValues),
-    ]);
+    const allKeys = new Set([...Object.keys(values), ...Object.keys(originalValues)]);
     const changes: { key: string; value: string }[] = [];
     for (const key of allKeys) {
       const v = values[key] || "";
@@ -150,15 +155,17 @@ const Settings = () => {
     return changes;
   };
 
+  const dirtyChanges = changedEntries();
+  const isDirty = dirtyChanges.length > 0;
+
   const handleSave = async () => {
-    const changes = changedEntries();
-    if (changes.length === 0) {
+    if (dirtyChanges.length === 0) {
       toast.error("No changes to save");
       return;
     }
     setSaving(true);
     try {
-      const response = await bulkUpdateSettings(changes);
+      const response = await bulkUpdateSettings(dirtyChanges);
       toast.success(response?.message || "Settings saved successfully");
       await load();
     } catch (err: any) {
@@ -218,6 +225,8 @@ const Settings = () => {
     }
   };
 
+  const publicSettingCount = KNOWN_FIELDS.filter((f) => f.publicVisible).length;
+
   if (loading) {
     return (
       <div className="settings-page">
@@ -238,8 +247,13 @@ const Settings = () => {
             Configure public site metadata, contact info, and admin limits
           </p>
         </div>
-        {isDirty() && (
-          <div className="settings-header-actions">
+        <div className="settings-header-actions">
+          {isDirty && (
+            <span className="settings-dirty-chip">
+              {dirtyChanges.length} unsaved change{dirtyChanges.length === 1 ? "" : "s"}
+            </span>
+          )}
+          {isDirty && (
             <button
               className="settings-cancel-btn"
               onClick={handleReset}
@@ -247,53 +261,131 @@ const Settings = () => {
             >
               Discard
             </button>
-            <button
-              className="settings-save-btn"
-              onClick={handleSave}
-              disabled={saving}
-            >
-              {saving ? <span className="settings-spin settings-spin-dark" /> : null}
-              {saving ? "Saving..." : "Save Changes"}
-            </button>
-          </div>
-        )}
+          )}
+          <button
+            className="settings-save-btn"
+            onClick={handleSave}
+            disabled={saving || !isDirty}
+          >
+            {saving ? <span className="settings-spin settings-spin-dark" /> : null}
+            {saving ? "Saving..." : "Save Changes"}
+          </button>
+        </div>
+      </div>
+
+      <div className="settings-info-banner">
+        <div className="settings-info-row">
+          <span className="settings-info-label">Known fields</span>
+          <span className="settings-info-value">{KNOWN_FIELDS.length}</span>
+        </div>
+        <div className="settings-info-row">
+          <span className="settings-info-label">Publicly visible</span>
+          <span className="settings-info-value">{publicSettingCount}</span>
+        </div>
+        <div className="settings-info-row">
+          <span className="settings-info-label">Custom settings</span>
+          <span className="settings-info-value">{customSettings.length}</span>
+        </div>
+        <div className="settings-info-row">
+          <span className="settings-info-label">Total stored</span>
+          <span className="settings-info-value">
+            {new Set([...Object.keys(values), ...Object.keys(originalValues)]).size}
+          </span>
+        </div>
       </div>
 
       <section className="settings-section">
-        <h3 className="settings-section-title">
-          General <span>{KNOWN_FIELDS.length}</span>
-        </h3>
+        <div className="settings-section-head">
+          <h3 className="settings-section-title">
+            General <span>{KNOWN_FIELDS.length}</span>
+          </h3>
+          <span className="settings-section-note">
+            Changes affect the public portfolio in real time
+          </span>
+        </div>
         <div className="settings-grid">
           {KNOWN_FIELDS.map((field) => {
             const value = values[field.key] || "";
-            const changed = value !== (originalValues[field.key] || "");
+            const original = originalValues[field.key] || "";
+            const changed = value !== original;
+            const charCount = value.length;
+            const maxLength = field.maxLength;
+            const isToggle = field.type === "toggle";
+            const isNumber = field.type === "number";
+            const toggleOn = value === "true";
+
             return (
               <div
                 key={field.key}
-                className={`settings-field ${changed ? "settings-field-changed" : ""}`}
+                className={`settings-field ${changed ? "settings-field-changed" : ""} ${
+                  isToggle ? "settings-field-toggle" : ""
+                }`}
               >
-                <label className="settings-label">
-                  {field.label}
-                  {field.required && <span className="settings-required">*</span>}
-                </label>
-                {field.multiline ? (
+                <div className="settings-field-head">
+                  <label className="settings-label">
+                    {field.label}
+                    {field.required && <span className="settings-required">*</span>}
+                  </label>
+                  <div className="settings-field-badges">
+                    {field.publicVisible && (
+                      <span className="settings-badge settings-badge-public">Public</span>
+                    )}
+                    {changed && (
+                      <span className="settings-badge settings-badge-changed">Edited</span>
+                    )}
+                  </div>
+                </div>
+
+                {isToggle ? (
+                  <button
+                    type="button"
+                    className={`settings-toggle ${toggleOn ? "settings-toggle-on" : ""}`}
+                    onClick={() =>
+                      handleChange(field.key, toggleOn ? "false" : "true")
+                    }
+                    disabled={saving}
+                    aria-pressed={toggleOn}
+                  >
+                    <span className="settings-toggle-track">
+                      <span className="settings-toggle-thumb" />
+                    </span>
+                    <span className="settings-toggle-label">
+                      {toggleOn ? "Enabled" : "Disabled"}
+                    </span>
+                  </button>
+                ) : field.multiline ? (
                   <textarea
                     value={value}
                     onChange={(e) => handleChange(field.key, e.target.value)}
                     placeholder={field.placeholder}
                     disabled={saving}
                     rows={3}
+                    maxLength={maxLength}
                   />
                 ) : (
                   <input
-                    type="text"
+                    type={isNumber ? "number" : field.type === "email" ? "email" : "text"}
                     value={value}
                     onChange={(e) => handleChange(field.key, e.target.value)}
                     placeholder={field.placeholder}
                     disabled={saving}
+                    maxLength={maxLength}
+                    min={isNumber ? 1 : undefined}
                   />
                 )}
-                <span className="settings-hint">{field.description}</span>
+
+                <div className="settings-field-foot">
+                  <span className="settings-hint">{field.description}</span>
+                  {maxLength && !isToggle && (
+                    <span
+                      className={`settings-counter ${
+                        charCount > maxLength * 0.9 ? "settings-counter-warn" : ""
+                      }`}
+                    >
+                      {charCount}/{maxLength}
+                    </span>
+                  )}
+                </div>
               </div>
             );
           })}
@@ -326,6 +418,7 @@ const Settings = () => {
                   onChange={(e) => setNewKey(e.target.value)}
                   placeholder="my_custom_setting"
                   disabled={saving}
+                  maxLength={120}
                 />
                 <span className="settings-hint">
                   Letters, numbers, underscores only
@@ -339,7 +432,11 @@ const Settings = () => {
                   onChange={(e) => setNewValue(e.target.value)}
                   placeholder="Some value"
                   disabled={saving}
+                  maxLength={1000}
                 />
+                <span className="settings-hint">
+                  Up to 1000 characters
+                </span>
               </div>
             </div>
             <div className="settings-add-actions">
