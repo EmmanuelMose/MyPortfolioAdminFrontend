@@ -11,6 +11,8 @@ import NotFound from "./dashboad/pages/NotFound";
 
 import AdminDashboard from "./dashboad/AdminDashboard/AdminDashboard";
 import Overview from "./dashboad/AdminDashboard/overview/Overview";
+import Chat from "./dashboad/AdminDashboard/chat/Chat";
+import AdminConversations from "./dashboad/AdminDashboard/chat/AdminConversations";
 import HeroProfile from "./dashboad/AdminDashboard/hero-profile/HeroProfile";
 import HeroSkills from "./dashboad/AdminDashboard/hero-skills/HeroSkills";
 import SocialLinks from "./dashboad/AdminDashboard/social-links/SocialLinks";
@@ -31,14 +33,12 @@ import Security from "./dashboad/AdminDashboard/security/Security";
 
 const ProtectedRoute = () => {
   const { user, token } = useAuth();
-
   const savedToken = localStorage.getItem("token");
   const savedUser = localStorage.getItem("user");
 
   if ((!token && !savedToken) || (!user && !savedUser)) {
     return <Navigate to="/login" replace />;
   }
-
   return <Outlet />;
 };
 
@@ -86,6 +86,7 @@ const routes = [
         element: <AdminDashboard />,
         children: [
           { index: true, element: <DashboardRedirect /> },
+          { path: "chat", element: <Chat /> },
           { path: "hero", element: <HeroProfile /> },
           { path: "hero-skills", element: <HeroSkills /> },
           { path: "social-links", element: <SocialLinks /> },
@@ -103,6 +104,7 @@ const routes = [
             element: <RoleRoute roles={["super_admin"]} />,
             children: [
               { path: "overview", element: <Overview /> },
+              { path: "admin-conversations", element: <AdminConversations /> },
               { path: "admins", element: <Admins /> },
               { path: "settings", element: <Settings /> },
               { path: "security", element: <Security /> },

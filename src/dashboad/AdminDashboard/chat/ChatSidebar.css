@@ -1,0 +1,319 @@
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: #080808;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.chat-sidebar-head {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.chat-sidebar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chat-sidebar-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.chat-sidebar-unread-badge {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #000000;
+  background: #42e642;
+  padding: 0.1rem 0.42rem;
+  border-radius: 20px;
+}
+
+.chat-sidebar-tabs {
+  display: flex;
+  gap: 0.2rem;
+  background: #0d0d0d;
+  padding: 0.2rem;
+  border-radius: 7px;
+  border: 1px solid #1a1a1a;
+}
+
+.chat-sidebar-tab {
+  flex: 1;
+  padding: 0.32rem 0.5rem;
+  border-radius: 5px;
+  background: transparent;
+  border: none;
+  color: #8a8a8a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-sidebar-tab:hover {
+  color: #d0d0d0;
+}
+
+.chat-sidebar-tab-active {
+  background: rgba(66, 230, 66, 0.12);
+  color: #42e642;
+}
+
+.chat-sidebar-search {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  border-radius: 7px;
+  border: 1.5px solid #262626;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-size: 0.72rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.chat-sidebar-search::placeholder {
+  color: #555555;
+}
+
+.chat-sidebar-search:focus {
+  border-color: #42e642;
+  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+}
+
+.chat-sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chat-sidebar-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-sidebar-list::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
+}
+
+.chat-sidebar-empty {
+  padding: 1.4rem 0.75rem;
+  color: #6a6a6a;
+  font-size: 0.72rem;
+  text-align: center;
+  line-height: 1.55;
+}
+
+.chat-sidebar-conv,
+.chat-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #141414;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+  color: inherit;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chat-sidebar-conv:hover,
+.chat-sidebar-user:hover {
+  background: #0d0d0d;
+}
+
+.chat-sidebar-conv-active {
+  background: rgba(66, 230, 66, 0.06);
+  border-left: 2px solid #42e642;
+  padding-left: calc(0.75rem - 2px);
+}
+
+.chat-sidebar-conv-monitored {
+  border-left: 2px solid rgba(255, 170, 68, 0.55);
+  padding-left: calc(0.75rem - 2px);
+}
+
+.chat-sidebar-conv-monitored.chat-sidebar-conv-active {
+  background: rgba(255, 170, 68, 0.08);
+  border-left-color: #ffaa44;
+}
+
+.chat-sidebar-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #42e642, #429b42);
+  color: #000000;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.chat-sidebar-dot {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid #080808;
+}
+
+.chat-sidebar-dot-online {
+  background: #42e642;
+  box-shadow: 0 0 6px rgba(66, 230, 66, 0.8);
+}
+
+.chat-sidebar-dot-offline {
+  background: #444444;
+}
+
+.chat-sidebar-conv-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.chat-sidebar-conv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.chat-sidebar-conv-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.chat-sidebar-conv-time {
+  font-size: 0.6rem;
+  color: #6a6a6a;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chat-sidebar-conv-preview {
+  font-size: 0.68rem;
+  color: #8a8a8a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.chat-sidebar-conv-badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #000000;
+  background: #42e642;
+  padding: 0.08rem 0.38rem;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.chat-sidebar-monitored-pill {
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: #ffaa44;
+  background: rgba(255, 170, 68, 0.1);
+  border: 1px solid rgba(255, 170, 68, 0.35);
+  padding: 0.08rem 0.35rem;
+  border-radius: 20px;
+  align-self: flex-start;
+  margin-top: 0.1rem;
+  letter-spacing: 0.2px;
+}
+
+.chat-sidebar-user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.chat-sidebar-user-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.chat-sidebar-user-status {
+  font-size: 0.62rem;
+  color: #8a8a8a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-sidebar-super-pill {
+  font-size: 0.5rem;
+  font-weight: 800;
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 0.04rem 0.28rem;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.chat-sidebar-user-cta {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #42e642;
+  background: rgba(66, 230, 66, 0.08);
+  border: 1px solid rgba(66, 230, 66, 0.3);
+  padding: 0.2rem 0.48rem;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .chat-sidebar-conv-name {
+    font-size: 0.72rem;
+  }
+
+  .chat-sidebar-user-cta {
+    font-size: 0.56rem;
+    padding: 0.16rem 0.42rem;
+  }
+}

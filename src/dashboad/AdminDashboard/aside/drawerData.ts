@@ -13,6 +13,18 @@ export const adminDrawerData: DrawerData[] = [
     roles: ["super_admin"],
   },
   {
+    id: "chat",
+    name: "Team Chat",
+    link: "/dashboard/chat",
+    roles: ["super_admin", "admin"],
+  },
+  {
+    id: "admin-conversations",
+    name: "Admin Conversations",
+    link: "/dashboard/admin-conversations",
+    roles: ["super_admin"],
+  },
+  {
     id: "admins",
     name: "Manage Admins",
     link: "/dashboard/admins",

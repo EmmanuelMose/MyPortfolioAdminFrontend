@@ -1,0 +1,128 @@
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid #1a1a1a;
+  flex-shrink: 0;
+  background: #0a0a0a;
+}
+
+.chat-header-monitored {
+  background: linear-gradient(90deg, rgba(255, 170, 68, 0.06) 0%, #0a0a0a 100%);
+  border-bottom: 1px solid rgba(255, 170, 68, 0.25);
+}
+
+.chat-header-empty {
+  justify-content: center;
+}
+
+.chat-header-empty-text {
+  font-size: 0.74rem;
+  color: #6a6a6a;
+}
+
+.chat-header-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #141414;
+  border: 1px solid #262626;
+  color: #d0d0d0;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.chat-header-back:hover {
+  border-color: rgba(66, 230, 66, 0.5);
+  color: #42e642;
+}
+
+.chat-header-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #42e642, #429b42);
+  color: #000000;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.chat-header-avatar-monitor {
+  background: linear-gradient(135deg, #ffaa44, #c97d1c);
+}
+
+.chat-header-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid #0a0a0a;
+}
+
+.chat-header-dot-online {
+  background: #42e642;
+  box-shadow: 0 0 6px rgba(66, 230, 66, 0.8);
+}
+
+.chat-header-dot-offline {
+  background: #444444;
+}
+
+.chat-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.chat-header-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.chat-header-badge {
+  font-size: 0.5rem;
+  font-weight: 800;
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 0.04rem 0.3rem;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.chat-header-badge-monitor {
+  color: #ffaa44;
+  background: rgba(255, 170, 68, 0.12);
+  border-color: rgba(255, 170, 68, 0.4);
+}
+
+.chat-header-monitor-sep {
+  color: #8a8a8a;
+  font-weight: 700;
+  margin: 0 0.15rem;
+}
+
+.chat-header-status {
+  font-size: 0.63rem;
+  color: #8a8a8a;
+}
