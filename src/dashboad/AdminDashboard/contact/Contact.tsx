@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { toast } from "sonner";
 import {
@@ -18,8 +17,10 @@ type Filter = "all" | "pending" | "solved";
 const extractMessage = (err: any, fallback: string) => {
   const status = err?.response?.status;
   const serverMessage = err?.response?.data?.message;
-  if (serverMessage) return serverMessage;
+  if (serverMessage && typeof serverMessage === "string") return serverMessage;
   if (status === 401 || status === 403) return "You do not have permission to do that";
+  if (status === 404) return "Not found";
+  if (status === 429) return "Too many requests. Please slow down.";
   if (status) return `${fallback} (${status})`;
   return fallback;
 };
@@ -41,6 +42,12 @@ const formatDate = (raw?: string | null): string => {
   }
 };
 
+const normalizeStatus = (raw: string | null | undefined) => {
+  const v = String(raw ?? "").trim().toLowerCase();
+  if (v === "solved") return "solved";
+  return "pending";
+};
+
 const ContactManagement = () => {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,6 +64,8 @@ const ContactManagement = () => {
   const [confirmDeleteThread, setConfirmDeleteThread] = useState<Contact | null>(null);
   const [confirmDeleteMessage, setConfirmDeleteMessage] = useState<ContactMessage | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  const REPLY_MAX = 10000;
 
   const user = useMemo(() => {
     try {
@@ -76,7 +85,7 @@ const ContactManagement = () => {
       if (response?.success && Array.isArray(response.data)) {
         setContacts(response.data);
       } else {
-        toast.error("Unexpected response from server");
+        toast.error("Could not load contacts. Please try again.");
       }
     } catch (err: any) {
       toast.error(extractMessage(err, "Failed to load contacts"));
@@ -98,7 +107,7 @@ const ContactManagement = () => {
         setThreadMessages(response.data.messages || []);
       }
     } catch (err: any) {
-      toast.error(extractMessage(err, "Failed to load thread"));
+      toast.error(extractMessage(err, "Failed to load conversation"));
     } finally {
       setThreadLoading(false);
     }
@@ -127,6 +136,11 @@ const ContactManagement = () => {
       return;
     }
 
+    if (replyBody.length > REPLY_MAX) {
+      toast.error(`Reply is too long (max ${REPLY_MAX} chars)`);
+      return;
+    }
+
     setSending(true);
 
     try {
@@ -152,7 +166,7 @@ const ContactManagement = () => {
     setToggling(true);
 
     try {
-      const next = c.status === "solved" ? "pending" : "solved";
+      const next = normalizeStatus(c.status) === "solved" ? "pending" : "solved";
       const response = await updateContactStatus(c.id, next);
 
       toast.success(response?.message || "Status updated");
@@ -217,7 +231,7 @@ const ContactManagement = () => {
     let base = contacts;
 
     if (filter !== "all") {
-      base = base.filter((c) => c.status === filter);
+      base = base.filter((c) => normalizeStatus(c.status) === filter);
     }
 
     const q = search.trim().toLowerCase();
@@ -234,8 +248,8 @@ const ContactManagement = () => {
   }, [contacts, filter, search]);
 
   const counts = useMemo(() => {
-    const pending = contacts.filter((c) => c.status === "pending").length;
-    const solved = contacts.filter((c) => c.status === "solved").length;
+    const pending = contacts.filter((c) => normalizeStatus(c.status) === "pending").length;
+    const solved = contacts.filter((c) => normalizeStatus(c.status) === "solved").length;
 
     return {
       all: contacts.length,
@@ -303,61 +317,64 @@ const ContactManagement = () => {
         </div>
       ) : (
         <div className="contact-list">
-          {filtered.map((c) => (
-            <div
-              className={`contact-row ${c.status === "solved" ? "contact-row-solved" : ""}`}
-              key={c.id}
-            >
-              <div className="contact-row-main" onClick={() => openThread(c.id)}>
-                <div className="contact-row-head">
-                  <span className="contact-name">{c.name}</span>
+          {filtered.map((c) => {
+            const status = normalizeStatus(c.status);
+            return (
+              <div
+                className={`contact-row ${status === "solved" ? "contact-row-solved" : ""}`}
+                key={c.id}
+              >
+                <div className="contact-row-main" onClick={() => openThread(c.id)}>
+                  <div className="contact-row-head">
+                    <span className="contact-name">{c.name}</span>
 
-                  <span
-                    className={`contact-pill ${
-                      c.status === "solved"
-                        ? "contact-pill-solved"
-                        : "contact-pill-pending"
-                    }`}
-                  >
-                    {c.status === "solved" ? "Solved" : "Pending"}
+                    <span
+                      className={`contact-pill ${
+                        status === "solved"
+                          ? "contact-pill-solved"
+                          : "contact-pill-pending"
+                      }`}
+                    >
+                      {status === "solved" ? "Solved" : "Pending"}
+                    </span>
+
+                    <span className="contact-method">{c.contactMethod}</span>
+                  </div>
+
+                  <span className="contact-email">{c.email}</span>
+
+                  <p className="contact-preview">{c.message}</p>
+
+                  <span className="contact-meta">
+                    {c.phoneNumber} · {formatDate(c.createdAt)}
                   </span>
-
-                  <span className="contact-method">{c.contactMethod}</span>
                 </div>
 
-                <span className="contact-email">{c.email}</span>
-
-                <p className="contact-preview">{c.message}</p>
-
-                <span className="contact-meta">
-                  {c.phoneNumber} · {formatDate(c.createdAt)}
-                </span>
-              </div>
-
-              <div className="contact-row-actions">
-                <button className="contact-btn" onClick={() => openThread(c.id)}>
-                  Open
-                </button>
-
-                <button
-                  className="contact-btn"
-                  onClick={() => handleToggleStatus(c)}
-                  disabled={toggling}
-                >
-                  {c.status === "solved" ? "Reopen" : "Resolve"}
-                </button>
-
-                {isSuperAdmin && (
-                  <button
-                    className="contact-btn contact-btn-danger"
-                    onClick={() => setConfirmDeleteThread(c)}
-                  >
-                    Delete
+                <div className="contact-row-actions">
+                  <button className="contact-btn" onClick={() => openThread(c.id)}>
+                    Open
                   </button>
-                )}
+
+                  <button
+                    className="contact-btn"
+                    onClick={() => handleToggleStatus(c)}
+                    disabled={toggling}
+                  >
+                    {status === "solved" ? "Reopen" : "Resolve"}
+                  </button>
+
+                  {isSuperAdmin && (
+                    <button
+                      className="contact-btn contact-btn-danger"
+                      onClick={() => setConfirmDeleteThread(c)}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -369,11 +386,11 @@ const ContactManagement = () => {
           >
             <div className="contact-thread-head">
               <div className="contact-thread-head-text">
-                <h3>{threadContact ? threadContact.name : "Thread"}</h3>
+                <h3>{threadContact ? threadContact.name : "Conversation"}</h3>
 
                 <span className="contact-thread-sub">
                   {threadContact ? threadContact.email : ""}
-                  {threadContact && threadContact.status === "solved"
+                  {threadContact && normalizeStatus(threadContact.status) === "solved"
                     ? " · solved"
                     : ""}
                 </span>
@@ -391,13 +408,15 @@ const ContactManagement = () => {
             {threadLoading ? (
               <div className="contact-loading contact-thread-loading">
                 <span className="contact-spin" />
-                <span>Loading thread...</span>
+                <span>Loading conversation...</span>
               </div>
             ) : (
               <>
                 <div className="contact-thread-messages">
                   {threadMessages.length === 0 && (
-                    <div className="contact-thread-empty">No messages yet.</div>
+                    <div className="contact-thread-empty">
+                      No messages yet. Send the first reply below.
+                    </div>
                   )}
 
                   {threadMessages.map((m) => (
@@ -440,7 +459,7 @@ const ContactManagement = () => {
                   ))}
                 </div>
 
-                {threadContact && threadContact.status === "solved" ? (
+                {threadContact && normalizeStatus(threadContact.status) === "solved" ? (
                   <div className="contact-thread-solved">
                     This conversation is resolved. Reopen it to send a reply.
                   </div>
@@ -453,6 +472,7 @@ const ContactManagement = () => {
                       onChange={(e) => setReplySubject(e.target.value)}
                       placeholder="Subject (optional)"
                       disabled={sending}
+                      maxLength={255}
                     />
 
                     <textarea
@@ -462,7 +482,18 @@ const ContactManagement = () => {
                       placeholder="Write your reply..."
                       rows={4}
                       disabled={sending}
+                      maxLength={REPLY_MAX}
                     />
+
+                    <div className="contact-reply-meta">
+                      <span
+                        className={`contact-reply-count ${
+                          replyBody.length > REPLY_MAX * 0.9 ? "contact-reply-count-warn" : ""
+                        }`}
+                      >
+                        {replyBody.length}/{REPLY_MAX}
+                      </span>
+                    </div>
 
                     <div className="contact-reply-actions">
                       <button
@@ -502,7 +533,7 @@ const ContactManagement = () => {
 
             <p>
               The thread with <strong>{confirmDeleteThread.name}</strong> and all its messages
-              will be permanently deleted.
+              will be permanently deleted. This action cannot be undone.
             </p>
 
             <div className="contact-confirm-actions">
