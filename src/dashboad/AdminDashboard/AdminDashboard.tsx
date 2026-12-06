@@ -7,6 +7,7 @@ import "./AdminDashboard.css";
 const AdminDashboard = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(true);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -37,16 +38,30 @@ const AdminDashboard = () => {
     }
   };
 
-  const handleLogout = () => {
+  const requestLogout = () => {
+    setShowLogoutConfirm(true);
+  };
+
+  const confirmLogout = () => {
+    setShowLogoutConfirm(false);
     logout();
-    navigate("/login");
+    navigate("/", { replace: true });
+  };
+
+  const cancelLogout = () => {
+    setShowLogoutConfirm(false);
   };
 
   const roleLabel = user?.role === "super_admin" ? "Super Admin" : "Admin";
   const roleClass = user?.role === "super_admin" ? "role-super" : "role-admin";
   const getInitials = () => {
-    if (!user?.email) return "AD";
-    return user.email.substring(0, 2).toUpperCase();
+    if (user?.firstName && user?.lastName) {
+      return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
+    }
+    if (user?.email) {
+      return user.email.substring(0, 2).toUpperCase();
+    }
+    return "AD";
   };
 
   return (
@@ -60,7 +75,7 @@ const AdminDashboard = () => {
           isSidebarOpen={isMobileOpen ? true : isDrawerOpen}
           onToggle={toggleDrawer}
           onCloseMobile={() => setIsMobileOpen(false)}
-          onLogout={handleLogout}
+          onLogout={requestLogout}
         />
       </div>
 
@@ -94,6 +109,25 @@ const AdminDashboard = () => {
           </div>
         </main>
       </div>
+
+      {showLogoutConfirm && (
+        <div className="logout-confirm-overlay" onClick={cancelLogout}>
+          <div className="logout-confirm-card" onClick={(e) => e.stopPropagation()}>
+            <h4>Log out of your account?</h4>
+            <p>
+              You will be signed out of the admin panel and returned to the public site.
+            </p>
+            <div className="logout-confirm-actions">
+              <button className="logout-confirm-no" onClick={cancelLogout}>
+                No, Stay
+              </button>
+              <button className="logout-confirm-yes" onClick={confirmLogout}>
+                Yes, Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

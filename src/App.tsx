@@ -7,8 +7,10 @@ import Login from "./dashboad/pages/Login";
 import Register from "./dashboad/pages/Register";
 import ForgotPassword from "./dashboad/pages/ForgetPassword";
 import Verify2FA from "./dashboad/pages/Verify2FA";
+import NotFound from "./dashboad/pages/NotFound";
 
 import AdminDashboard from "./dashboad/AdminDashboard/AdminDashboard";
+import Overview from "./dashboad/AdminDashboard/overview/Overview";
 import HeroProfile from "./dashboad/AdminDashboard/hero-profile/HeroProfile";
 import HeroSkills from "./dashboad/AdminDashboard/hero-skills/HeroSkills";
 import SocialLinks from "./dashboad/AdminDashboard/social-links/SocialLinks";
@@ -29,15 +31,14 @@ import Security from "./dashboad/AdminDashboard/security/Security";
 
 const ProtectedRoute = () => {
   const { user, token } = useAuth();
-  
-  // Hard fallback: If React state hasn't updated yet, check localStorage directly
+
   const savedToken = localStorage.getItem("token");
   const savedUser = localStorage.getItem("user");
 
   if ((!token && !savedToken) || (!user && !savedUser)) {
     return <Navigate to="/login" replace />;
   }
-  
+
   return <Outlet />;
 };
 
@@ -47,6 +48,28 @@ const RoleRoute = ({ roles }: { roles: ("super_admin" | "admin")[] }) => {
     return <Navigate to="/dashboard/hero" replace />;
   }
   return <Outlet />;
+};
+
+const DashboardRedirect = () => {
+  const { user } = useAuth();
+  const savedUser = localStorage.getItem("user");
+
+  let role: "super_admin" | "admin" | null = user?.role ?? null;
+  if (!role && savedUser) {
+    try {
+      const parsed = JSON.parse(savedUser);
+      if (parsed?.role === "super_admin" || parsed?.role === "admin") {
+        role = parsed.role;
+      }
+    } catch {
+      role = null;
+    }
+  }
+
+  if (role === "super_admin") {
+    return <Navigate to="/dashboard/overview" replace />;
+  }
+  return <Navigate to="/dashboard/hero" replace />;
 };
 
 const routes = [
@@ -62,7 +85,7 @@ const routes = [
         path: "/dashboard",
         element: <AdminDashboard />,
         children: [
-          { index: true, element: <Navigate to="/dashboard/hero" replace /> },
+          { index: true, element: <DashboardRedirect /> },
           { path: "hero", element: <HeroProfile /> },
           { path: "hero-skills", element: <HeroSkills /> },
           { path: "social-links", element: <SocialLinks /> },
@@ -79,16 +102,18 @@ const routes = [
           {
             element: <RoleRoute roles={["super_admin"]} />,
             children: [
+              { path: "overview", element: <Overview /> },
               { path: "admins", element: <Admins /> },
               { path: "settings", element: <Settings /> },
-              { path: "logs", element: <Logs /> },
               { path: "security", element: <Security /> },
+              { path: "logs", element: <Logs /> },
             ],
           },
         ],
       },
     ],
   },
+  { path: "*", element: <NotFound /> },
 ];
 
 function AppRoutes() {

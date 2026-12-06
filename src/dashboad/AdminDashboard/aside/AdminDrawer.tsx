@@ -21,8 +21,25 @@ const AdminDrawer = ({ isSidebarOpen, onToggle, onCloseMobile, onLogout }: Admin
   };
 
   const getInitials = () => {
-    if (!user?.email) return "AD";
-    return user.email.substring(0, 2).toUpperCase();
+    if (user?.firstName && user?.lastName) {
+      return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
+    }
+    if (user?.email) {
+      return user.email.substring(0, 2).toUpperCase();
+    }
+    return "AD";
+  };
+
+  const getDisplayName = () => {
+    if (user?.firstName || user?.lastName) {
+      return [user.firstName, user.middleName, user.lastName]
+        .filter(Boolean)
+        .join(" ");
+    }
+    if (user?.email) {
+      return user.email.split("@")[0];
+    }
+    return "Admin";
   };
 
   const filteredNavItems = useMemo(() => {
@@ -49,7 +66,12 @@ const AdminDrawer = ({ isSidebarOpen, onToggle, onCloseMobile, onLogout }: Admin
       <div className="admin-drawer-user">
         <div className="admin-drawer-user-avatar">{getInitials()}</div>
         <div className={`admin-drawer-user-info ${isSidebarOpen ? "opacity-100" : "opacity-0"}`}>
-          <span className="admin-drawer-user-name">{user?.email || "Admin"}</span>
+          <span className="admin-drawer-user-name" title={getDisplayName()}>
+            {getDisplayName()}
+          </span>
+          <span className="admin-drawer-user-email" title={user?.email || ""}>
+            {user?.email || "admin@portfolio.dev"}
+          </span>
           <span className="admin-drawer-user-role">{displayRole}</span>
         </div>
       </div>

@@ -128,50 +128,75 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 14px;
+  padding: 18px 14px;
   border-bottom: 1px solid #1e1e1e;
   flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(66, 230, 66, 0.03) 0%, transparent 100%);
 }
 
 .admin-drawer-user-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   color: #000000;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 0 0 2px rgba(66, 230, 66, 0.25), 0 4px 14px rgba(66, 230, 66, 0.3);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-drawer-user:hover .admin-drawer-user-avatar {
+  transform: scale(1.04);
 }
 
 .admin-drawer-user-info {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   transition: opacity 0.25s ease, width 0.25s ease;
   overflow: hidden;
   min-width: 0;
+  flex: 1;
 }
 
 .admin-drawer-user-name {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 160px;
+  line-height: 1.35;
+}
+
+.admin-drawer-user-email {
+  font-size: 11px;
+  color: #8a8a8a;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+  transition: color 0.25s ease;
+}
+
+.admin-drawer-user:hover .admin-drawer-user-email {
+  color: #b8b8b8;
 }
 
 .admin-drawer-user-role {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-top: 2px;
 }
 
 .admin-drawer-nav {
@@ -215,6 +240,7 @@
 .admin-drawer-link:hover {
   background: rgba(66, 230, 66, 0.08);
   color: var(--primary);
+  transform: translateX(2px);
 }
 
 .admin-drawer-link-active {
@@ -301,6 +327,7 @@
   border-color: #ff5555;
   color: #ff7777;
   box-shadow: 0 0 20px rgba(255, 60, 60, 0.25);
+  transform: translateY(-1px);
 }
 
 .admin-drawer-logout .admin-drawer-glyph {

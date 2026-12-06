@@ -7,6 +7,12 @@ export type DrawerData = {
 
 export const adminDrawerData: DrawerData[] = [
   {
+    id: "overview",
+    name: "Dashboard",
+    link: "/dashboard/overview",
+    roles: ["super_admin"],
+  },
+  {
     id: "admins",
     name: "Manage Admins",
     link: "/dashboard/admins",
@@ -79,17 +85,17 @@ export const adminDrawerData: DrawerData[] = [
     roles: ["super_admin", "admin"],
   },
   {
+    id: "contact",
+    name: "Contact Inbox",
+    link: "/dashboard/contact",
+    roles: ["super_admin", "admin"],
+  },
+  {
     id: "download-requests",
     name: "Download Requests",
     link: "/dashboard/download-requests",
     roles: ["super_admin", "admin"],
   },
-  {
-  id: "contact",
-  name: "Contact Inbox",
-  link: "/dashboard/contact",
-  roles: ["super_admin", "admin"],
-},
   {
     id: "settings",
     name: "Settings",
