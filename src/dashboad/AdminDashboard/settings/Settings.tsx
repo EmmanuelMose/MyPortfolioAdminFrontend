@@ -273,239 +273,239 @@ const Settings = () => {
         </div>
       </div>
 
-      <div className="settings-info-banner">
-        <div className="settings-info-row">
-          <span className="settings-info-label">Known fields</span>
-          <span className="settings-info-value">{KNOWN_FIELDS.length}</span>
-        </div>
-        <div className="settings-info-row">
-          <span className="settings-info-label">Publicly visible</span>
-          <span className="settings-info-value">{publicSettingCount}</span>
-        </div>
-        <div className="settings-info-row">
-          <span className="settings-info-label">Custom settings</span>
-          <span className="settings-info-value">{customSettings.length}</span>
-        </div>
-        <div className="settings-info-row">
-          <span className="settings-info-label">Total stored</span>
-          <span className="settings-info-value">
-            {new Set([...Object.keys(values), ...Object.keys(originalValues)]).size}
-          </span>
-        </div>
-      </div>
-
-      <section className="settings-section">
-        <div className="settings-section-head">
-          <h3 className="settings-section-title">
-            General <span>{KNOWN_FIELDS.length}</span>
-          </h3>
-          <span className="settings-section-note">
-            Changes affect the public portfolio in real time
-          </span>
-        </div>
-        <div className="settings-grid">
-          {KNOWN_FIELDS.map((field) => {
-            const value = values[field.key] || "";
-            const original = originalValues[field.key] || "";
-            const changed = value !== original;
-            const charCount = value.length;
-            const maxLength = field.maxLength;
-            const isToggle = field.type === "toggle";
-            const isNumber = field.type === "number";
-            const toggleOn = value === "true";
-
-            return (
-              <div
-                key={field.key}
-                className={`settings-field ${changed ? "settings-field-changed" : ""} ${
-                  isToggle ? "settings-field-toggle" : ""
-                }`}
-              >
-                <div className="settings-field-head">
-                  <label className="settings-label">
-                    {field.label}
-                    {field.required && <span className="settings-required">*</span>}
-                  </label>
-                  <div className="settings-field-badges">
-                    {field.publicVisible && (
-                      <span className="settings-badge settings-badge-public">Public</span>
-                    )}
-                    {changed && (
-                      <span className="settings-badge settings-badge-changed">Edited</span>
-                    )}
-                  </div>
-                </div>
-
-                {isToggle ? (
-                  <button
-                    type="button"
-                    className={`settings-toggle ${toggleOn ? "settings-toggle-on" : ""}`}
-                    onClick={() =>
-                      handleChange(field.key, toggleOn ? "false" : "true")
-                    }
-                    disabled={saving}
-                    aria-pressed={toggleOn}
-                  >
-                    <span className="settings-toggle-track">
-                      <span className="settings-toggle-thumb" />
-                    </span>
-                    <span className="settings-toggle-label">
-                      {toggleOn ? "Enabled" : "Disabled"}
-                    </span>
-                  </button>
-                ) : field.multiline ? (
-                  <textarea
-                    value={value}
-                    onChange={(e) => handleChange(field.key, e.target.value)}
-                    placeholder={field.placeholder}
-                    disabled={saving}
-                    rows={3}
-                    maxLength={maxLength}
-                  />
-                ) : (
-                  <input
-                    type={isNumber ? "number" : field.type === "email" ? "email" : "text"}
-                    value={value}
-                    onChange={(e) => handleChange(field.key, e.target.value)}
-                    placeholder={field.placeholder}
-                    disabled={saving}
-                    maxLength={maxLength}
-                    min={isNumber ? 1 : undefined}
-                  />
-                )}
-
-                <div className="settings-field-foot">
-                  <span className="settings-hint">{field.description}</span>
-                  {maxLength && !isToggle && (
-                    <span
-                      className={`settings-counter ${
-                        charCount > maxLength * 0.9 ? "settings-counter-warn" : ""
-                      }`}
-                    >
-                      {charCount}/{maxLength}
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="settings-section">
-        <div className="settings-section-head">
-          <h3 className="settings-section-title">
-            Custom Settings <span>{customSettings.length}</span>
-          </h3>
-          {!showAddForm && (
-            <button
-              className="settings-add-btn"
-              onClick={() => setShowAddForm(true)}
-            >
-              Add Setting
-            </button>
-          )}
-        </div>
-
-        {showAddForm && (
-          <div className="settings-add-form">
-            <div className="settings-add-grid">
-              <div className="settings-field">
-                <label className="settings-label">Key</label>
-                <input
-                  type="text"
-                  value={newKey}
-                  onChange={(e) => setNewKey(e.target.value)}
-                  placeholder="my_custom_setting"
-                  disabled={saving}
-                  maxLength={120}
-                />
-                <span className="settings-hint">
-                  Letters, numbers, underscores only
-                </span>
-              </div>
-              <div className="settings-field">
-                <label className="settings-label">Value</label>
-                <input
-                  type="text"
-                  value={newValue}
-                  onChange={(e) => setNewValue(e.target.value)}
-                  placeholder="Some value"
-                  disabled={saving}
-                  maxLength={1000}
-                />
-                <span className="settings-hint">
-                  Up to 1000 characters
-                </span>
-              </div>
-            </div>
-            <div className="settings-add-actions">
-              <button
-                className="settings-cancel-btn"
-                onClick={() => {
-                  setShowAddForm(false);
-                  setNewKey("");
-                  setNewValue("");
-                }}
-                disabled={saving}
-              >
-                Cancel
-              </button>
-              <button
-                className="settings-save-btn"
-                onClick={handleAddCustom}
-                disabled={saving}
-              >
-                {saving ? <span className="settings-spin settings-spin-dark" /> : null}
-                {saving ? "Adding..." : "Add"}
-              </button>
-            </div>
+      <div className="settings-scroll">
+        <div className="settings-info-banner">
+          <div className="settings-info-row">
+            <span className="settings-info-label">Known fields</span>
+            <span className="settings-info-value">{KNOWN_FIELDS.length}</span>
           </div>
-        )}
-
-        {customSettings.length === 0 ? (
-          <div className="settings-empty">
-            No custom settings yet. Add one above to store arbitrary configuration.
+          <div className="settings-info-row">
+            <span className="settings-info-label">Publicly visible</span>
+            <span className="settings-info-value">{publicSettingCount}</span>
           </div>
-        ) : (
-          <div className="settings-custom-list">
-            {customSettings.map((s) => {
-              const value = values[s.settingKey] || "";
-              const changed = value !== (originalValues[s.settingKey] || "");
+          <div className="settings-info-row">
+            <span className="settings-info-label">Custom settings</span>
+            <span className="settings-info-value">{customSettings.length}</span>
+          </div>
+          <div className="settings-info-row">
+            <span className="settings-info-label">Total stored</span>
+            <span className="settings-info-value">
+              {new Set([...Object.keys(values), ...Object.keys(originalValues)]).size}
+            </span>
+          </div>
+        </div>
+
+        <section className="settings-section">
+          <div className="settings-section-head">
+            <h3 className="settings-section-title">
+              General <span>{KNOWN_FIELDS.length}</span>
+            </h3>
+            <span className="settings-section-note">
+              Changes affect the public portfolio in real time
+            </span>
+          </div>
+          <div className="settings-grid">
+            {KNOWN_FIELDS.map((field) => {
+              const value = values[field.key] || "";
+              const original = originalValues[field.key] || "";
+              const changed = value !== original;
+              const charCount = value.length;
+              const maxLength = field.maxLength;
+              const isToggle = field.type === "toggle";
+              const isNumber = field.type === "number";
+              const toggleOn = value === "true";
+
               return (
                 <div
-                  className={`settings-custom-item ${
-                    changed ? "settings-custom-item-changed" : ""
-                  }`}
-                  key={s.settingKey}
+                  key={field.key}
+                  className={`settings-field ${
+                    changed ? "settings-field-changed" : ""
+                  } ${isToggle ? "settings-field-toggle" : ""}`}
                 >
-                  <div className="settings-custom-key">
-                    <span className="settings-custom-key-text">{s.settingKey}</span>
-                    {changed && <span className="settings-custom-badge">Edited</span>}
+                  <div className="settings-field-head">
+                    <label className="settings-label">
+                      {field.label}
+                      {field.required && <span className="settings-required">*</span>}
+                    </label>
+                    <div className="settings-field-badges">
+                      {field.publicVisible && (
+                        <span className="settings-badge settings-badge-public">Public</span>
+                      )}
+                      {changed && (
+                        <span className="settings-badge settings-badge-changed">Edited</span>
+                      )}
+                    </div>
                   </div>
-                  <div className="settings-custom-value">
-                    <input
-                      type="text"
-                      value={value}
-                      onChange={(e) => handleChange(s.settingKey, e.target.value)}
-                      placeholder="Value"
+
+                  {isToggle ? (
+                    <button
+                      type="button"
+                      className={`settings-toggle ${toggleOn ? "settings-toggle-on" : ""}`}
+                      onClick={() =>
+                        handleChange(field.key, toggleOn ? "false" : "true")
+                      }
                       disabled={saving}
+                      aria-pressed={toggleOn}
+                    >
+                      <span className="settings-toggle-track">
+                        <span className="settings-toggle-thumb" />
+                      </span>
+                      <span className="settings-toggle-label">
+                        {toggleOn ? "Enabled" : "Disabled"}
+                      </span>
+                    </button>
+                  ) : field.multiline ? (
+                    <textarea
+                      value={value}
+                      onChange={(e) => handleChange(field.key, e.target.value)}
+                      placeholder={field.placeholder}
+                      disabled={saving}
+                      rows={3}
+                      maxLength={maxLength}
                     />
+                  ) : (
+                    <input
+                      type={isNumber ? "number" : field.type === "email" ? "email" : "text"}
+                      value={value}
+                      onChange={(e) => handleChange(field.key, e.target.value)}
+                      placeholder={field.placeholder}
+                      disabled={saving}
+                      maxLength={maxLength}
+                      min={isNumber ? 1 : undefined}
+                    />
+                  )}
+
+                  <div className="settings-field-foot">
+                    <span className="settings-hint">{field.description}</span>
+                    {maxLength && !isToggle && (
+                      <span
+                        className={`settings-counter ${
+                          charCount > maxLength * 0.9 ? "settings-counter-warn" : ""
+                        }`}
+                      >
+                        {charCount}/{maxLength}
+                      </span>
+                    )}
                   </div>
-                  <button
-                    className="settings-delete-btn"
-                    onClick={() => setConfirmDelete(s)}
-                    disabled={saving || deletingKey === s.settingKey}
-                    title="Delete setting"
-                  >
-                    Delete
-                  </button>
                 </div>
               );
             })}
           </div>
-        )}
-      </section>
+        </section>
+
+        <section className="settings-section">
+          <div className="settings-section-head">
+            <h3 className="settings-section-title">
+              Custom Settings <span>{customSettings.length}</span>
+            </h3>
+            {!showAddForm && (
+              <button
+                className="settings-add-btn"
+                onClick={() => setShowAddForm(true)}
+              >
+                Add Setting
+              </button>
+            )}
+          </div>
+
+          {showAddForm && (
+            <div className="settings-add-form">
+              <div className="settings-add-grid">
+                <div className="settings-field">
+                  <label className="settings-label">Key</label>
+                  <input
+                    type="text"
+                    value={newKey}
+                    onChange={(e) => setNewKey(e.target.value)}
+                    placeholder="my_custom_setting"
+                    disabled={saving}
+                    maxLength={120}
+                  />
+                  <span className="settings-hint">
+                    Letters, numbers, underscores only
+                  </span>
+                </div>
+                <div className="settings-field">
+                  <label className="settings-label">Value</label>
+                  <input
+                    type="text"
+                    value={newValue}
+                    onChange={(e) => setNewValue(e.target.value)}
+                    placeholder="Some value"
+                    disabled={saving}
+                    maxLength={1000}
+                  />
+                  <span className="settings-hint">Up to 1000 characters</span>
+                </div>
+              </div>
+              <div className="settings-add-actions">
+                <button
+                  className="settings-cancel-btn"
+                  onClick={() => {
+                    setShowAddForm(false);
+                    setNewKey("");
+                    setNewValue("");
+                  }}
+                  disabled={saving}
+                >
+                  Cancel
+                </button>
+                <button
+                  className="settings-save-btn"
+                  onClick={handleAddCustom}
+                  disabled={saving}
+                >
+                  {saving ? <span className="settings-spin settings-spin-dark" /> : null}
+                  {saving ? "Adding..." : "Add"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {customSettings.length === 0 ? (
+            <div className="settings-empty">
+              No custom settings yet. Add one above to store arbitrary configuration.
+            </div>
+          ) : (
+            <div className="settings-custom-list">
+              {customSettings.map((s) => {
+                const value = values[s.settingKey] || "";
+                const changed = value !== (originalValues[s.settingKey] || "");
+                return (
+                  <div
+                    className={`settings-custom-item ${
+                      changed ? "settings-custom-item-changed" : ""
+                    }`}
+                    key={s.settingKey}
+                  >
+                    <div className="settings-custom-key">
+                      <span className="settings-custom-key-text">{s.settingKey}</span>
+                      {changed && <span className="settings-custom-badge">Edited</span>}
+                    </div>
+                    <div className="settings-custom-value">
+                      <input
+                        type="text"
+                        value={value}
+                        onChange={(e) => handleChange(s.settingKey, e.target.value)}
+                        placeholder="Value"
+                        disabled={saving}
+                      />
+                    </div>
+                    <button
+                      className="settings-delete-btn"
+                      onClick={() => setConfirmDelete(s)}
+                      disabled={saving || deletingKey === s.settingKey}
+                      title="Delete setting"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      </div>
 
       {confirmDelete && (
         <div
@@ -518,8 +518,8 @@ const Settings = () => {
           >
             <h4>Delete this setting?</h4>
             <p>
-              Setting <strong>{confirmDelete.settingKey}</strong> will be
-              permanently removed. Its current value is{" "}
+              Setting <strong>{confirmDelete.settingKey}</strong> will be permanently
+              removed. Its current value is{" "}
               <strong>{confirmDelete.settingValue || "(empty)"}</strong>.
             </p>
             <div className="settings-confirm-actions">
