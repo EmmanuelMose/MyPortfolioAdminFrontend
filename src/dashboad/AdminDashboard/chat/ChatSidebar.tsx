@@ -18,13 +18,21 @@ type Props = {
 
 type Tab = "chats" | "people" | "all";
 
-const initialsOf = (p: ChatParticipant | null) =>
-  p
-    ? `${p.firstName?.[0] || ""}${p.lastName?.[0] || ""}`.toUpperCase() || "?"
-    : "?";
+const initialsOf = (p: ChatParticipant | null) => {
+  if (!p) return "?";
+  if (p.role === "visitor") {
+    const label = p.username || p.email || "?";
+    return label.slice(0, 2).toUpperCase();
+  }
+  return `${p.firstName?.[0] || ""}${p.lastName?.[0] || ""}`.toUpperCase() || "?";
+};
 
-const displayName = (p: ChatParticipant | null) =>
-  p ? `${p.firstName} ${p.lastName}`.trim() || "Unknown" : "Unknown";
+const displayName = (p: ChatParticipant | null) => {
+  if (!p) return "Unknown";
+  if (p.role === "visitor") return p.username || p.email || "Visitor";
+  const full = `${p.firstName || ""} ${p.lastName || ""}`.trim();
+  return full || "Unknown";
+};
 
 const formatTime = (raw: string | null): string => {
   if (!raw) return "";
@@ -45,18 +53,18 @@ const formatTime = (raw: string | null): string => {
   }
 };
 
+const isMineConv = (c: ChatConversation, meId: number) =>
+  (c.participantAType === "admin" && c.participantAId === meId) ||
+  (c.participantBType === "admin" && c.participantBId === meId);
+
 const conversationTitle = (
   c: ChatConversation,
   currentUserId: number,
   isSuperAdmin: boolean
 ): string => {
-  const inIt =
-    c.participantAId === currentUserId || c.participantBId === currentUserId;
-  if (inIt) return displayName(c.otherParticipant);
+  if (isMineConv(c, currentUserId)) return displayName(c.otherParticipant);
   if (isSuperAdmin && c.participants.length >= 2) {
-    return c.participants
-      .map((p) => `${p.firstName} ${p.lastName}`.trim())
-      .join(" ↔ ");
+    return c.participants.map(displayName).join(" ↔ ");
   }
   return displayName(c.otherParticipant);
 };
@@ -75,13 +83,14 @@ const ChatSidebar = ({
   const [tab, setTab] = useState<Tab>("chats");
 
   const filteredConversations = useMemo(() => {
-    const base =
-      tab === "all" && isSuperAdmin
-        ? conversations
-        : conversations.filter(
-            (c) =>
-              c.participantAId === currentUserId || c.participantBId === currentUserId
-          );
+    let base: ChatConversation[];
+
+    if (isSuperAdmin) {
+      base = tab === "chats" ? conversations.filter((c) => isMineConv(c, currentUserId)) : conversations;
+    } else {
+      base = conversations.filter((c) => isMineConv(c, currentUserId));
+    }
+
     const q = search.trim().toLowerCase();
     if (!q) return base;
     return base.filter((c) => {
@@ -93,7 +102,7 @@ const ChatSidebar = ({
 
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const base = users.filter((u) => u.id !== currentUserId);
+    const base = users.filter((u) => !(u.role === "admin" && u.id === currentUserId));
     if (!q) return base;
     return base.filter((u) => displayName(u).toLowerCase().includes(q));
   }, [users, search, currentUserId]);
@@ -101,10 +110,7 @@ const ChatSidebar = ({
   const unreadTotal = useMemo(
     () =>
       conversations
-        .filter(
-          (c) =>
-            c.participantAId === currentUserId || c.participantBId === currentUserId
-        )
+        .filter((c) => isMineConv(c, currentUserId))
         .reduce((s, c) => s + (c.unreadCount || 0), 0),
     [conversations, currentUserId]
   );
@@ -166,7 +172,7 @@ const ChatSidebar = ({
               const isOnline = onlineIds.has(u.id);
               return (
                 <button
-                  key={u.id}
+                  key={`${u.role}:${u.id}`}
                   className="chat-sidebar-user"
                   onClick={() => onStartWithUser(u.id)}
                 >
@@ -203,16 +209,24 @@ const ChatSidebar = ({
         ) : (
           filteredConversations.map((c) => {
             const isActive = c.id === activeConversationId;
-            const inIt =
-              c.participantAId === currentUserId || c.participantBId === currentUserId;
-            const otherOnline =
-              c.otherParticipant && onlineIds.has(c.otherParticipant.id);
+            const mine = isMineConv(c, currentUserId);
 
-            const showMonitored = isSuperAdmin && !inIt;
+            const peerOnline =
+              mine && c.otherParticipant && c.otherParticipant.role !== "visitor"
+                ? onlineIds.has(c.otherParticipant.id)
+                : false;
 
-            const onlineIndicator = inIt
-              ? otherOnline
-              : c.participants.some((p) => onlineIds.has(p.id));
+            const showMonitored = isSuperAdmin && !mine;
+
+            const onlineIndicator = mine
+              ? peerOnline
+              : c.participants.some(
+                  (p) => p.role !== "visitor" && onlineIds.has(p.id)
+                );
+
+            const previewPeer = mine
+              ? c.otherParticipant
+              : c.participants[0] || null;
 
             return (
               <button
@@ -223,9 +237,7 @@ const ChatSidebar = ({
                 onClick={() => onSelectConversation(c.id)}
               >
                 <div className="chat-sidebar-avatar">
-                  {inIt
-                    ? initialsOf(c.otherParticipant)
-                    : initialsOf(c.participants[0] || null)}
+                  {initialsOf(previewPeer)}
                   <span
                     className={`chat-sidebar-dot ${
                       onlineIndicator
@@ -247,7 +259,7 @@ const ChatSidebar = ({
                     <span className="chat-sidebar-conv-preview">
                       {c.lastMessagePreview || "No messages yet"}
                     </span>
-                    {c.unreadCount > 0 && inIt && (
+                    {c.unreadCount > 0 && mine && (
                       <span className="chat-sidebar-conv-badge">{c.unreadCount}</span>
                     )}
                   </div>

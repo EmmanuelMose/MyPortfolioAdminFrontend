@@ -26,6 +26,13 @@ const extractMessage = (err: any, fallback: string) => {
   return fallback;
 };
 
+const displayName = (p: ChatParticipant | null) => {
+  if (!p) return "Unknown";
+  if (p.role === "visitor") return p.username || p.email || "Visitor";
+  const full = `${p.firstName || ""} ${p.lastName || ""}`.trim();
+  return full || "Unknown";
+};
+
 const Chat = () => {
   const me = useMemo(() => {
     try {
@@ -62,8 +69,14 @@ const Chat = () => {
 
   const isMonitoredView = useMemo(() => {
     if (!isSuperAdmin || !activeConversation) return false;
-    return !activeConversation.isSuperAdminInvolved;
-  }, [isSuperAdmin, activeConversation]);
+    const isInA =
+      activeConversation.participantAType === "admin" &&
+      activeConversation.participantAId === meId;
+    const isInB =
+      activeConversation.participantBType === "admin" &&
+      activeConversation.participantBId === meId;
+    return !isInA && !isInB;
+  }, [isSuperAdmin, activeConversation, meId]);
 
   const typingTimer = useRef<number | null>(null);
 
@@ -248,17 +261,23 @@ const Chat = () => {
     };
   }, []);
 
+  const peerType = useCallback(
+    (peer: ChatParticipant | null): "admin" | "visitor" =>
+      peer?.role === "visitor" ? "visitor" : "admin",
+    []
+  );
+
   const handleSend = useCallback(
     async (body: string) => {
       if (!activeConversation || !activePeer) throw new Error("No active conversation");
-      const res = await sendMessage(activePeer.id, body);
+      const res = await sendMessage(activePeer.id, body, peerType(activePeer));
       if (!res.ok) throw new Error(res.error || "Failed to send");
       if (res.message) {
         setMessages((prev) => [...prev, res.message]);
       }
       loadConversations();
     },
-    [activeConversation, activePeer, sendMessage, loadConversations]
+    [activeConversation, activePeer, sendMessage, peerType, loadConversations]
   );
 
   const handleEdit = useCallback(
@@ -278,9 +297,9 @@ const Chat = () => {
   const handleTyping = useCallback(
     (isTyping: boolean) => {
       if (!activeConversation || !activePeer) return;
-      sendTyping(activePeer.id, activeConversation.id, isTyping);
+      sendTyping(activePeer.id, activeConversation.id, isTyping, peerType(activePeer));
     },
-    [activeConversation, activePeer, sendTyping]
+    [activeConversation, activePeer, sendTyping, peerType]
   );
 
   const handleDeleteActive = () => {
@@ -310,12 +329,10 @@ const Chat = () => {
   const confirmDeleteLabel = useMemo(() => {
     if (!confirmDelete) return "";
     if (confirmDelete.participants.length >= 2) {
-      return confirmDelete.participants
-        .map((p) => `${p.firstName} ${p.lastName}`)
-        .join(" ↔ ");
+      return confirmDelete.participants.map(displayName).join(" ↔ ");
     }
     if (confirmDelete.otherParticipant) {
-      return `${confirmDelete.otherParticipant.firstName} ${confirmDelete.otherParticipant.lastName}`;
+      return displayName(confirmDelete.otherParticipant);
     }
     return "this conversation";
   }, [confirmDelete]);
@@ -327,8 +344,8 @@ const Chat = () => {
           <h1 className="chat-page-title">Team Chat</h1>
           <p className="chat-page-subtitle">
             {isSuperAdmin
-              ? "Monitor all admin conversations or chat privately with any admin."
-              : "Direct messages between you and other admins or the Super Admin."}{" "}
+              ? "Monitor all conversations, including visitor chats, admin↔admin and super-admin threads."
+              : "Direct messages between you and other admins, the Super Admin, or visitors."}{" "}
             {connected ? (
               <span className="chat-page-status chat-page-status-online">Connected</span>
             ) : (
@@ -385,7 +402,7 @@ const Chat = () => {
             <h4>Delete this conversation?</h4>
             <p>
               The entire thread between <strong>{confirmDeleteLabel}</strong> will be
-              hidden from both participants. Only Super Admins can do this.
+              hidden from all participants. Only Super Admins can do this.
             </p>
             <div className="chat-page-confirm-actions">
               <button

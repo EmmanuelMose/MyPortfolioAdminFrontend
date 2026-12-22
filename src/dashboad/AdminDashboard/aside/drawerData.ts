@@ -20,7 +20,7 @@ export const adminDrawerData: DrawerData[] = [
   },
   {
     id: "admin-conversations",
-    name: "Admin Conversations",
+    name: "Conversations",
     link: "/dashboard/admin-conversations",
     roles: ["super_admin"],
   },

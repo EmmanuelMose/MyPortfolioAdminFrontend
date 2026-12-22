@@ -19,11 +19,19 @@ const extractMessage = (err: any, fallback: string) => {
   return fallback;
 };
 
-const fullName = (p: ChatParticipant) =>
-  `${p.firstName} ${p.lastName}`.trim() || "Unknown";
+const displayName = (p: ChatParticipant) => {
+  if (p.role === "visitor") return p.username || p.email || "Visitor";
+  const full = `${p.firstName || ""} ${p.lastName || ""}`.trim();
+  return full || "Unknown";
+};
 
-const initialsOf = (p: ChatParticipant) =>
-  `${p.firstName?.[0] || ""}${p.lastName?.[0] || ""}`.toUpperCase() || "?";
+const initialsOf = (p: ChatParticipant) => {
+  if (p.role === "visitor") {
+    const label = p.username || p.email || "?";
+    return label.slice(0, 2).toUpperCase();
+  }
+  return `${p.firstName?.[0] || ""}${p.lastName?.[0] || ""}`.toUpperCase() || "?";
+};
 
 const formatDate = (raw: string): string => {
   try {
@@ -41,7 +49,7 @@ const formatDate = (raw: string): string => {
   }
 };
 
-type Filter = "all" | "admin-admin" | "super-admin";
+type Filter = "all" | "admin-admin" | "super-admin" | "visitor";
 
 const AdminConversations = () => {
   const [conversations, setConversations] = useState<AdminConversation[]>([]);
@@ -100,23 +108,30 @@ const AdminConversations = () => {
   const filtered = useMemo(() => {
     let base = conversations;
     if (filter === "admin-admin") {
-      base = base.filter((c) => !c.isSuperAdminInvolved);
+      base = base.filter((c) => !c.isSuperAdminInvolved && !c.isVisitorInvolved);
     } else if (filter === "super-admin") {
-      base = base.filter((c) => c.isSuperAdminInvolved);
+      base = base.filter((c) => c.isSuperAdminInvolved && !c.isVisitorInvolved);
+    } else if (filter === "visitor") {
+      base = base.filter((c) => c.isVisitorInvolved);
     }
     const q = search.trim().toLowerCase();
     if (!q) return base;
     return base.filter((c) => {
-      const names = c.participants.map(fullName).join(" ").toLowerCase();
+      const names = c.participants.map(displayName).join(" ").toLowerCase();
       const preview = (c.lastMessagePreview || "").toLowerCase();
       return names.includes(q) || preview.includes(q);
     });
   }, [conversations, filter, search]);
 
   const counts = useMemo(() => {
-    const adminAdmin = conversations.filter((c) => !c.isSuperAdminInvolved).length;
-    const superAdmin = conversations.filter((c) => c.isSuperAdminInvolved).length;
-    return { all: conversations.length, adminAdmin, superAdmin };
+    const adminAdmin = conversations.filter(
+      (c) => !c.isSuperAdminInvolved && !c.isVisitorInvolved
+    ).length;
+    const superAdmin = conversations.filter(
+      (c) => c.isSuperAdminInvolved && !c.isVisitorInvolved
+    ).length;
+    const visitor = conversations.filter((c) => c.isVisitorInvolved).length;
+    return { all: conversations.length, adminAdmin, superAdmin, visitor };
   }, [conversations]);
 
   const doDelete = async () => {
@@ -138,10 +153,10 @@ const AdminConversations = () => {
     <div className="ac-page">
       <div className="ac-header">
         <div>
-          <h2 className="ac-title">Admin Conversations</h2>
+          <h2 className="ac-title">All Conversations</h2>
           <p className="ac-subtitle">
-            Every direct message thread across the team. You can delete any thread —
-            deletion removes it for both participants.
+            Every thread across the platform: admin ↔ admin, admin ↔ super admin, and
+            admin ↔ visitor. You can delete any thread — deletion removes it for everyone.
           </p>
         </div>
       </div>
@@ -166,6 +181,12 @@ const AdminConversations = () => {
           >
             Super Admin <span>{counts.superAdmin}</span>
           </button>
+          <button
+            className={`ac-tab ${filter === "visitor" ? "ac-tab-active" : ""}`}
+            onClick={() => setFilter("visitor")}
+          >
+            Visitors <span>{counts.visitor}</span>
+          </button>
         </div>
 
         <input
@@ -188,13 +209,13 @@ const AdminConversations = () => {
         <div className="ac-list">
           {filtered.map((c) => {
             const [a, b] = c.participants;
-            const aOnline = a && onlineIds.has(a.id);
-            const bOnline = b && onlineIds.has(b.id);
+            const aOnline = a && a.role !== "visitor" && onlineIds.has(a.id);
+            const bOnline = b && b.role !== "visitor" && onlineIds.has(b.id);
             return (
               <div
                 className={`ac-row ${
                   c.isSuperAdminInvolved ? "ac-row-super" : ""
-                }`}
+                } ${c.isVisitorInvolved ? "ac-row-visitor" : ""}`}
                 key={c.id}
               >
                 <div className="ac-row-avatars">
@@ -222,11 +243,14 @@ const AdminConversations = () => {
 
                 <div className="ac-row-main">
                   <div className="ac-row-title">
-                    {a ? fullName(a) : "Unknown"}
+                    {a ? displayName(a) : "Unknown"}
                     <span className="ac-sep">↔</span>
-                    {b ? fullName(b) : "Unknown"}
+                    {b ? displayName(b) : "Unknown"}
                     {c.isSuperAdminInvolved && (
                       <span className="ac-pill-super">includes Super Admin</span>
+                    )}
+                    {c.isVisitorInvolved && (
+                      <span className="ac-pill-super">includes Visitor</span>
                     )}
                   </div>
                   <div className="ac-row-preview">
@@ -235,9 +259,7 @@ const AdminConversations = () => {
                   <div className="ac-row-meta">
                     <span>{formatDate(c.lastMessageAt)}</span>
                     <span>·</span>
-                    <span>
-                      {aOnline || bOnline ? "online now" : "offline"}
-                    </span>
+                    <span>{aOnline || bOnline ? "online now" : "offline"}</span>
                   </div>
                 </div>
 
@@ -268,9 +290,9 @@ const AdminConversations = () => {
             <p>
               The entire thread between{" "}
               <strong>
-                {confirmDelete.participants.map(fullName).join(" ↔ ")}
+                {confirmDelete.participants.map(displayName).join(" ↔ ")}
               </strong>{" "}
-              will be removed for both participants. This cannot be undone.
+              will be removed for all participants. This cannot be undone.
             </p>
             <div className="ac-confirm-actions">
               <button

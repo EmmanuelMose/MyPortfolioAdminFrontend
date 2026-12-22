@@ -30,8 +30,16 @@ const formatLastSeen = (raw: string | null): string => {
   }
 };
 
-const initials = (p: ChatParticipant) =>
-  `${p.firstName?.[0] || ""}${p.lastName?.[0] || ""}`.toUpperCase() || "?";
+const labelOf = (p: ChatParticipant) => {
+  if (p.role === "visitor") return p.username || p.email || "Visitor";
+  const full = `${p.firstName || ""} ${p.lastName || ""}`.trim();
+  return full || "Unknown";
+};
+
+const initials = (p: ChatParticipant) => {
+  const label = labelOf(p);
+  return label.slice(0, 2).toUpperCase() || "?";
+};
 
 const ChatHeader = ({
   participant,
@@ -52,8 +60,9 @@ const ChatHeader = ({
 
   if (isMonitoredView && participants.length >= 2) {
     const [a, b] = participants;
-    const aOnline = onlineIds.has(a.id);
-    const bOnline = onlineIds.has(b.id);
+    const aOnline = a.role !== "visitor" && onlineIds.has(a.id);
+    const bOnline = b.role !== "visitor" && onlineIds.has(b.id);
+
     return (
       <div className="chat-header chat-header-monitored">
         {showBack && (
@@ -71,9 +80,9 @@ const ChatHeader = ({
         </div>
         <div className="chat-header-info">
           <span className="chat-header-name">
-            {a.firstName} {a.lastName}
+            {labelOf(a)}
             <span className="chat-header-monitor-sep">↔</span>
-            {b.firstName} {b.lastName}
+            {labelOf(b)}
             <span className="chat-header-badge chat-header-badge-monitor">
               Monitored
             </span>
@@ -83,9 +92,9 @@ const ChatHeader = ({
             {aOnline && bOnline
               ? "both online"
               : aOnline
-              ? `${a.firstName} online`
+              ? `${labelOf(a)} online`
               : bOnline
-              ? `${b.firstName} online`
+              ? `${labelOf(b)} online`
               : "both offline"}
           </span>
         </div>
@@ -101,6 +110,8 @@ const ChatHeader = ({
     );
   }
 
+  const isVisitor = participant.role === "visitor";
+
   return (
     <div className="chat-header">
       {showBack && (
@@ -112,19 +123,26 @@ const ChatHeader = ({
         {initials(participant)}
         <span
           className={`chat-header-dot ${
-            isOnline ? "chat-header-dot-online" : "chat-header-dot-offline"
+            isOnline && !isVisitor ? "chat-header-dot-online" : "chat-header-dot-offline"
           }`}
         />
       </div>
       <div className="chat-header-info">
         <span className="chat-header-name">
-          {participant.firstName} {participant.lastName}
+          {labelOf(participant)}
           {participant.role === "super_admin" && (
             <span className="chat-header-badge">Super Admin</span>
           )}
+          {participant.role === "visitor" && (
+            <span className="chat-header-badge">Visitor</span>
+          )}
         </span>
         <span className="chat-header-status">
-          {isOnline ? "Online" : formatLastSeen(participant.lastSeenAt)}
+          {isVisitor
+            ? participant.email || "Visitor"
+            : isOnline
+            ? "Online"
+            : formatLastSeen(participant.lastSeenAt)}
         </span>
       </div>
     </div>

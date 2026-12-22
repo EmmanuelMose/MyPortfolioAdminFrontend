@@ -192,6 +192,15 @@
   padding-left: calc(0.9rem - 2px);
 }
 
+.ac-row-visitor {
+  border-left: 2px solid rgba(255, 170, 68, 0.65);
+  padding-left: calc(0.9rem - 2px);
+}
+
+.ac-row-super.ac-row-visitor {
+  border-left-color: #42e642;
+}
+
 .ac-row-avatars {
   display: flex;
   flex-shrink: 0;
@@ -423,6 +432,7 @@
   .ac-tabs {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
   }
 
   .ac-tab {

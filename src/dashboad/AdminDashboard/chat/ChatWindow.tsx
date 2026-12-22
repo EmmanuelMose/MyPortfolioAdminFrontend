@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState, useMemo } from "react";
-import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react";
 import {
-  type ChatMessage,
   type ChatParticipant,
+  type ChatMessage,
 } from "../../../Features/chat/chat";
 import ChatHeader from "./ChatHeader";
 import "./ChatWindow.css";
-
-const EDIT_WINDOW_MS = 60 * 1000;
 
 type Props = {
   participant: ChatParticipant | null;
@@ -29,36 +26,8 @@ type Props = {
   onDeleteConversation: () => void;
 };
 
-const formatTime = (raw: string): string => {
-  try {
-    const d = new Date(raw);
-    if (isNaN(d.getTime())) return "";
-    return d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-  } catch {
-    return "";
-  }
-};
-
-const formatDayLabel = (raw: string): string => {
-  try {
-    const d = new Date(raw);
-    if (isNaN(d.getTime())) return "";
-    const today = new Date();
-    const yest = new Date();
-    yest.setDate(today.getDate() - 1);
-    if (d.toDateString() === today.toDateString()) return "Today";
-    if (d.toDateString() === yest.toDateString()) return "Yesterday";
-    return d.toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-      year: d.getFullYear() === today.getFullYear() ? undefined : "numeric",
-    });
-  } catch {
-    return "";
-  }
-};
-
-const MAX_LEN = 5000;
+const roleLabel = (role: string) =>
+  role === "super_admin" ? "Super Admin" : role === "visitor" ? "Visitor" : "Admin";
 
 const ChatWindow = ({
   participant,
@@ -74,136 +43,71 @@ const ChatWindow = ({
   onTyping,
   onBack,
   showBack,
-  conversationId,
   isSuperAdmin,
   isMonitoredView,
   onDeleteConversation,
 }: Props) => {
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editText, setEditText] = useState("");
-  const [editSaving, setEditSaving] = useState(false);
-  const [now, setNow] = useState(Date.now());
-  const endRef = useRef<HTMLDivElement | null>(null);
-  const typingTimer = useRef<number | null>(null);
-
-  const participantMap = useMemo(() => {
-    const map = new Map<number, ChatParticipant>();
-    participants.forEach((p) => map.set(p.id, p));
-    if (participant) map.set(participant.id, participant);
-    return map;
-  }, [participants, participant]);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const typingRef = useRef<number | null>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages.length, typingFromPeer]);
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, typingFromPeer]);
 
   useEffect(() => {
     setText("");
-    setError("");
     setEditingId(null);
     setEditText("");
-  }, [conversationId]);
+  }, [participant?.id, participant?.role]);
 
-  useEffect(() => {
-    const interval = window.setInterval(() => setNow(Date.now()), 5000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const handleChange = (v: string) => {
-    setText(v);
-    onTyping(v.length > 0);
-    if (typingTimer.current) window.clearTimeout(typingTimer.current);
-    typingTimer.current = window.setTimeout(() => onTyping(false), 2000);
-  };
+  const canMessage = !!participant && (!isMonitoredView || isSuperAdmin);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    if (trimmed.length > MAX_LEN) {
-      setError(`Message is too long (max ${MAX_LEN} chars)`);
-      return;
-    }
+    if (!text.trim() || sending || !canMessage) return;
     setSending(true);
-    setError("");
     try {
-      await onSend(trimmed);
+      await onSend(text.trim());
       setText("");
       onTyping(false);
     } catch (err: any) {
-      setError(err?.message || "Failed to send message");
+      setSending(false);
+      throw err;
     } finally {
       setSending(false);
     }
   };
 
-  const canEdit = (m: ChatMessage): boolean => {
-    if (m.senderId !== meId) return false;
-    if (isMonitoredView) return false;
-    return now - new Date(m.createdAt).getTime() <= EDIT_WINDOW_MS;
+  const handleChange = (value: string) => {
+    setText(value);
+    onTyping(true);
+    if (typingRef.current) window.clearTimeout(typingRef.current);
+    typingRef.current = window.setTimeout(() => onTyping(false), 1500);
   };
 
   const startEdit = (m: ChatMessage) => {
-    if (!canEdit(m)) return;
     setEditingId(m.id);
     setEditText(m.body);
   };
 
-  const cancelEdit = () => {
-    setEditingId(null);
-    setEditText("");
-  };
-
-  const saveEdit = async () => {
-    if (editingId === null) return;
-    const trimmed = editText.trim();
-    if (!trimmed) {
-      toast.error("Message cannot be empty");
-      return;
-    }
-    setEditSaving(true);
+  const submitEdit = async (id: number) => {
+    if (!editText.trim()) return;
     try {
-      await onEdit(editingId, trimmed);
+      await onEdit(id, editText.trim());
       setEditingId(null);
       setEditText("");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to edit message");
-    } finally {
-      setEditSaving(false);
+    } catch {
     }
   };
 
-  const senderLabel = (msg: ChatMessage): string => {
-    if (msg.senderId === 0) return "Super Admin";
-    const p = participantMap.get(msg.senderId);
-    if (p) return `${p.firstName} ${p.lastName}`.trim() || "Admin";
-    return "Admin";
-  };
-
-  const canSend = !!participant && !isMonitoredView;
-
-  if (!participant && participants.length === 0) {
-    return (
-      <section className="chat-window chat-window-empty">
-        <div className="chat-window-empty-inner">
-          <div className="chat-window-empty-icon">💬</div>
-          <h3>Select a conversation</h3>
-          <p>
-            Pick someone from the sidebar to start chatting, or open the People tab to
-            find a new contact.
-          </p>
-        </div>
-      </section>
-    );
-  }
-
-  let lastDay = "";
+  const isMine = (m: ChatMessage) => m.senderRole !== "visitor" && m.senderId === meId;
 
   return (
-    <section className="chat-window">
+    <div className="chat-window">
       <ChatHeader
         participant={participant}
         participants={participants}
@@ -214,185 +118,108 @@ const ChatWindow = ({
         isMonitoredView={isMonitoredView}
       />
 
-      {isMonitoredView && (
-        <div className="chat-window-monitor-bar">
-          <span className="chat-window-monitor-text">
-            Super admin view — you are observing this conversation.
-          </span>
-          {conversationId !== null && (
-            <button
-              className="chat-window-delete-btn"
-              onClick={onDeleteConversation}
-              type="button"
-            >
-              Delete
-            </button>
-          )}
-        </div>
-      )}
-
-      {isSuperAdmin && !isMonitoredView && conversationId !== null && (
-        <div className="chat-window-monitor-bar chat-window-monitor-bar-own">
-          <span className="chat-window-monitor-text">Your own conversation.</span>
-          <button
-            className="chat-window-delete-btn"
-            onClick={onDeleteConversation}
-            type="button"
-          >
-            Delete
+      {isSuperAdmin && participant && (
+        <div className="chat-window-actions">
+          <button className="chat-window-delete" onClick={onDeleteConversation}>
+            Delete conversation
           </button>
         </div>
       )}
 
       <div className="chat-window-messages">
         {loading ? (
-          <div className="chat-window-loading">
-            <span className="chat-window-spin" />
-            <span>Loading messages...</span>
-          </div>
+          <div className="chat-window-empty">Loading messages...</div>
         ) : messages.length === 0 ? (
-          <div className="chat-window-empty-thread">
-            No messages yet.
-            {isMonitoredView
-              ? " They haven't started chatting yet."
-              : " Say hi to start the conversation."}
-          </div>
+          <div className="chat-window-empty">No messages yet. Start the conversation.</div>
         ) : (
           messages.map((m) => {
-            const isMine = !isMonitoredView && m.senderId === meId;
-            const day = formatDayLabel(m.createdAt);
-            const showDay = day !== lastDay;
-            lastDay = day;
+            const mine = isMine(m);
             const isEditing = editingId === m.id;
+            const edited = !!m.editedAt;
+            const canEdit =
+              mine && !isEditing && Date.now() - new Date(m.createdAt).getTime() < 60000;
+
             return (
-              <div key={m.id}>
-                {showDay && <div className="chat-window-day">{day}</div>}
-                <div
-                  className={`chat-bubble-row ${
-                    isMine ? "chat-bubble-row-mine" : "chat-bubble-row-their"
-                  }`}
-                >
-                  <div
-                    className={`chat-bubble ${
-                      isMine ? "chat-bubble-mine" : "chat-bubble-their"
-                    } ${isMonitoredView ? "chat-bubble-observed" : ""}`}
-                  >
-                    {isMonitoredView && (
-                      <div className="chat-bubble-sender">{senderLabel(m)}</div>
-                    )}
-                    {isEditing ? (
-                      <div className="chat-bubble-edit">
-                        <textarea
-                          className="chat-bubble-edit-input"
-                          value={editText}
-                          onChange={(e) => setEditText(e.target.value)}
-                          rows={2}
-                          maxLength={MAX_LEN}
-                          disabled={editSaving}
-                        />
-                        <div className="chat-bubble-edit-actions">
-                          <button
-                            type="button"
-                            className="chat-bubble-edit-cancel"
-                            onClick={cancelEdit}
-                            disabled={editSaving}
-                          >
-                            Cancel
-                          </button>
-                          <button
-                            type="button"
-                            className="chat-bubble-edit-save"
-                            onClick={saveEdit}
-                            disabled={editSaving || !editText.trim()}
-                          >
-                            {editSaving ? "Saving..." : "Save"}
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="chat-bubble-body">{m.body}</div>
-                    )}
-                    <div className="chat-bubble-meta">
-                      <span className="chat-bubble-time">
-                        {formatTime(m.createdAt)}
-                        {m.editedAt && " · edited"}
-                      </span>
-                      {isMine && (
-                        <span className="chat-bubble-status">
-                          {m.readAt ? "Read" : m.deliveredAt ? "Delivered" : "Sent"}
-                        </span>
-                      )}
-                      {isMine && !isEditing && canEdit(m) && (
-                        <button
-                          type="button"
-                          className="chat-bubble-edit-btn"
-                          onClick={() => startEdit(m)}
-                        >
-                          Edit
-                        </button>
-                      )}
+              <div
+                key={m.id}
+                className={`chat-msg ${mine ? "chat-msg-out" : "chat-msg-in"}`}
+              >
+                <div className="chat-msg-meta">
+                  <span className="chat-msg-sender">{roleLabel(m.senderRole)}</span>
+                  <span className="chat-msg-time">
+                    {new Date(m.createdAt).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                    {edited ? " · edited" : ""}
+                  </span>
+                </div>
+
+                {isEditing ? (
+                  <div className="chat-msg-edit">
+                    <textarea
+                      value={editText}
+                      onChange={(e) => setEditText(e.target.value)}
+                      rows={2}
+                    />
+                    <div className="chat-msg-edit-actions">
+                      <button onClick={() => setEditingId(null)}>Cancel</button>
+                      <button onClick={() => submitEdit(m.id)}>Save</button>
                     </div>
                   </div>
+                ) : (
+                  <div className="chat-msg-body">{m.body}</div>
+                )}
+
+                <div className="chat-msg-status">
+                  {mine && m.readAt
+                    ? "Read"
+                    : mine && m.deliveredAt
+                    ? "Delivered"
+                    : ""}
+                  {canEdit && !isEditing && (
+                    <button className="chat-msg-edit-btn" onClick={() => startEdit(m)}>
+                      Edit
+                    </button>
+                  )}
                 </div>
               </div>
             );
           })
         )}
 
-        {typingFromPeer && !isMonitoredView && (
-          <div className="chat-bubble-row chat-bubble-row-their">
-            <div className="chat-bubble chat-bubble-their chat-bubble-typing">
-              <span className="chat-typing-dot" />
-              <span className="chat-typing-dot" />
-              <span className="chat-typing-dot" />
-            </div>
+        {typingFromPeer && (
+          <div className="chat-window-typing">
+            {participant
+              ? participant.role === "visitor"
+                ? participant.username || "Visitor"
+                : participant.firstName || "Admin"
+              : "Admin"}{" "}
+            is typing...
           </div>
         )}
-
-        <div ref={endRef} />
+        <div ref={bottomRef} />
       </div>
 
-      {canSend ? (
-        <form className="chat-composer" onSubmit={handleSubmit}>
-          <textarea
-            className="chat-composer-input"
+      {!participant || !canMessage ? (
+        <div className="chat-window-empty chat-window-empty-bottom">
+          Select a conversation to start messaging.
+        </div>
+      ) : (
+        <form className="chat-window-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
             value={text}
             onChange={(e) => handleChange(e.target.value)}
             placeholder="Type a message..."
-            rows={2}
-            maxLength={MAX_LEN}
             disabled={sending}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                handleSubmit(e as any);
-              }
-            }}
           />
-          <div className="chat-composer-footer">
-            <span
-              className={`chat-composer-counter ${
-                text.length > MAX_LEN * 0.9 ? "chat-composer-counter-warn" : ""
-              }`}
-            >
-              {text.length}/{MAX_LEN}
-            </span>
-            <button
-              className="chat-composer-send"
-              type="submit"
-              disabled={sending || !text.trim()}
-            >
-              {sending ? "Sending..." : "Send"}
-            </button>
-          </div>
-          {error && <div className="chat-composer-error">{error}</div>}
+          <button type="submit" disabled={sending || !text.trim()}>
+            {sending ? "Sending..." : "Send"}
+          </button>
         </form>
-      ) : (
-        <div className="chat-window-observer-note">
-          You are observing this conversation. Sending is disabled in monitored view.
-        </div>
       )}
-    </section>
+    </div>
   );
 };
 

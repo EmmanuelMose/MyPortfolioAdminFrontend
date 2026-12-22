@@ -57,6 +57,12 @@
   overflow: hidden;
 }
 
+.chat-layout > * {
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
 .chat-page-confirm-overlay {
   position: fixed;
   inset: 0;
