@@ -9,6 +9,7 @@
 
 .admin-drawer {
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
@@ -18,47 +19,33 @@
   border-right: 1px solid #1e1e1e;
   position: sticky;
   top: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.admin-drawer::-webkit-scrollbar {
-  width: 4px;
-}
-.admin-drawer::-webkit-scrollbar-track {
-  background: transparent;
-}
-.admin-drawer::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.25);
-  border-radius: 4px;
-}
-.admin-drawer::-webkit-scrollbar-thumb:hover {
-  background: rgba(66, 230, 66, 0.5);
+  overflow: hidden;
 }
 
 .admin-drawer-open {
-  width: 260px;
-  min-width: 260px;
+  width: 220px;
+  min-width: 220px;
 }
+
 .admin-drawer-closed {
-  width: 72px;
-  min-width: 72px;
+  width: 62px;
+  min-width: 62px;
 }
 
 .admin-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 14px;
+  padding: 12px 10px;
   border-bottom: 1px solid #1e1e1e;
   flex-shrink: 0;
-  gap: 8px;
+  gap: 6px;
 }
 
 .admin-drawer-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   overflow: hidden;
 }
 
@@ -66,19 +53,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: linear-gradient(135deg, var(--logo) 0%, #0000a0 100%);
   color: #ffffff;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 13px;
   flex-shrink: 0;
   box-shadow: 0 4px 16px rgba(0, 0, 255, 0.6);
 }
 
 .admin-drawer-title {
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--text);
   transition: opacity 0.25s ease, width 0.25s ease;
@@ -96,6 +83,7 @@
   width: 0;
   overflow: hidden;
 }
+
 .opacity-100 {
   opacity: 1;
 }
@@ -105,16 +93,16 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #141414;
   border: 1px solid #262626;
   color: #8a8a8a;
   cursor: pointer;
   transition: all 0.25s ease;
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  font-size: 10px;
+  width: 26px;
+  height: 26px;
+  font-size: 9px;
 }
 
 .admin-drawer-toggle:hover {
@@ -127,8 +115,8 @@
 .admin-drawer-user {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px 14px;
+  gap: 9px;
+  padding: 12px 10px;
   border-bottom: 1px solid #1e1e1e;
   flex-shrink: 0;
   background: linear-gradient(180deg, rgba(66, 230, 66, 0.03) 0%, transparent 100%);
@@ -138,12 +126,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   color: #000000;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 800;
   flex-shrink: 0;
   box-shadow: 0 0 0 2px rgba(66, 230, 66, 0.25), 0 4px 14px rgba(66, 230, 66, 0.3);
@@ -157,7 +145,7 @@
 .admin-drawer-user-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   transition: opacity 0.25s ease, width 0.25s ease;
   overflow: hidden;
   min-width: 0;
@@ -165,23 +153,23 @@
 }
 
 .admin-drawer-user-name {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .admin-drawer-user-email {
-  font-size: 11px;
+  font-size: 9.5px;
   color: #8a8a8a;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.35;
+  line-height: 1.3;
   transition: color 0.25s ease;
 }
 
@@ -190,27 +178,30 @@
 }
 
 .admin-drawer-user-role {
-  font-size: 10px;
+  font-size: 8.5px;
   color: var(--primary);
   font-weight: 700;
   white-space: nowrap;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .admin-drawer-nav {
   flex: 1;
-  padding: 12px 10px;
+  padding: 8px 7px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
 }
 
 .admin-drawer-nav::-webkit-scrollbar {
   width: 3px;
 }
+
 .admin-drawer-nav::-webkit-scrollbar-thumb {
   background: rgba(66, 230, 66, 0.15);
   border-radius: 3px;
@@ -220,8 +211,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 11px 14px;
-  border-radius: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
   color: #999999;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -229,12 +220,13 @@
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
-  min-height: 42px;
+  min-height: 34px;
+  flex-shrink: 0;
 }
 
 .admin-drawer-link-collapsed {
   justify-content: center;
-  padding: 11px;
+  padding: 8px;
 }
 
 .admin-drawer-link:hover {
@@ -257,14 +249,14 @@
   top: 50%;
   transform: translateY(-50%);
   width: 3px;
-  height: 22px;
+  height: 18px;
   background: var(--primary);
   border-radius: 0 3px 3px 0;
   box-shadow: 0 0 12px rgba(66, 230, 66, 0.7);
 }
 
 .admin-drawer-text {
-  font-size: 13.5px;
+  font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
   transition: opacity 0.2s ease;
@@ -273,14 +265,14 @@
 }
 
 .admin-drawer-glyph {
-  font-size: 14px;
+  font-size: 11.5px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   background: rgba(66, 230, 66, 0.1);
   color: var(--primary);
   transition: all 0.2s ease;
@@ -297,11 +289,11 @@
 }
 
 .admin-drawer-footer {
-  padding: 12px 10px;
+  padding: 9px 7px;
   border-top: 1px solid #1e1e1e;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -309,9 +301,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 11px;
-  border-radius: 9px;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
   color: #ff5555;
   background: rgba(255, 60, 60, 0.05);
   border: 1px solid rgba(255, 60, 60, 0.2);
@@ -319,7 +311,8 @@
   transition: all 0.25s ease;
   width: 100%;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 11px;
+  font-family: inherit;
 }
 
 .admin-drawer-logout:hover {
@@ -336,7 +329,7 @@
 }
 
 .admin-drawer-footer-text {
-  font-size: 10px;
+  font-size: 8.5px;
   color: #444444;
   text-align: center;
   white-space: nowrap;
@@ -345,9 +338,10 @@
 
 @media (max-width: 1024px) {
   .admin-drawer-open {
-    width: 280px;
-    min-width: 280px;
+    width: 240px;
+    min-width: 240px;
   }
+
   .admin-drawer-closed {
     width: 0;
     min-width: 0;
@@ -355,8 +349,52 @@
   }
 
   .admin-dashboard-drawer-wrapper.mobile-open .admin-drawer-closed {
-    width: 280px;
-    min-width: 280px;
+    width: 240px;
+    min-width: 240px;
     overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-drawer-open,
+  .admin-dashboard-drawer-wrapper.mobile-open .admin-drawer-closed {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .admin-drawer-header {
+    padding: 10px 8px;
+  }
+
+  .admin-drawer-user {
+    padding: 10px 8px;
+  }
+
+  .admin-drawer-user-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+  }
+
+  .admin-drawer-user-name {
+    font-size: 10px;
+  }
+
+  .admin-drawer-user-email {
+    font-size: 8.5px;
+  }
+
+  .admin-drawer-link {
+    padding: 7px 9px;
+    min-height: 30px;
+  }
+
+  .admin-drawer-text {
+    font-size: 10.5px;
+  }
+
+  .admin-drawer-logout {
+    font-size: 10px;
+    padding: 7px;
   }
 }
