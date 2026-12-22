@@ -12,7 +12,7 @@ type Props = {
   messages: ChatMessage[];
   meId: number;
   isOnline: boolean;
-  onlineIds: Set<number>;
+  onlineKeys: Set<string>;
   loading: boolean;
   typingFromPeer: boolean;
   onSend: (body: string) => Promise<void>;
@@ -35,7 +35,7 @@ const ChatWindow = ({
   messages,
   meId,
   isOnline,
-  onlineIds,
+  onlineKeys,
   loading,
   typingFromPeer,
   onSend,
@@ -74,9 +74,7 @@ const ChatWindow = ({
       await onSend(text.trim());
       setText("");
       onTyping(false);
-    } catch (err: any) {
-      setSending(false);
-      throw err;
+    } catch {
     } finally {
       setSending(false);
     }
@@ -112,7 +110,7 @@ const ChatWindow = ({
         participant={participant}
         participants={participants}
         isOnline={isOnline}
-        onlineIds={onlineIds}
+        onlineKeys={onlineKeys}
         onBack={onBack}
         showBack={showBack}
         isMonitoredView={isMonitoredView}

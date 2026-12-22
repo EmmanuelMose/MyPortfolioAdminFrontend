@@ -48,7 +48,7 @@ const Chat = () => {
 
   const [conversations, setConversations] = useState<ChatConversation[]>([]);
   const [users, setUsers] = useState<ChatParticipant[]>([]);
-  const [onlineIds, setOnlineIds] = useState<Set<number>>(new Set());
+  const [onlineKeys, setOnlineKeys] = useState<Set<string>>(new Set());
   const [activeId, setActiveId] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loadingMessages, setLoadingMessages] = useState(false);
@@ -165,29 +165,29 @@ const Chat = () => {
 
   const { connected, sendMessage, editMessage, markRead, sendTyping } = useChatSocket({
     onPresenceList: (p) => {
-      if (Array.isArray(p?.userIds)) {
-        setOnlineIds(new Set(p.userIds));
-      }
+      const set = new Set<string>();
+      (p?.users || []).forEach((u: any) => set.add(`${u.role}:${u.id}`));
+      setOnlineKeys(set);
     },
     onPresenceOnline: (p) => {
-      if (typeof p?.userId === "number") {
-        setOnlineIds((prev) => {
+      if (typeof p?.userId === "number" && typeof p?.role === "string") {
+        setOnlineKeys((prev) => {
           const next = new Set(prev);
-          next.add(p.userId);
+          next.add(`${p.role}:${p.userId}`);
           return next;
         });
       }
     },
     onPresenceOffline: (p) => {
-      if (typeof p?.userId === "number") {
-        setOnlineIds((prev) => {
+      if (typeof p?.userId === "number" && typeof p?.role === "string") {
+        setOnlineKeys((prev) => {
           const next = new Set(prev);
-          next.delete(p.userId);
+          next.delete(`${p.role}:${p.userId}`);
           return next;
         });
         setUsers((prev) =>
           prev.map((u) =>
-            u.id === p.userId
+            u.id === p.userId && u.role === p.role
               ? { ...u, lastSeenAt: p.lastSeenAt || new Date().toISOString() }
               : u
           )
@@ -270,6 +270,12 @@ const Chat = () => {
   const handleSend = useCallback(
     async (body: string) => {
       if (!activeConversation || !activePeer) throw new Error("No active conversation");
+      if (activePeer.id === meId && peerType(activePeer) === "admin") {
+        throw new Error("You cannot message yourself");
+      }
+      if (isSuperAdmin && activePeer.id === 0 && peerType(activePeer) === "admin") {
+        throw new Error("You cannot message yourself");
+      }
       const res = await sendMessage(activePeer.id, body, peerType(activePeer));
       if (!res.ok) throw new Error(res.error || "Failed to send");
       if (res.message) {
@@ -277,7 +283,7 @@ const Chat = () => {
       }
       loadConversations();
     },
-    [activeConversation, activePeer, sendMessage, peerType, loadConversations]
+    [activeConversation, activePeer, sendMessage, peerType, loadConversations, meId, isSuperAdmin]
   );
 
   const handleEdit = useCallback(
@@ -364,7 +370,7 @@ const Chat = () => {
           <ChatSidebar
             conversations={conversations}
             users={users}
-            onlineIds={onlineIds}
+            onlineIds={onlineKeys}
             activeConversationId={activeId}
             onSelectConversation={openConversation}
             onStartWithUser={handleStartWithUser}
@@ -379,8 +385,10 @@ const Chat = () => {
             participants={activeConversation?.participants || []}
             messages={messages}
             meId={meId}
-            isOnline={activePeer ? onlineIds.has(activePeer.id) : false}
-            onlineIds={onlineIds}
+            isOnline={
+              activePeer ? onlineKeys.has(`${activePeer.role}:${activePeer.id}`) : false
+            }
+            onlineKeys={onlineKeys}
             loading={loadingMessages}
             typingFromPeer={typingPeer}
             onSend={handleSend}
@@ -402,7 +410,7 @@ const Chat = () => {
             <h4>Delete this conversation?</h4>
             <p>
               The entire thread between <strong>{confirmDeleteLabel}</strong> will be
-              hidden from all participants. Only Super Admins can do this.
+              permanently deleted from the database and hidden for all participants.
             </p>
             <div className="chat-page-confirm-actions">
               <button

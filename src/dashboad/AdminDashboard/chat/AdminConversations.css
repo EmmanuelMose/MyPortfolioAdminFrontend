@@ -170,35 +170,38 @@
   border-radius: 4px;
 }
 
+.ac-row-wrap {
+  border-radius: 10px;
+  background: #080808;
+  border: 1px solid #1a1a1a;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.ac-row-wrap:hover {
+  border-color: rgba(66, 230, 66, 0.35);
+  background: #0a0a0a;
+}
+
+.ac-row-super {
+  border-left: 2px solid #42e642;
+}
+
+.ac-row-visitor {
+  border-left: 2px solid rgba(255, 170, 68, 0.65);
+}
+
+.ac-row-super.ac-row-visitor {
+  border-left-color: #42e642;
+}
+
 .ac-row {
   display: flex;
   align-items: center;
   gap: 0.85rem;
   padding: 0.7rem 0.9rem;
-  border-radius: 10px;
-  background: #080808;
-  border: 1px solid #1a1a1a;
-  transition: border-color 0.2s ease, background 0.2s ease;
   min-width: 0;
-}
-
-.ac-row:hover {
-  border-color: rgba(66, 230, 66, 0.35);
-  background: #0c0c0c;
-}
-
-.ac-row-super {
-  border-left: 2px solid #42e642;
-  padding-left: calc(0.9rem - 2px);
-}
-
-.ac-row-visitor {
-  border-left: 2px solid rgba(255, 170, 68, 0.65);
-  padding-left: calc(0.9rem - 2px);
-}
-
-.ac-row-super.ac-row-visitor {
-  border-left-color: #42e642;
 }
 
 .ac-row-avatars {
@@ -303,6 +306,26 @@
 
 .ac-row-actions {
   flex-shrink: 0;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.ac-view-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 7px;
+  background: rgba(66, 230, 66, 0.08);
+  border: 1px solid rgba(66, 230, 66, 0.35);
+  color: #42e642;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.ac-view-btn:hover {
+  background: rgba(66, 230, 66, 0.18);
+  border-color: #42e642;
 }
 
 .ac-delete-btn {
@@ -322,6 +345,132 @@
   background: rgba(255, 85, 85, 0.16);
   border-color: #ff5555;
   color: #ff7777;
+}
+
+.ac-thread {
+  border-top: 1px solid #161616;
+  background: #060606;
+  padding: 0.75rem 0.9rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ac-thread-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  color: #8a8a8a;
+  font-size: 0.72rem;
+}
+
+.ac-thread-empty {
+  font-size: 0.72rem;
+  color: #6a6a6a;
+  text-align: center;
+  padding: 1rem;
+}
+
+.ac-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.ac-thread-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ac-thread-list::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
+}
+
+.ac-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #1e1e1e;
+  max-width: 85%;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.ac-msg-other {
+  align-self: flex-start;
+  background: #101010;
+}
+
+.ac-msg-mine {
+  align-self: flex-end;
+  background: rgba(66, 230, 66, 0.08);
+  border-color: rgba(66, 230, 66, 0.3);
+}
+
+.ac-msg-visitor.ac-msg-other {
+  background: rgba(255, 170, 68, 0.06);
+  border-color: rgba(255, 170, 68, 0.25);
+}
+
+.ac-msg-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ac-msg-role {
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 0.08rem 0.4rem;
+  border-radius: 20px;
+  border: 1px solid;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.ac-msg-role-visitor {
+  color: #ffaa44;
+  background: rgba(255, 170, 68, 0.1);
+  border-color: rgba(255, 170, 68, 0.4);
+}
+
+.ac-msg-role-admin {
+  color: #42e642;
+  background: rgba(66, 230, 66, 0.1);
+  border-color: rgba(66, 230, 66, 0.35);
+}
+
+.ac-msg-role-super_admin {
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.35);
+}
+
+.ac-msg-time {
+  font-size: 0.58rem;
+  color: #6a6a6a;
+}
+
+.ac-msg-body {
+  font-size: 0.76rem;
+  color: #e8e8e8;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.ac-msg-status {
+  align-self: flex-end;
+  font-size: 0.56rem;
+  color: #6a6a6a;
 }
 
 .ac-confirm-overlay {
@@ -470,5 +619,9 @@
   .ac-confirm-cancel,
   .ac-confirm-delete {
     width: 100%;
+  }
+
+  .ac-msg {
+    max-width: 95%;
   }
 }

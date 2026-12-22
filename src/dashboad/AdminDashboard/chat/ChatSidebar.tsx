@@ -8,7 +8,7 @@ import "./ChatSidebar.css";
 type Props = {
   conversations: ChatConversation[];
   users: ChatParticipant[];
-  onlineIds: Set<number>;
+  onlineIds: Set<string>;
   activeConversationId: number | null;
   onSelectConversation: (id: number) => void;
   onStartWithUser: (userId: number) => void;
@@ -86,7 +86,10 @@ const ChatSidebar = ({
     let base: ChatConversation[];
 
     if (isSuperAdmin) {
-      base = tab === "chats" ? conversations.filter((c) => isMineConv(c, currentUserId)) : conversations;
+      base =
+        tab === "chats"
+          ? conversations.filter((c) => isMineConv(c, currentUserId))
+          : conversations;
     } else {
       base = conversations.filter((c) => isMineConv(c, currentUserId));
     }
@@ -102,7 +105,11 @@ const ChatSidebar = ({
 
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const base = users.filter((u) => !(u.role === "admin" && u.id === currentUserId));
+    const base = users.filter((u) => {
+      if (u.role === "visitor") return true;
+      if (u.id === currentUserId) return false;
+      return true;
+    });
     if (!q) return base;
     return base.filter((u) => displayName(u).toLowerCase().includes(q));
   }, [users, search, currentUserId]);
@@ -114,6 +121,8 @@ const ChatSidebar = ({
         .reduce((s, c) => s + (c.unreadCount || 0), 0),
     [conversations, currentUserId]
   );
+
+  const onlineKey = (u: ChatParticipant) => `${u.role}:${u.id}`;
 
   return (
     <aside className="chat-sidebar">
@@ -169,7 +178,7 @@ const ChatSidebar = ({
             <div className="chat-sidebar-empty">No users found.</div>
           ) : (
             filteredUsers.map((u) => {
-              const isOnline = onlineIds.has(u.id);
+              const isOnline = onlineIds.has(onlineKey(u));
               return (
                 <button
                   key={`${u.role}:${u.id}`}
@@ -211,22 +220,17 @@ const ChatSidebar = ({
             const isActive = c.id === activeConversationId;
             const mine = isMineConv(c, currentUserId);
 
+            const peer = c.otherParticipant;
             const peerOnline =
-              mine && c.otherParticipant && c.otherParticipant.role !== "visitor"
-                ? onlineIds.has(c.otherParticipant.id)
-                : false;
+              mine && peer && onlineIds.has(`${peer.role}:${peer.id}`);
 
             const showMonitored = isSuperAdmin && !mine;
 
             const onlineIndicator = mine
               ? peerOnline
-              : c.participants.some(
-                  (p) => p.role !== "visitor" && onlineIds.has(p.id)
-                );
+              : c.participants.some((p) => onlineIds.has(`${p.role}:${p.id}`));
 
-            const previewPeer = mine
-              ? c.otherParticipant
-              : c.participants[0] || null;
+            const previewPeer = mine ? peer : c.participants[0] || null;
 
             return (
               <button

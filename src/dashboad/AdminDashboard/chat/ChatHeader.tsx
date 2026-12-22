@@ -5,7 +5,7 @@ type Props = {
   participant: ChatParticipant | null;
   participants: ChatParticipant[];
   isOnline: boolean;
-  onlineIds: Set<number>;
+  onlineKeys: Set<string>;
   onBack: () => void;
   showBack: boolean;
   isMonitoredView: boolean;
@@ -45,7 +45,7 @@ const ChatHeader = ({
   participant,
   participants,
   isOnline,
-  onlineIds,
+  onlineKeys,
   onBack,
   showBack,
   isMonitoredView,
@@ -60,8 +60,8 @@ const ChatHeader = ({
 
   if (isMonitoredView && participants.length >= 2) {
     const [a, b] = participants;
-    const aOnline = a.role !== "visitor" && onlineIds.has(a.id);
-    const bOnline = b.role !== "visitor" && onlineIds.has(b.id);
+    const aOnline = onlineKeys.has(`${a.role}:${a.id}`);
+    const bOnline = onlineKeys.has(`${b.role}:${b.id}`);
 
     return (
       <div className="chat-header chat-header-monitored">
@@ -123,7 +123,7 @@ const ChatHeader = ({
         {initials(participant)}
         <span
           className={`chat-header-dot ${
-            isOnline && !isVisitor ? "chat-header-dot-online" : "chat-header-dot-offline"
+            isOnline ? "chat-header-dot-online" : "chat-header-dot-offline"
           }`}
         />
       </div>
@@ -138,10 +138,10 @@ const ChatHeader = ({
           )}
         </span>
         <span className="chat-header-status">
-          {isVisitor
-            ? participant.email || "Visitor"
-            : isOnline
+          {isOnline
             ? "Online"
+            : isVisitor
+            ? `Offline — reply will be sent as soon as possible`
             : formatLastSeen(participant.lastSeenAt)}
         </span>
       </div>
