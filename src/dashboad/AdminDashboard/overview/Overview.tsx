@@ -304,194 +304,196 @@ const Overview = () => {
         </button>
       </div>
 
-      <div className="ov-stats-grid">
-        {statCards.map((s) => (
-          <div className="ov-stat-card" key={s.id}>
-            <div className="ov-stat-head">
-              <span className="ov-stat-label">{s.label}</span>
-            </div>
-            <div className="ov-stat-value">{s.value}</div>
-            <div className="ov-stat-sub">{s.sub}</div>
-            <button className="ov-stat-link" onClick={() => navigate(s.link)}>
-              View
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <div className="ov-two-col">
-        <div className="ov-col">
-          <section className="ov-card">
-            <div className="ov-card-head">
-              <h3>Recent Activity</h3>
-              <button className="ov-link-btn" onClick={() => navigate("/dashboard/logs")}>
-                View all
+      <div className="ov-scroll">
+        <div className="ov-stats-grid">
+          {statCards.map((s) => (
+            <div className="ov-stat-card" key={s.id}>
+              <div className="ov-stat-head">
+                <span className="ov-stat-label">{s.label}</span>
+              </div>
+              <div className="ov-stat-value">{s.value}</div>
+              <div className="ov-stat-sub">{s.sub}</div>
+              <button className="ov-stat-link" onClick={() => navigate(s.link)}>
+                View
               </button>
             </div>
-            {recentActivity.length === 0 ? (
-              <div className="ov-card-empty">No activity yet.</div>
-            ) : (
-              <div className="ov-activity-list">
-                {recentActivity.map((a) => (
-                  <div className="ov-activity-item" key={a.id}>
-                    <div className="ov-activity-row1">
-                      <span className={badgeClass(a.userType)}>
-                        {badgeLabel(a.userType)}
-                      </span>
-                      <span className="ov-activity-action">{a.actionType}</span>
-                    </div>
-                    <div className="ov-activity-details">
-                      {a.actionDetails || "No details"}
-                    </div>
-                    <div className="ov-activity-meta">
-                      <span>{a.userIdentifier || "anonymous"}</span>
-                      <span>{formatDate(a.createdAt)}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-
-          <section className="ov-card">
-            <div className="ov-card-head">
-              <h3>Pending Contacts ({pendingContacts.length})</h3>
-              <button className="ov-link-btn" onClick={() => navigate("/dashboard/contact")}>
-                Open Inbox
-              </button>
-            </div>
-            {recentPendingContacts.length === 0 ? (
-              <div className="ov-card-empty">No pending contacts. All caught up.</div>
-            ) : (
-              <div className="ov-contact-list">
-                {recentPendingContacts.map((c) => (
-                  <div className="ov-contact-item" key={c.id}>
-                    <div className="ov-contact-row1">
-                      <span className="ov-contact-name">{c.name}</span>
-                      <span className="ov-contact-channel">{c.contactMethod}</span>
-                    </div>
-                    <div className="ov-contact-email">{c.email}</div>
-                    <p className="ov-contact-msg">{c.message}</p>
-                    <span className="ov-contact-when">{formatDate(c.createdAt)}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
+          ))}
         </div>
 
-        <div className="ov-col">
-          <section className="ov-card">
-            <div className="ov-card-head">
-              <h3>Content Summary</h3>
-            </div>
-            <div className="ov-content-list">
-              {contentRows.map((c) => (
-                <button
-                  className="ov-content-row"
-                  key={c.label}
-                  onClick={() => navigate(c.link)}
-                >
-                  <span className="ov-content-label">{c.label}</span>
-                  <span className="ov-content-value">
-                    {c.value}
-                    {c.published !== undefined && (
-                      <span className="ov-content-extra"> · {c.published} published</span>
-                    )}
-                  </span>
+        <div className="ov-two-col">
+          <div className="ov-col">
+            <section className="ov-card">
+              <div className="ov-card-head">
+                <h3>Recent Activity</h3>
+                <button className="ov-link-btn" onClick={() => navigate("/dashboard/logs")}>
+                  View all
                 </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="ov-card">
-            <div className="ov-card-head">
-              <h3>Quick Actions</h3>
-            </div>
-            <div className="ov-quick-grid">
-              {quickActions.map((a) => (
-                <button
-                  className="ov-quick-btn"
-                  key={a.label}
-                  onClick={() => navigate(a.link)}
-                >
-                  {a.label}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="ov-card">
-            <div className="ov-card-head">
-              <h3>System Status</h3>
-              <button className="ov-link-btn" onClick={() => navigate("/dashboard/settings")}>
-                Settings
-              </button>
-            </div>
-            <div className="ov-status-list">
-              <div className="ov-status-row">
-                <span className="ov-status-label">Site Title</span>
-                <span className="ov-status-value">
-                  {settingsMap["site_title"] || "Not set"}
-                </span>
               </div>
-              <div className="ov-status-row">
-                <span className="ov-status-label">Contact Email</span>
-                <span className="ov-status-value">
-                  {settingsMap["contact_email"] || "Not set"}
-                </span>
-              </div>
-              <div className="ov-status-row">
-                <span className="ov-status-label">Contact Phone</span>
-                <span className="ov-status-value">
-                  {settingsMap["contact_phone"] || "Not set"}
-                </span>
-              </div>
-              <div className="ov-status-row">
-                <span className="ov-status-label">Resume</span>
-                <span
-                  className={`ov-status-value ${
-                    resume && resumeFile ? "ov-ok" : "ov-warn"
-                  }`}
-                >
-                  {resume && resumeFile
-                    ? `${resumeFile}${resume.isActive ? " · active" : " · inactive"}`
-                    : "Not uploaded"}
-                </span>
-              </div>
-              <div className="ov-status-row">
-                <span className="ov-status-label">Max Admin Limit</span>
-                <span className="ov-status-value">{maxAdminLimit}</span>
-              </div>
-              <div className="ov-status-row">
-                <span className="ov-status-label">Maintenance Mode</span>
-                <span
-                  className={`ov-status-value ${
-                    settingsMap["maintenance_mode"] === "true" ? "ov-warn" : "ov-ok"
-                  }`}
-                >
-                  {settingsMap["maintenance_mode"] === "true" ? "Enabled" : "Disabled"}
-                </span>
-              </div>
-              <div className="ov-status-row">
-                <span className="ov-status-label">Downloads Breakdown</span>
-                <span className="ov-status-value">
-                  {pendingDownloads} pending · {approvedDownloads} approved ·{" "}
-                  {rejectedDownloads} rejected · {usedDownloads} used
-                </span>
-              </div>
-              {topActivity.length > 0 && (
-                <div className="ov-status-row ov-status-row-stack">
-                  <span className="ov-status-label">Top Actions</span>
-                  <span className="ov-status-value">
-                    {topActivity
-                      .map((k) => `${k} (${activityBreakdown[k]})`)
-                      .join(" · ")}
-                  </span>
+              {recentActivity.length === 0 ? (
+                <div className="ov-card-empty">No activity yet.</div>
+              ) : (
+                <div className="ov-activity-list">
+                  {recentActivity.map((a) => (
+                    <div className="ov-activity-item" key={a.id}>
+                      <div className="ov-activity-row1">
+                        <span className={badgeClass(a.userType)}>
+                          {badgeLabel(a.userType)}
+                        </span>
+                        <span className="ov-activity-action">{a.actionType}</span>
+                      </div>
+                      <div className="ov-activity-details">
+                        {a.actionDetails || "No details"}
+                      </div>
+                      <div className="ov-activity-meta">
+                        <span>{a.userIdentifier || "anonymous"}</span>
+                        <span>{formatDate(a.createdAt)}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
-            </div>
-          </section>
+            </section>
+
+            <section className="ov-card">
+              <div className="ov-card-head">
+                <h3>Pending Contacts ({pendingContacts.length})</h3>
+                <button className="ov-link-btn" onClick={() => navigate("/dashboard/contact")}>
+                  Open Inbox
+                </button>
+              </div>
+              {recentPendingContacts.length === 0 ? (
+                <div className="ov-card-empty">No pending contacts. All caught up.</div>
+              ) : (
+                <div className="ov-contact-list">
+                  {recentPendingContacts.map((c) => (
+                    <div className="ov-contact-item" key={c.id}>
+                      <div className="ov-contact-row1">
+                        <span className="ov-contact-name">{c.name}</span>
+                        <span className="ov-contact-channel">{c.contactMethod}</span>
+                      </div>
+                      <div className="ov-contact-email">{c.email}</div>
+                      <p className="ov-contact-msg">{c.message}</p>
+                      <span className="ov-contact-when">{formatDate(c.createdAt)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
+
+          <div className="ov-col">
+            <section className="ov-card">
+              <div className="ov-card-head">
+                <h3>Content Summary</h3>
+              </div>
+              <div className="ov-content-list">
+                {contentRows.map((c) => (
+                  <button
+                    className="ov-content-row"
+                    key={c.label}
+                    onClick={() => navigate(c.link)}
+                  >
+                    <span className="ov-content-label">{c.label}</span>
+                    <span className="ov-content-value">
+                      {c.value}
+                      {c.published !== undefined && (
+                        <span className="ov-content-extra"> · {c.published} published</span>
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="ov-card">
+              <div className="ov-card-head">
+                <h3>Quick Actions</h3>
+              </div>
+              <div className="ov-quick-grid">
+                {quickActions.map((a) => (
+                  <button
+                    className="ov-quick-btn"
+                    key={a.label}
+                    onClick={() => navigate(a.link)}
+                  >
+                    {a.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="ov-card">
+              <div className="ov-card-head">
+                <h3>System Status</h3>
+                <button className="ov-link-btn" onClick={() => navigate("/dashboard/settings")}>
+                  Settings
+                </button>
+              </div>
+              <div className="ov-status-list">
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Site Title</span>
+                  <span className="ov-status-value">
+                    {settingsMap["site_title"] || "Not set"}
+                  </span>
+                </div>
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Contact Email</span>
+                  <span className="ov-status-value">
+                    {settingsMap["contact_email"] || "Not set"}
+                  </span>
+                </div>
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Contact Phone</span>
+                  <span className="ov-status-value">
+                    {settingsMap["contact_phone"] || "Not set"}
+                  </span>
+                </div>
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Resume</span>
+                  <span
+                    className={`ov-status-value ${
+                      resume && resumeFile ? "ov-ok" : "ov-warn"
+                    }`}
+                  >
+                    {resume && resumeFile
+                      ? `${resumeFile}${resume.isActive ? " · active" : " · inactive"}`
+                      : "Not uploaded"}
+                  </span>
+                </div>
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Max Admin Limit</span>
+                  <span className="ov-status-value">{maxAdminLimit}</span>
+                </div>
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Maintenance Mode</span>
+                  <span
+                    className={`ov-status-value ${
+                      settingsMap["maintenance_mode"] === "true" ? "ov-warn" : "ov-ok"
+                    }`}
+                  >
+                    {settingsMap["maintenance_mode"] === "true" ? "Enabled" : "Disabled"}
+                  </span>
+                </div>
+                <div className="ov-status-row">
+                  <span className="ov-status-label">Downloads Breakdown</span>
+                  <span className="ov-status-value">
+                    {pendingDownloads} pending · {approvedDownloads} approved ·{" "}
+                    {rejectedDownloads} rejected · {usedDownloads} used
+                  </span>
+                </div>
+                {topActivity.length > 0 && (
+                  <div className="ov-status-row ov-status-row-stack">
+                    <span className="ov-status-label">Top Actions</span>
+                    <span className="ov-status-value">
+                      {topActivity
+                        .map((k) => `${k} (${activityBreakdown[k]})`)
+                        .join(" · ")}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>
