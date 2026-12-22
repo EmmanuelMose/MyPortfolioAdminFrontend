@@ -1,18 +1,30 @@
 .cp-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.3rem;
+  gap: 0.55rem;
+  padding: 0.75rem;
   border: 1px solid rgba(66, 230, 66, 0.25);
-  border-radius: 14px;
+  border-radius: 10px;
   background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   animation: cp-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   scroll-margin-top: 1rem;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cp-form::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cp-form::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 @keyframes cp-fade {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -20,22 +32,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .cp-form-header h3 {
-  font-size: 0.95rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.2px;
 }
 
 .cp-form-close {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   background: #141414;
   border: 1px solid #262626;
   color: #8a8a8a;
@@ -44,8 +61,13 @@
   flex-shrink: 0;
 }
 
+.cp-form-close svg {
+  width: 10px;
+  height: 10px;
+}
+
 .cp-form-close:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.5);
+  border-color: rgba(255, 85, 85, 0.55);
   color: #ff7777;
   background: rgba(255, 85, 85, 0.08);
   transform: rotate(90deg);
@@ -54,45 +76,47 @@
 .cp-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
+  gap: 0.5rem;
 }
 
 .cp-field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.18rem;
   min-width: 0;
 }
 
-.cp-field label {
-  font-size: 0.72rem;
+.cp-field > label {
+  font-size: 0.52rem;
   font-weight: 600;
   color: #b8b8b8;
   text-align: left;
+  letter-spacing: 0.2px;
   transition: color 0.25s ease;
 }
 
-.cp-field:focus-within label {
+.cp-field:focus-within > label {
   color: #42e642;
 }
 
 .cp-field input,
 .cp-field textarea {
   width: 100%;
-  padding: 0.6rem 0.85rem;
-  border-radius: 9px;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px;
   border: 1.5px solid #262626;
   background: #0d0d0d;
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.58rem;
   font-family: inherit;
-  line-height: 1.55;
+  line-height: 1.45;
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   resize: vertical;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .cp-field input::placeholder,
@@ -116,17 +140,23 @@
 .cp-file-input {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.85rem;
-  border-radius: 9px;
+  gap: 0.35rem;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px;
   border: 1.5px dashed #262626;
   background: #0d0d0d;
   color: #8a8a8a;
-  font-size: 0.78rem;
+  font-size: 0.58rem;
   cursor: pointer;
   transition: all 0.25s ease;
   overflow: hidden;
   min-width: 0;
+}
+
+.cp-file-input svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
 }
 
 .cp-file-input:hover {
@@ -147,9 +177,9 @@
 
 .cp-stack-area {
   border: 1.5px solid #262626;
-  border-radius: 9px;
+  border-radius: 6px;
   background: #0d0d0d;
-  padding: 0.55rem 0.65rem;
+  padding: 0.35rem 0.45rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -162,21 +192,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.28rem;
 }
 
 .cp-stack-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.28rem 0.55rem 0.28rem 0.65rem;
+  gap: 0.2rem;
+  padding: 0.16rem 0.4rem 0.16rem 0.48rem;
   border-radius: 20px;
   background: rgba(66, 230, 66, 0.1);
   border: 1px solid rgba(66, 230, 66, 0.35);
   color: #8ef58e;
-  font-size: 0.72rem;
+  font-size: 0.54rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   cursor: default;
   user-select: none;
   max-width: 100%;
@@ -187,8 +217,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: rgba(255, 85, 85, 0.15);
   border: none;
@@ -199,6 +229,11 @@
   padding: 0;
 }
 
+.cp-stack-remove svg {
+  width: 8px;
+  height: 8px;
+}
+
 .cp-stack-remove:hover:not(:disabled) {
   background: rgba(255, 85, 85, 0.35);
   color: #ffffff;
@@ -207,16 +242,22 @@
 .cp-stack-add {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.28rem 0.6rem;
+  gap: 0.2rem;
+  padding: 0.16rem 0.45rem;
   border-radius: 20px;
   background: transparent;
   border: 1px dashed #3a3a3a;
   color: #8a8a8a;
-  font-size: 0.72rem;
+  font-size: 0.54rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.cp-stack-add svg {
+  width: 9px;
+  height: 9px;
 }
 
 .cp-stack-add:hover:not(:disabled) {
@@ -228,20 +269,21 @@
 .cp-stack-input-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.2rem;
   max-width: 100%;
 }
 
 .cp-stack-input-row input {
-  width: 130px;
-  padding: 0.3rem 0.55rem;
-  border-radius: 8px;
+  width: 100px;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
   border: 1.5px solid #262626;
   background: #101010;
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 0.56rem;
   outline: none;
   transition: border-color 0.2s ease;
+  font-family: inherit;
 }
 
 .cp-stack-input-row input:focus {
@@ -249,15 +291,16 @@
 }
 
 .cp-stack-add-confirm {
-  padding: 0.3rem 0.6rem;
-  border-radius: 7px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
   background: linear-gradient(135deg, #42e642, #429b42);
   border: none;
   color: #000000;
-  font-size: 0.7rem;
+  font-size: 0.52rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 .cp-stack-add-confirm:hover:not(:disabled) {
@@ -268,15 +311,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
   background: #141414;
   border: 1px solid #262626;
   color: #8a8a8a;
   cursor: pointer;
   transition: all 0.2s ease;
   padding: 0;
+}
+
+.cp-stack-add-cancel svg {
+  width: 9px;
+  height: 9px;
 }
 
 .cp-stack-add-cancel:hover:not(:disabled) {
@@ -287,22 +335,28 @@
 .cp-toggle-row {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
 }
 
 .cp-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+  gap: 0.28rem;
+  padding: 0.34rem 0.7rem;
+  border-radius: 6px;
   background: #141414;
   border: 1.5px solid #262626;
   color: #b8b8b8;
-  font-size: 0.78rem;
+  font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.cp-toggle svg {
+  width: 11px;
+  height: 11px;
 }
 
 .cp-toggle-on {
@@ -317,22 +371,25 @@
 
 .cp-form-actions {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.35rem;
   justify-content: flex-end;
-  padding-top: 0.2rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .cp-cancel-btn {
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
+  padding: 0.32rem 0.7rem;
+  border-radius: 6px;
   background: transparent;
   border: 1.5px solid #262626;
   color: #b8b8b8;
-  font-size: 0.8rem;
+  font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .cp-cancel-btn:hover:not(:disabled) {
@@ -344,18 +401,24 @@
 .cp-submit-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.55rem 1.2rem;
-  border-radius: 8px;
+  gap: 0.24rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 6px;
   background: linear-gradient(135deg, #42e642, #429b42);
   color: #000000;
   border: none;
-  font-size: 0.8rem;
+  font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
   white-space: nowrap;
+  font-family: inherit;
+}
+
+.cp-submit-btn svg {
+  width: 10px;
+  height: 10px;
 }
 
 .cp-submit-btn:hover:not(:disabled) {
@@ -378,8 +441,44 @@
 }
 
 @media (max-width: 768px) {
-  .cp-grid { grid-template-columns: 1fr; }
-  .cp-form-actions { flex-direction: column-reverse; }
+  .cp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-form-actions {
+    flex-direction: column-reverse;
+  }
+
   .cp-cancel-btn,
-  .cp-submit-btn { width: 100%; justify-content: center; }
+  .cp-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cp-form {
+    padding: 0.6rem;
+    gap: 0.45rem;
+  }
+
+  .cp-form-header h3 {
+    font-size: 0.62rem;
+  }
+
+  .cp-field > label {
+    font-size: 0.48rem;
+  }
+
+  .cp-field input,
+  .cp-field textarea {
+    font-size: 0.54rem;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .cp-cancel-btn,
+  .cp-submit-btn {
+    font-size: 0.52rem;
+    padding: 0.3rem 0.6rem;
+  }
 }
