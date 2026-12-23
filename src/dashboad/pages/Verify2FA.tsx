@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import {
@@ -8,6 +8,7 @@ import {
   Smartphone,
   ArrowLeft,
   KeyRound,
+  Loader2,
 } from "lucide-react";
 import { verifyTotp, sendEmailOtp, sendWhatsAppOtp, verifyOtp } from "../../Features/auth/auth";
 import { useAuth } from "../../context/AuthContext";
@@ -25,13 +26,59 @@ const Verify2FA = () => {
   const [sending, setSending] = useState(false);
   const [verifying, setVerifying] = useState(false);
 
-  // This is the magic fix. As soon as AuthContext finishes updating the state,
-  // this effect fires and safely navigates to the dashboard.
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const submitRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (user && token) {
       navigate("/dashboard", { replace: true });
     }
   }, [user, token, navigate]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const isFormField = tag === "input" || tag === "textarea" || tag === "select";
+      if (isFormField && e.key === "Enter") {
+        e.preventDefault();
+        submitRef.current?.click();
+        return;
+      }
+      if (isFormField) return;
+      const container = pageRef.current;
+      if (!container) return;
+      const step = 120;
+      switch (e.key) {
+        case "ArrowDown":
+          e.preventDefault();
+          container.scrollBy({ top: step, behavior: "smooth" });
+          break;
+        case "ArrowUp":
+          e.preventDefault();
+          container.scrollBy({ top: -step, behavior: "smooth" });
+          break;
+        case "PageDown":
+          e.preventDefault();
+          container.scrollBy({ top: container.clientHeight * 0.85, behavior: "smooth" });
+          break;
+        case "PageUp":
+          e.preventDefault();
+          container.scrollBy({ top: -container.clientHeight * 0.85, behavior: "smooth" });
+          break;
+        case "Home":
+          e.preventDefault();
+          container.scrollTo({ top: 0, behavior: "smooth" });
+          break;
+        case "End":
+          e.preventDefault();
+          container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+          break;
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   if (!tempToken) {
     navigate("/login", { replace: true });
@@ -40,7 +87,6 @@ const Verify2FA = () => {
 
   const finishLogin = (response: any) => {
     sessionStorage.removeItem("tempToken");
-    // We call login() and let the useEffect above handle the routing
     login(response.user, response.token);
     toast.success(response.message || "Welcome back");
   };
@@ -94,9 +140,10 @@ const Verify2FA = () => {
 
   const isRecovery = method === "recovery";
   const maxLen = isRecovery ? 8 : 6;
+  const canSubmit = !verifying && (isRecovery ? code.length >= 6 : code.length === 6);
 
   return (
-    <div className="v2fa-page">
+    <div className="v2fa-page" ref={pageRef} tabIndex={0}>
       <div className="v2fa-card">
         <button
           type="button"
@@ -119,9 +166,11 @@ const Verify2FA = () => {
           Confirm your identity with an authenticator code, a recovery code, or a one-time code.
         </p>
 
-        <div className="v2fa-tabs">
+        <div className="v2fa-tabs" role="tablist">
           <button
             type="button"
+            role="tab"
+            aria-selected={method === "totp"}
             className={`v2fa-tab ${method === "totp" ? "active" : ""}`}
             onClick={() => {
               setMethod("totp");
@@ -133,6 +182,8 @@ const Verify2FA = () => {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={method === "recovery"}
             className={`v2fa-tab ${method === "recovery" ? "active" : ""}`}
             onClick={() => {
               setMethod("recovery");
@@ -144,25 +195,37 @@ const Verify2FA = () => {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={method === "email"}
             className={`v2fa-tab ${method === "email" ? "active" : ""}`}
             onClick={() => handleSendOtp("email")}
             disabled={sending}
           >
-            <Mail size={14} />
+            {sending && method !== "email" ? (
+              <Loader2 size={14} className="v2fa-spin" />
+            ) : (
+              <Mail size={14} />
+            )}
             Email
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={method === "whatsapp"}
             className={`v2fa-tab ${method === "whatsapp" ? "active" : ""}`}
             onClick={() => handleSendOtp("whatsapp")}
             disabled={sending}
           >
-            <MessageCircle size={14} />
+            {sending && method !== "whatsapp" ? (
+              <Loader2 size={14} className="v2fa-spin" />
+            ) : (
+              <MessageCircle size={14} />
+            )}
             WhatsApp
           </button>
         </div>
 
-        <label className="v2fa-label">
+        <label className="v2fa-label" htmlFor="v2fa-code">
           {method === "totp" && "Enter the 6-digit code from your authenticator app"}
           {method === "recovery" && "Enter one of your saved recovery codes"}
           {method === "email" && "Enter the 6-digit code sent to your email"}
@@ -170,8 +233,10 @@ const Verify2FA = () => {
         </label>
 
         <input
+          id="v2fa-code"
           type="text"
           inputMode={isRecovery ? "text" : "numeric"}
+          autoComplete="one-time-code"
           maxLength={maxLen}
           value={code}
           onChange={(e) =>
@@ -184,15 +249,24 @@ const Verify2FA = () => {
           placeholder={isRecovery ? "XXXXXXXX" : "______"}
           className="v2fa-code-input"
           disabled={verifying}
+          aria-label="Verification code"
         />
 
         <button
+          ref={submitRef}
           type="button"
           className="v2fa-submit"
           onClick={handleVerify}
-          disabled={verifying || (method !== "recovery" && code.length !== 6)}
+          disabled={!canSubmit}
         >
-          {verifying ? "Verifying..." : "Verify & Continue"}
+          {verifying ? (
+            <>
+              <Loader2 size={15} className="v2fa-spin" />
+              Verifying...
+            </>
+          ) : (
+            "Verify & Continue"
+          )}
         </button>
 
         {(method === "email" || method === "whatsapp") && (
@@ -207,15 +281,7 @@ const Verify2FA = () => {
         )}
 
         {isRecovery && (
-          <p
-            style={{
-              marginTop: "0.85rem",
-              fontSize: "0.72rem",
-              color: "#8a8a8a",
-              textAlign: "center",
-              lineHeight: 1.6,
-            }}
-          >
+          <p className="v2fa-recovery-note">
             Recovery codes are single-use. If you've lost them, you'll need to reset
             them from the Security page after signing in.
           </p>

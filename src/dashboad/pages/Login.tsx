@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -9,7 +9,16 @@ import {
   verifyOtpForTotpLogin,
 } from "../../Features/auth/auth";
 import { useAuth } from "../../context/AuthContext";
-import { Eye, EyeOff, Mail, Lock, ArrowLeft, ShieldCheck, MessageCircle } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  ArrowLeft,
+  ShieldCheck,
+  MessageCircle,
+  Loader2,
+} from "lucide-react";
 import loginHero from "../../assets/images/login-hero.jpg";
 import "./Login.css";
 
@@ -29,12 +38,57 @@ const Login = () => {
   const [otpChannel, setOtpChannel] = useState<"email" | "whatsapp">("email");
   const [otpCode, setOtpCode] = useState("");
   const [sending, setSending] = useState(false);
+  const pageRef = useRef<HTMLDivElement | null>(null);
 
   const {
     register,
     handleSubmit,
+    trigger,
     formState: { errors },
-  } = useForm<LoginForm>({ mode: "onTouched" });
+  } = useForm<LoginForm>({
+    mode: "onTouched",
+    defaultValues: { email: "", password: "" },
+  });
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const isFormField = tag === "input" || tag === "textarea" || tag === "select";
+      if (isFormField) return;
+      const container = pageRef.current;
+      if (!container) return;
+      const step = 100;
+      switch (e.key) {
+        case "ArrowDown":
+          e.preventDefault();
+          container.scrollBy({ top: step, behavior: "smooth" });
+          break;
+        case "ArrowUp":
+          e.preventDefault();
+          container.scrollBy({ top: -step, behavior: "smooth" });
+          break;
+        case "PageDown":
+          e.preventDefault();
+          container.scrollBy({ top: container.clientHeight * 0.85, behavior: "smooth" });
+          break;
+        case "PageUp":
+          e.preventDefault();
+          container.scrollBy({ top: -container.clientHeight * 0.85, behavior: "smooth" });
+          break;
+        case "Home":
+          e.preventDefault();
+          container.scrollTo({ top: 0, behavior: "smooth" });
+          break;
+        case "End":
+          e.preventDefault();
+          container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+          break;
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const resetTotpFlow = () => {
     setTotpCode("");
@@ -134,7 +188,7 @@ const Login = () => {
   };
 
   return (
-    <div className="login-page">
+    <div className="login-page" ref={pageRef} tabIndex={0}>
       <div className="login-glow" />
       <div className="login-wrapper">
         <div className="login-image-side">
@@ -167,6 +221,7 @@ const Login = () => {
                     type="email"
                     id="email"
                     placeholder="you@example.com"
+                    autoComplete="email"
                     {...register("email", {
                       required: "Email is required",
                       pattern: {
@@ -174,10 +229,13 @@ const Login = () => {
                         message: "Enter a valid email address",
                       },
                     })}
+                    onBlur={() => trigger("email")}
                   />
                 </div>
                 {errors.email && (
-                  <span className="login-error-text">{errors.email.message}</span>
+                  <span className="login-error-text" role="alert">
+                    {errors.email.message}
+                  </span>
                 )}
               </div>
 
@@ -189,6 +247,7 @@ const Login = () => {
                     type={showPassword ? "text" : "password"}
                     id="password"
                     placeholder="Enter your password"
+                    autoComplete="current-password"
                     {...register("password", {
                       required: "Password is required",
                       minLength: {
@@ -196,18 +255,22 @@ const Login = () => {
                         message: "Password must be at least 6 characters",
                       },
                     })}
+                    onBlur={() => trigger("password")}
                   />
                   <button
                     type="button"
                     className="login-password-toggle"
                     onClick={() => setShowPassword((p) => !p)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
+                    tabIndex={-1}
                   >
                     {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
                 </div>
                 {errors.password && (
-                  <span className="login-error-text">{errors.password.message}</span>
+                  <span className="login-error-text" role="alert">
+                    {errors.password.message}
+                  </span>
                 )}
               </div>
 
@@ -222,27 +285,25 @@ const Login = () => {
               </div>
 
               <button type="submit" className="btn-primary" disabled={loading}>
-                {loading ? "Signing in..." : "Sign In"}
+                {loading ? (
+                  <>
+                    <Loader2 size={14} className="login-spin" />
+                    Signing in...
+                  </>
+                ) : (
+                  "Sign In"
+                )}
               </button>
 
               <button
                 type="button"
-                className="login-forgot"
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  width: "100%",
-                  textAlign: "center",
-                  padding: "0.5rem 0",
-                  fontSize: "0.75rem",
-                  cursor: "pointer",
-                }}
+                className="login-alt-btn"
                 onClick={() => {
                   resetTotpFlow();
                   setMode("totp");
                 }}
               >
-                <ShieldCheck size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />
+                <ShieldCheck size={13} />
                 Forgot password? Sign in with authenticator
               </button>
 
@@ -263,39 +324,38 @@ const Login = () => {
                     id="totp"
                     placeholder="6-digit code or recovery code"
                     maxLength={8}
+                    autoComplete="one-time-code"
                     value={totpCode}
                     onChange={(e) =>
                       setTotpCode(e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase())
                     }
                   />
                 </div>
-                <span className="login-error-text" style={{ color: "#8a8a8a" }}>
+                <span className="login-hint-text">
                   You will then receive a second code on email or WhatsApp to finish signing in.
                 </span>
               </div>
 
               <button type="submit" className="btn-primary" disabled={loading}>
-                {loading ? "Verifying..." : "Continue"}
+                {loading ? (
+                  <>
+                    <Loader2 size={14} className="login-spin" />
+                    Verifying...
+                  </>
+                ) : (
+                  "Continue"
+                )}
               </button>
 
               <button
                 type="button"
-                className="login-forgot"
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  width: "100%",
-                  textAlign: "center",
-                  padding: "0.5rem 0",
-                  fontSize: "0.75rem",
-                  cursor: "pointer",
-                }}
+                className="login-alt-btn"
                 onClick={() => {
                   resetTotpFlow();
                   setMode("password");
                 }}
               >
-                <ArrowLeft size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />
+                <ArrowLeft size={13} />
                 Back to password login
               </button>
             </form>
@@ -303,7 +363,7 @@ const Login = () => {
 
           {mode === "totp" && totpStep === "channel" && (
             <div className="login-form" style={{ gap: "0.7rem" }}>
-              <p style={{ fontSize: "0.78rem", color: "#b8b8b8", margin: 0, textAlign: "center" }}>
+              <p className="login-channel-text">
                 Choose where to receive your second code
               </p>
 
@@ -312,10 +372,13 @@ const Login = () => {
                 className="btn-primary"
                 disabled={sending}
                 onClick={() => chooseChannel("email")}
-                style={{ gap: 8 }}
               >
-                <Mail size={14} />
-                {sending && otpChannel === "email" ? "Sending..." : "Send code to Email"}
+                {sending ? (
+                  <Loader2 size={14} className="login-spin" />
+                ) : (
+                  <Mail size={14} />
+                )}
+                {sending ? "Sending..." : "Send code to Email"}
               </button>
 
               <button
@@ -323,30 +386,24 @@ const Login = () => {
                 className="btn-primary"
                 disabled={sending}
                 onClick={() => chooseChannel("whatsapp")}
-                style={{ gap: 8 }}
               >
-                <MessageCircle size={14} />
-                {sending && otpChannel === "whatsapp" ? "Sending..." : "Send code via WhatsApp"}
+                {sending ? (
+                  <Loader2 size={14} className="login-spin" />
+                ) : (
+                  <MessageCircle size={14} />
+                )}
+                {sending ? "Sending..." : "Send code via WhatsApp"}
               </button>
 
               <button
                 type="button"
-                className="login-forgot"
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  width: "100%",
-                  textAlign: "center",
-                  padding: "0.5rem 0",
-                  fontSize: "0.75rem",
-                  cursor: "pointer",
-                }}
+                className="login-alt-btn"
                 onClick={() => {
                   resetTotpFlow();
                   setMode("password");
                 }}
               >
-                <ArrowLeft size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />
+                <ArrowLeft size={13} />
                 Cancel
               </button>
             </div>
@@ -367,33 +424,36 @@ const Login = () => {
                     id="otp"
                     inputMode="numeric"
                     maxLength={6}
+                    autoComplete="one-time-code"
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
                     placeholder="______"
-                    style={{ letterSpacing: 8, textAlign: "center", fontWeight: 700 }}
+                    className="login-otp-input"
                   />
                 </div>
-                <span className="login-error-text" style={{ color: "#8a8a8a" }}>
+                <span className="login-hint-text">
                   The code expires in 5 minutes.
                 </span>
               </div>
 
-              <button type="submit" className="btn-primary" disabled={loading || otpCode.length !== 6}>
-                {loading ? "Verifying..." : "Verify & Sign In"}
+              <button
+                type="submit"
+                className="btn-primary"
+                disabled={loading || otpCode.length !== 6}
+              >
+                {loading ? (
+                  <>
+                    <Loader2 size={14} className="login-spin" />
+                    Verifying...
+                  </>
+                ) : (
+                  "Verify & Sign In"
+                )}
               </button>
 
               <button
                 type="button"
-                className="login-forgot"
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  width: "100%",
-                  textAlign: "center",
-                  padding: "0.5rem 0",
-                  fontSize: "0.75rem",
-                  cursor: "pointer",
-                }}
+                className="login-alt-btn"
                 onClick={() => chooseChannel(otpChannel)}
                 disabled={sending}
               >
