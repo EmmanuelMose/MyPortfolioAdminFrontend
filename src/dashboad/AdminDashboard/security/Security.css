@@ -1,86 +1,145 @@
 .security-page {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
-  padding: 2rem;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
   color: #ffffff;
   font-family: "Inter", sans-serif;
-  min-height: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.security-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.security-page::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
+}
+
+.security-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .security-header h2 {
-  font-size: 1.55rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  margin: 0 0 0.25rem;
+  letter-spacing: -0.4px;
+  margin: 0 0 0.15rem;
+  line-height: 1.2;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .security-subtitle {
-  font-size: 0.83rem;
+  font-size: 0.62rem;
   color: #8a8a8a;
+  line-height: 1.45;
   margin: 0;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.security-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
 .security-card {
   background: linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
-  border: 1px solid #1a1a1a;
-  border-radius: 14px;
-  padding: 1.5rem;
+  border: 1px solid rgba(66, 230, 66, 0.25);
+  border-radius: 10px;
+  padding: 0.75rem;
   max-width: 720px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
 .security-card-head {
   display: flex;
   align-items: flex-start;
-  gap: 0.85rem;
-  margin-bottom: 1.2rem;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
 }
 
 .security-icon {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 8px;
   background: rgba(66, 230, 66, 0.1);
   border: 1px solid rgba(66, 230, 66, 0.3);
   color: #42e642;
   flex-shrink: 0;
 }
 
+.security-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
 .security-card-head h3 {
-  font-size: 0.95rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.12rem;
+  line-height: 1.35;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .security-card-head p {
-  font-size: 0.75rem;
+  font-size: 0.56rem;
   color: #8a8a8a;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.45;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .security-primary-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1.15rem;
-  border-radius: 9px;
+  gap: 0.3rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 6px;
   background: linear-gradient(135deg, #42e642, #429b42);
   color: #000000;
   border: none;
-  font-size: 0.8rem;
+  font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.security-primary-btn svg {
+  width: 10px;
+  height: 10px;
 }
 
 .security-primary-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
 }
 
 .security-primary-btn:disabled {
@@ -99,22 +158,22 @@
 .security-setup-body {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .security-qr-wrap {
   display: flex;
   justify-content: center;
-  padding: 1rem;
+  padding: 0.7rem;
   background: #ffffff;
-  border-radius: 12px;
+  border-radius: 10px;
   width: fit-content;
   margin: 0 auto;
 }
 
 .security-qr {
-  width: 200px;
-  height: 200px;
+  width: 170px;
+  height: 170px;
   display: block;
 }
 
@@ -123,124 +182,157 @@
 }
 
 .security-manual-label {
-  font-size: 0.72rem;
+  font-size: 0.54rem;
   color: #8a8a8a;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.3rem;
+  line-height: 1.45;
 }
 
 .security-manual-key {
   display: inline-block;
-  padding: 0.5rem 0.9rem;
+  padding: 0.34rem 0.6rem;
   background: #0d0d0d;
   border: 1px solid #262626;
-  border-radius: 8px;
+  border-radius: 6px;
   font-family: "Courier New", monospace;
-  font-size: 0.78rem;
+  font-size: 0.58rem;
   color: #42e642;
   word-break: break-all;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .security-verify-block {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding-top: 0.8rem;
+  gap: 0.35rem;
+  padding-top: 0.6rem;
   border-top: 1px dashed #1e1e1e;
 }
 
 .security-verify-block label {
-  font-size: 0.72rem;
+  font-size: 0.54rem;
   font-weight: 600;
   color: #b8b8b8;
+  text-align: left;
+  letter-spacing: 0.2px;
 }
 
 .security-code-row {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .security-code-input {
   flex: 1;
-  min-width: 160px;
-  padding: 0.7rem 0.9rem;
-  border-radius: 9px;
+  min-width: 140px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
   border: 1.5px solid #262626;
   background: #0d0d0d;
   color: #ffffff;
-  font-size: 1.1rem;
-  letter-spacing: 8px;
+  font-size: 0.82rem;
+  letter-spacing: 6px;
   text-align: center;
   font-family: "Courier New", monospace;
   font-weight: 700;
   outline: none;
   transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.security-code-input::placeholder {
+  color: #555555;
+  letter-spacing: 4px;
+}
+
+.security-code-input:hover {
+  border-color: #3a3a3a;
+  background: #101010;
 }
 
 .security-code-input:focus {
   border-color: #42e642;
+  background: #101010;
   box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
 }
 
 .security-result {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.55rem;
 }
 
 .security-warning {
-  padding: 0.7rem 0.9rem;
+  padding: 0.5rem 0.65rem;
   background: rgba(255, 204, 102, 0.08);
   border: 1px solid rgba(255, 204, 102, 0.35);
-  border-radius: 9px;
-  font-size: 0.75rem;
+  border-radius: 7px;
+  font-size: 0.56rem;
   color: #ffcc66;
   line-height: 1.5;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .security-warning code {
   background: rgba(255, 204, 102, 0.15);
-  padding: 0.05rem 0.3rem;
+  padding: 0.04rem 0.28rem;
   border-radius: 4px;
   font-family: "Courier New", monospace;
+  font-size: 0.54rem;
 }
 
 .security-result-block {
   background: #0a0a0a;
   border: 1px solid #1a1a1a;
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
 }
 
 .security-result-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.55rem;
-  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .security-result-head h4 {
-  font-size: 0.72rem;
+  font-size: 0.54rem;
   font-weight: 700;
   color: #b8b8b8;
   margin: 0;
   letter-spacing: 0.4px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .security-copy-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 7px;
+  gap: 0.22rem;
+  padding: 0.24rem 0.5rem;
+  border-radius: 5px;
   background: #141414;
   border: 1px solid #262626;
   color: #b8b8b8;
-  font-size: 0.7rem;
+  font-size: 0.52rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.security-copy-btn svg {
+  width: 10px;
+  height: 10px;
 }
 
 .security-copy-btn:hover {
@@ -251,73 +343,160 @@
 .security-result-code {
   display: block;
   font-family: "Courier New", monospace;
-  font-size: 0.82rem;
+  font-size: 0.58rem;
   color: #42e642;
   word-break: break-all;
-  padding: 0.4rem 0;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0;
+  line-height: 1.45;
 }
 
 .security-backup-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-  gap: 0.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.3rem;
 }
 
 .security-backup-code {
-  padding: 0.4rem 0.55rem;
+  padding: 0.28rem 0.4rem;
   background: #0d0d0d;
   border: 1px solid #262626;
-  border-radius: 6px;
+  border-radius: 5px;
   text-align: center;
   font-family: "Courier New", monospace;
-  font-size: 0.78rem;
+  font-size: 0.56rem;
   color: #ffffff;
   letter-spacing: 1px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .security-steps {
-  font-size: 0.75rem;
+  font-size: 0.56rem;
   color: #b8b8b8;
-  line-height: 1.7;
-  padding-left: 1.2rem;
+  line-height: 1.65;
+  padding-left: 1rem;
   margin: 0;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.security-steps li {
+  margin-bottom: 0.15rem;
 }
 
 .security-steps code {
   background: #1a1a1a;
-  padding: 0.05rem 0.35rem;
+  padding: 0.04rem 0.28rem;
   border-radius: 4px;
   font-family: "Courier New", monospace;
   color: #42e642;
+  font-size: 0.52rem;
 }
 
 .security-secondary-btn {
   align-self: flex-start;
-  padding: 0.55rem 1.1rem;
-  border-radius: 9px;
+  padding: 0.32rem 0.7rem;
+  border-radius: 6px;
   background: #141414;
   border: 1px solid #262626;
   color: #b8b8b8;
-  font-size: 0.78rem;
+  font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
+  white-space: nowrap;
+  font-family: inherit;
 }
 
 .security-secondary-btn:hover {
   border-color: rgba(66, 230, 66, 0.5);
   color: #42e642;
+  background: rgba(66, 230, 66, 0.05);
 }
 
 @media (max-width: 768px) {
   .security-page {
-    padding: 1.2rem 0.9rem;
+    padding: 0.75rem 0.7rem;
+    gap: 0.55rem;
   }
+
+  .security-header h2 {
+    font-size: 0.86rem;
+  }
+
+  .security-subtitle {
+    font-size: 0.56rem;
+  }
+
   .security-card {
-    padding: 1.2rem;
+    padding: 0.65rem;
   }
+
   .security-qr {
-    width: 170px;
-    height: 170px;
+    width: 150px;
+    height: 150px;
+  }
+
+  .security-code-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .security-code-row .security-primary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .security-page {
+    padding: 0.6rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .security-header h2 {
+    font-size: 0.76rem;
+  }
+
+  .security-subtitle {
+    font-size: 0.52rem;
+  }
+
+  .security-card-head h3 {
+    font-size: 0.62rem;
+  }
+
+  .security-card-head p {
+    font-size: 0.52rem;
+  }
+
+  .security-qr {
+    width: 130px;
+    height: 130px;
+  }
+
+  .security-qr-wrap {
+    padding: 0.55rem;
+  }
+
+  .security-backup-grid {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
+
+  .security-backup-code {
+    font-size: 0.52rem;
+    padding: 0.24rem 0.32rem;
+  }
+
+  .security-steps {
+    font-size: 0.52rem;
+    padding-left: 0.9rem;
+  }
+
+  .security-copy-btn {
+    font-size: 0.48rem;
+    padding: 0.2rem 0.45rem;
   }
 }
