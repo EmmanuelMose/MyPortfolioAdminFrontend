@@ -247,160 +247,162 @@ const Admins = () => {
         </button>
       </form>
 
-      {loading ? (
-        <div className="admins-loading">
-          <Loader2 size={22} className="admins-spin" />
-          <span>Loading admins...</span>
-        </div>
-      ) : (
-        <>
-          <section className="admins-section">
-            <h3 className="admins-section-title">
-              Registered Admins <span>{data.registered.length}</span>
-            </h3>
+      <div className="admins-content">
+        {loading ? (
+          <div className="admins-loading">
+            <Loader2 size={22} className="admins-spin" />
+            <span>Loading admins...</span>
+          </div>
+        ) : (
+          <>
+            <section className="admins-section">
+              <h3 className="admins-section-title">
+                Registered Admins <span>{data.registered.length}</span>
+              </h3>
 
-            {data.registered.length === 0 ? (
-              <div className="admins-empty">No registered admins yet. Invite one above.</div>
-            ) : (
-              <div className="admins-table">
-                <div className="admins-table-head">
-                  <span>Admin</span>
-                  <span>Contact</span>
-                  <span>Status</span>
-                  <span>Permissions</span>
-                  <span>Actions</span>
-                </div>
+              {data.registered.length === 0 ? (
+                <div className="admins-empty">No registered admins yet. Invite one above.</div>
+              ) : (
+                <div className="admins-table">
+                  <div className="admins-table-head">
+                    <span>Admin</span>
+                    <span>Contact</span>
+                    <span>Status</span>
+                    <span>Permissions</span>
+                    <span>Actions</span>
+                  </div>
 
-                {data.registered.map((a) => (
-                  <div className="admins-row" key={a.id}>
-                    <div className="admins-cell">
-                      <div className="admins-avatar">
-                        {(a.firstName?.[0] || a.email[0]).toUpperCase()}
-                        {(a.lastName?.[0] || "").toUpperCase()}
+                  {data.registered.map((a) => (
+                    <div className="admins-row" key={a.id}>
+                      <div className="admins-cell">
+                        <div className="admins-avatar">
+                          {(a.firstName?.[0] || a.email[0]).toUpperCase()}
+                          {(a.lastName?.[0] || "").toUpperCase()}
+                        </div>
+                        <div className="admins-name-block">
+                          <span className="admins-name">{fullName(a)}</span>
+                          <span className="admins-email">{a.email}</span>
+                          {!a.isCodeVerified && (
+                            <span className="admins-unverified">Email not verified</span>
+                          )}
+                        </div>
                       </div>
-                      <div className="admins-name-block">
-                        <span className="admins-name">{fullName(a)}</span>
-                        <span className="admins-email">{a.email}</span>
-                        {!a.isCodeVerified && (
-                          <span className="admins-unverified">Email not verified</span>
-                        )}
+
+                      <div className="admins-cell admins-cell-contact">
+                        <span className="admins-phone">{a.phoneNumber}</span>
+                        <span className="admins-role">
+                          {a.role === "super_admin" ? "Super Admin" : "Admin"}
+                        </span>
                       </div>
-                    </div>
 
-                    <div className="admins-cell admins-cell-contact">
-                      <span className="admins-phone">{a.phoneNumber}</span>
-                      <span className="admins-role">
-                        {a.role === "super_admin" ? "Super Admin" : "Admin"}
-                      </span>
-                    </div>
+                      <div className="admins-cell">
+                        <span
+                          className={`admins-pill ${
+                            a.isActive ? "admins-pill-active" : "admins-pill-inactive"
+                          }`}
+                        >
+                          {a.isActive ? <CheckCircle size={12} /> : <XCircle size={12} />}
+                          {a.isActive ? "Active" : "Inactive"}
+                        </span>
+                      </div>
 
-                    <div className="admins-cell">
-                      <span
-                        className={`admins-pill ${
-                          a.isActive ? "admins-pill-active" : "admins-pill-inactive"
-                        }`}
-                      >
-                        {a.isActive ? <CheckCircle size={12} /> : <XCircle size={12} />}
-                        {a.isActive ? "Active" : "Inactive"}
-                      </span>
-                    </div>
+                      <div className="admins-cell">
+                        <span
+                          className={`admins-pill ${
+                            a.canApproveDownloads
+                              ? "admins-pill-granted"
+                              : "admins-pill-denied"
+                          }`}
+                        >
+                          {a.canApproveDownloads ? <ShieldCheck size={12} /> : <ShieldOff size={12} />}
+                          {a.canApproveDownloads ? "Can approve" : "No approval"}
+                        </span>
+                      </div>
 
-                    <div className="admins-cell">
-                      <span
-                        className={`admins-pill ${
-                          a.canApproveDownloads
-                            ? "admins-pill-granted"
-                            : "admins-pill-denied"
-                        }`}
-                      >
-                        {a.canApproveDownloads ? <ShieldCheck size={12} /> : <ShieldOff size={12} />}
-                        {a.canApproveDownloads ? "Can approve" : "No approval"}
-                      </span>
-                    </div>
-
-                    <div className="admins-cell admins-cell-actions">
-                      <button
-                        className="admins-action-btn"
-                        onClick={() => openEdit(a)}
-                        disabled={busyId === a.id || a.role === "super_admin"}
-                        title="Edit admin"
-                      >
-                        <Pencil size={14} />
-                      </button>
-                      {!a.isCodeVerified && (
+                      <div className="admins-cell admins-cell-actions">
                         <button
                           className="admins-action-btn"
-                          onClick={() => handleResend(a)}
-                          disabled={busyId === a.id}
-                          title="Resend verification code"
+                          onClick={() => openEdit(a)}
+                          disabled={busyId === a.id || a.role === "super_admin"}
+                          title="Edit admin"
                         >
-                          <Send size={14} />
+                          <Pencil size={14} />
                         </button>
-                      )}
+                        {!a.isCodeVerified && (
+                          <button
+                            className="admins-action-btn"
+                            onClick={() => handleResend(a)}
+                            disabled={busyId === a.id}
+                            title="Resend verification code"
+                          >
+                            <Send size={14} />
+                          </button>
+                        )}
+                        <button
+                          className="admins-action-btn"
+                          onClick={() => handleTogglePermission(a)}
+                          disabled={busyId === a.id || a.role === "super_admin"}
+                          title="Toggle download approval"
+                        >
+                          {a.canApproveDownloads ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}
+                        </button>
+                        <button
+                          className="admins-action-btn"
+                          onClick={() => handleToggleActive(a)}
+                          disabled={busyId === a.id || a.role === "super_admin"}
+                          title={a.isActive ? "Deactivate" : "Activate"}
+                        >
+                          <Power size={14} />
+                        </button>
+                        <button
+                          className="admins-action-btn admins-action-danger"
+                          onClick={() =>
+                            setConfirmDelete({ type: "admin", id: a.id, email: a.email })
+                          }
+                          disabled={busyId === a.id || a.role === "super_admin"}
+                          title="Delete admin"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section className="admins-section">
+              <h3 className="admins-section-title">
+                Pending Invitations <span>{data.pendingInvites.length}</span>
+              </h3>
+
+              {data.pendingInvites.length === 0 ? (
+                <div className="admins-empty">No pending invitations.</div>
+              ) : (
+                <div className="admins-invites-list">
+                  {data.pendingInvites.map((inv) => (
+                    <div className="admins-invite-item" key={inv.id}>
+                      <div className="admins-invite-left">
+                        <Clock size={14} className="admins-invite-clock" />
+                        <span className="admins-invite-email">{inv.email}</span>
+                      </div>
                       <button
-                        className="admins-action-btn"
-                        onClick={() => handleTogglePermission(a)}
-                        disabled={busyId === a.id || a.role === "super_admin"}
-                        title="Toggle download approval"
-                      >
-                        {a.canApproveDownloads ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}
-                      </button>
-                      <button
-                        className="admins-action-btn"
-                        onClick={() => handleToggleActive(a)}
-                        disabled={busyId === a.id || a.role === "super_admin"}
-                        title={a.isActive ? "Deactivate" : "Activate"}
-                      >
-                        <Power size={14} />
-                      </button>
-                      <button
-                        className="admins-action-btn admins-action-danger"
+                        className="admins-invite-delete"
                         onClick={() =>
-                          setConfirmDelete({ type: "admin", id: a.id, email: a.email })
+                          setConfirmDelete({ type: "invite", id: inv.id, email: inv.email })
                         }
-                        disabled={busyId === a.id || a.role === "super_admin"}
-                        title="Delete admin"
+                        title="Cancel invite"
                       >
-                        <Trash2 size={14} />
+                        <X size={14} />
                       </button>
                     </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-
-          <section className="admins-section">
-            <h3 className="admins-section-title">
-              Pending Invitations <span>{data.pendingInvites.length}</span>
-            </h3>
-
-            {data.pendingInvites.length === 0 ? (
-              <div className="admins-empty">No pending invitations.</div>
-            ) : (
-              <div className="admins-invites-list">
-                {data.pendingInvites.map((inv) => (
-                  <div className="admins-invite-item" key={inv.id}>
-                    <div className="admins-invite-left">
-                      <Clock size={14} className="admins-invite-clock" />
-                      <span className="admins-invite-email">{inv.email}</span>
-                    </div>
-                    <button
-                      className="admins-invite-delete"
-                      onClick={() =>
-                        setConfirmDelete({ type: "invite", id: inv.id, email: inv.email })
-                      }
-                      title="Cancel invite"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-        </>
-      )}
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </div>
 
       {editTarget && (
         <div className="admins-confirm-overlay" onClick={() => setEditTarget(null)}>
