@@ -12,6 +12,8 @@
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  box-sizing: border-box;
+  min-height: 0;
 }
 
 .hcp-form::-webkit-scrollbar {
@@ -33,6 +35,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
 }
 
@@ -167,6 +171,7 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .hcp-field input::placeholder,
@@ -228,8 +233,14 @@
   display: flex;
   gap: 0.45rem;
   justify-content: flex-end;
-  padding-top: 0.15rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  background: #060606;
+  padding-bottom: 0.1rem;
+  margin-bottom: -0.1rem;
 }
 
 .hcp-cancel-btn {

@@ -7,8 +7,18 @@
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   box-sizing: border-box;
+}
+
+.hero-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hero-page::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 .hero-header {
@@ -79,9 +89,10 @@
 .hero-form-anchor {
   scroll-margin-top: 1rem;
   flex-shrink: 0;
-  max-height: 100%;
+  max-height: 70vh;
   overflow-y: auto;
   overflow-x: hidden;
+  min-height: 0;
 }
 
 .hero-form-anchor::-webkit-scrollbar {
@@ -91,6 +102,15 @@
 .hero-form-anchor::-webkit-scrollbar-thumb {
   background: rgba(66, 230, 66, 0.2);
   border-radius: 4px;
+}
+
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
 .hero-loading-state {
@@ -115,9 +135,7 @@
 }
 
 @keyframes hero-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .hero-empty {
@@ -273,9 +291,9 @@
 
 .hero-display-greeting {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.86rem;
   color: #42e642;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.4px;
   line-height: 1.4;
   word-break: break-word;
@@ -379,6 +397,10 @@
     height: 150px;
   }
 
+  .hero-display-greeting {
+    font-size: 1rem;
+  }
+
   .hero-display-name {
     font-size: 1.35rem;
   }
@@ -407,18 +429,37 @@
     padding-top: 0.25rem;
   }
 
+  .hero-display-greeting {
+    font-size: 1.15rem;
+  }
+
   .hero-display-name {
     font-size: 1.45rem;
     letter-spacing: -0.7px;
   }
 
-  .hero-display-greeting {
-    font-size: 0.68rem;
-  }
-
   .hero-display-bio {
     font-size: 0.72rem;
     line-height: 1.65;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-page {
+    padding: 0.75rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  .hero-header h2 {
+    font-size: 0.86rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.56rem;
+  }
+
+  .hero-form-anchor {
+    max-height: 60vh;
   }
 }
 
@@ -441,6 +482,10 @@
     justify-content: center;
   }
 
+  .hero-form-anchor {
+    max-height: 55vh;
+  }
+
   .hero-display {
     padding: 0.9rem 0.75rem;
     gap: 0.85rem;
@@ -451,13 +496,13 @@
     height: 110px;
   }
 
+  .hero-display-greeting {
+    font-size: 0.78rem;
+  }
+
   .hero-display-name {
     font-size: 1rem;
     letter-spacing: -0.4px;
-  }
-
-  .hero-display-greeting {
-    font-size: 0.58rem;
   }
 
   .hero-display-bio {
