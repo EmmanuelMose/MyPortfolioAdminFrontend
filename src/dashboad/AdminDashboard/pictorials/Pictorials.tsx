@@ -228,8 +228,13 @@ const Pictorials = () => {
                     </span>
                   </button>
 
-                  <div className="pic-card-title">
-                    {item.title || "Untitled"}
+                  <div className="pic-card-body">
+                    <div className="pic-card-title">
+                      {item.title || "Untitled"}
+                    </div>
+                    {item.description && (
+                      <p className="pic-card-desc">{item.description}</p>
+                    )}
                   </div>
 
                   <div className="pic-card-actions">
@@ -313,8 +318,15 @@ const Pictorials = () => {
               alt={activeLightbox.title || "Pictorial"}
               className="pic-lightbox-image"
             />
-            {activeLightbox.title && (
-              <div className="pic-lightbox-title">{activeLightbox.title}</div>
+            {(activeLightbox.title || activeLightbox.description) && (
+              <div className="pic-lightbox-caption">
+                {activeLightbox.title && (
+                  <div className="pic-lightbox-title">{activeLightbox.title}</div>
+                )}
+                {activeLightbox.description && (
+                  <div className="pic-lightbox-desc">{activeLightbox.description}</div>
+                )}
+              </div>
             )}
           </div>
         </div>

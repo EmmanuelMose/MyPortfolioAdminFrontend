@@ -196,9 +196,10 @@
 
 .pic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 0.55rem;
   width: 100%;
+  align-items: start;
 }
 
 .pic-card {
@@ -234,6 +235,7 @@
   padding: 0;
   margin: 0;
   font-family: inherit;
+  flex-shrink: 0;
 }
 
 .pic-card-thumb svg {
@@ -284,30 +286,44 @@
   transform: translateY(0);
 }
 
+.pic-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.55rem 0.65rem 0.35rem;
+  min-width: 0;
+}
+
 .pic-card-title {
   display: block;
   margin: 0;
-  padding: 0.5rem 0.65rem 0.35rem;
-  font-size: 0.62rem;
-  font-weight: 600;
+  font-size: 0.68rem;
+  font-weight: 700;
   color: #ffffff;
   line-height: 1.4;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2rem;
-  background: transparent;
-  border: none;
+  white-space: normal;
+  overflow: visible;
   transition: color 0.25s ease;
 }
 
 .pic-card:hover .pic-card-title {
   color: #42e642;
+}
+
+.pic-card-desc {
+  display: block;
+  margin: 0;
+  font-size: 0.58rem;
+  color: #b8b8b8;
+  line-height: 1.55;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  overflow: visible;
 }
 
 .pic-card-actions {
@@ -319,6 +335,7 @@
   background: transparent;
   border: none;
   flex-shrink: 0;
+  margin-top: auto;
 }
 
 .pic-action-btn {
@@ -404,14 +421,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.75rem;
   max-width: 90vw;
   max-height: 90vh;
+  overflow-y: auto;
 }
 
 .pic-lightbox-image {
   max-width: 90vw;
-  max-height: 80vh;
+  max-height: 72vh;
   border-radius: 12px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
   object-fit: contain;
@@ -424,18 +442,38 @@
   to { opacity: 1; transform: scale(1); }
 }
 
+.pic-lightbox-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 80vw;
+}
+
 .pic-lightbox-title {
   font-size: 0.9rem;
-  font-weight: 600;
-  color: #e0e0e0;
+  font-weight: 700;
+  color: #ffffff;
   text-align: center;
   max-width: 80vw;
   word-break: break-word;
   overflow-wrap: anywhere;
-  padding: 0.5rem 1rem;
+  line-height: 1.4;
+}
+
+.pic-lightbox-desc {
+  font-size: 0.76rem;
+  color: #c8c8c8;
+  text-align: center;
+  max-width: 80vw;
+  line-height: 1.6;
+  white-space: pre-line;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  padding: 0.5rem 0.9rem;
   background: rgba(20, 20, 20, 0.7);
   border: 1px solid #262626;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .pic-lightbox-close {
@@ -593,7 +631,7 @@
 
 @media (max-width: 1024px) {
   .pic-grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   }
 }
 
@@ -617,14 +655,20 @@
   }
 
   .pic-grid {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 0.45rem;
   }
 
-  .pic-card-title {
-    font-size: 0.58rem;
+  .pic-card-body {
     padding: 0.45rem 0.55rem 0.3rem;
-    min-height: 1.8rem;
+  }
+
+  .pic-card-title {
+    font-size: 0.62rem;
+  }
+
+  .pic-card-desc {
+    font-size: 0.54rem;
   }
 
   .pic-lightbox {
@@ -633,7 +677,7 @@
 
   .pic-lightbox-image {
     max-width: 96vw;
-    max-height: 76vh;
+    max-height: 68vh;
   }
 
   .pic-lightbox-nav {
@@ -665,18 +709,28 @@
   }
 
   .pic-grid {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 0.4rem;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .pic-card-thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  .pic-card-body {
+    padding: 0.5rem 0.6rem 0.3rem;
   }
 
   .pic-card-title {
-    font-size: 0.54rem;
-    padding: 0.4rem 0.5rem 0.25rem;
-    min-height: 1.6rem;
+    font-size: 0.66rem;
+  }
+
+  .pic-card-desc {
+    font-size: 0.58rem;
   }
 
   .pic-card-actions {
-    padding: 0 0.5rem 0.45rem;
+    padding: 0 0.6rem 0.5rem;
   }
 
   .pic-tab {
@@ -704,5 +758,9 @@
 
   .pic-lightbox-title {
     font-size: 0.82rem;
+  }
+
+  .pic-lightbox-desc {
+    font-size: 0.7rem;
   }
 }

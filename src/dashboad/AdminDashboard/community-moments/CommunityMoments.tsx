@@ -137,74 +137,76 @@ const CommunityMoments = () => {
         )}
       </div>
 
-      {loading ? (
-        <div className="cm-loading">
-          <Loader2 size={22} className="cm-spin" />
-          <span>Loading community moments...</span>
-        </div>
-      ) : items.length === 0 ? (
-        <div className="cm-empty">
-          <Users size={26} className="cm-empty-icon" />
-          <p>No community moments yet. Add your first one above.</p>
-        </div>
-      ) : (
-        <div className="cm-scroll">
-          <div className="cm-grid">
-            {visibleItems.map((item) => {
-              const image = item.imageCloudinaryUrl || item.imageUrl || "";
-              return (
-                <div className="cm-card" key={item.id}>
-                  <div className="cm-card-thumb">
-                    {image ? (
-                      <img src={image} alt={item.title} />
-                    ) : (
-                      <ImageIcon size={20} />
-                    )}
-                  </div>
-
-                  <div className="cm-card-main">
-                    <div className="cm-card-head">
-                      <h4>{item.title}</h4>
-                      <span className="cm-card-date">
-                        <Calendar size={11} />
-                        {formatEventDate(item.dateOfEvent)}
-                      </span>
-                    </div>
-                    {item.description && (
-                      <p className="cm-card-desc">{item.description}</p>
-                    )}
-                  </div>
-
-                  <div className="cm-card-actions">
-                    <button
-                      className="cm-action-btn"
-                      onClick={() => openEdit(item)}
-                      title="Edit"
-                    >
-                      <Pencil size={14} />
-                    </button>
-                    <button
-                      className="cm-action-btn cm-action-danger"
-                      onClick={() => setConfirmDelete(item)}
-                      title="Delete"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
+      <div className="cm-scroll">
+        {loading ? (
+          <div className="cm-loading">
+            <Loader2 size={22} className="cm-spin" />
+            <span>Loading community moments...</span>
           </div>
+        ) : items.length === 0 ? (
+          <div className="cm-empty">
+            <Users size={26} className="cm-empty-icon" />
+            <p>No community moments yet. Add your first one above.</p>
+          </div>
+        ) : (
+          <>
+            <div className="cm-grid">
+              {visibleItems.map((item) => {
+                const image = item.imageCloudinaryUrl || item.imageUrl || "";
+                return (
+                  <div className="cm-card" key={item.id}>
+                    <div className="cm-card-thumb">
+                      {image ? (
+                        <img src={image} alt={item.title} />
+                      ) : (
+                        <ImageIcon size={20} />
+                      )}
+                    </div>
 
-          {hasMore && (
-            <div className="cm-more-row">
-              <button className="cm-more-btn" onClick={() => setShowAll((v) => !v)}>
-                {showAll ? "Show Less" : `Show More (${items.length - INITIAL_VISIBLE})`}
-              </button>
+                    <div className="cm-card-main">
+                      <div className="cm-card-head">
+                        <h4>{item.title}</h4>
+                        <span className="cm-card-date">
+                          <Calendar size={11} />
+                          {formatEventDate(item.dateOfEvent)}
+                        </span>
+                      </div>
+                      {item.description && (
+                        <p className="cm-card-desc">{item.description}</p>
+                      )}
+                    </div>
+
+                    <div className="cm-card-actions">
+                      <button
+                        className="cm-action-btn"
+                        onClick={() => openEdit(item)}
+                        title="Edit"
+                      >
+                        <Pencil size={14} />
+                      </button>
+                      <button
+                        className="cm-action-btn cm-action-danger"
+                        onClick={() => setConfirmDelete(item)}
+                        title="Delete"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          )}
-        </div>
-      )}
+
+            {hasMore && (
+              <div className="cm-more-row">
+                <button className="cm-more-btn" onClick={() => setShowAll((v) => !v)}>
+                  {showAll ? "Show Less" : `Show More (${items.length - INITIAL_VISIBLE})`}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
 
       {confirmDelete && (
         <div className="cm-confirm-overlay" onClick={() => setConfirmDelete(null)}>

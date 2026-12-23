@@ -12,6 +12,8 @@
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  box-sizing: border-box;
+  min-height: 0;
 }
 
 .ecm-form::-webkit-scrollbar {
@@ -80,6 +82,7 @@
   line-height: 1.45;
   word-break: break-word;
   overflow-wrap: anywhere;
+  flex-shrink: 0;
 }
 
 .ecm-editing-label strong {
@@ -91,6 +94,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .ecm-field {
@@ -237,6 +241,11 @@
   padding-top: 0.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  background: #060606;
+  padding-bottom: 0.1rem;
+  margin-bottom: -0.1rem;
 }
 
 .ecm-cancel-btn {
