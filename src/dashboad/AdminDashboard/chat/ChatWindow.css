@@ -29,6 +29,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 .chat-window-delete:hover {
@@ -143,6 +144,7 @@
   cursor: pointer;
   text-decoration: underline;
   padding: 0;
+  font-family: inherit;
 }
 
 .chat-msg-edit-btn:hover {
@@ -191,6 +193,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 .chat-msg-edit-actions button:hover {
@@ -247,6 +250,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .chat-window-form button:hover:not(:disabled) {

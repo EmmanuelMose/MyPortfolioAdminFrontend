@@ -120,6 +120,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid transparent;
+  font-family: inherit;
 }
 
 .chat-page-confirm-cancel {

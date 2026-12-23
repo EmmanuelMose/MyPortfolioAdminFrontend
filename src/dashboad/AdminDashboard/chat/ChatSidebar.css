@@ -61,6 +61,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 .chat-sidebar-tab:hover {
@@ -83,6 +84,7 @@
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
+  font-family: inherit;
 }
 
 .chat-sidebar-search::placeholder {

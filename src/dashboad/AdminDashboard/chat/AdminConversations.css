@@ -67,6 +67,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .ac-tab span {
@@ -105,6 +106,7 @@
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
+  font-family: inherit;
 }
 
 .ac-search::placeholder {
@@ -137,9 +139,7 @@
 }
 
 @keyframes ac-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .ac-empty {
@@ -323,6 +323,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .ac-view-btn:hover {
@@ -341,6 +342,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .ac-delete-btn:hover {
@@ -534,6 +536,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid transparent;
+  font-family: inherit;
 }
 
 .ac-confirm-cancel {
