@@ -55,7 +55,7 @@ const AdminDrawer = ({ isSidebarOpen, onToggle, onCloseMobile, onLogout }: Admin
         <div className="admin-drawer-brand">
           <span className="admin-drawer-brand-icon">A</span>
           <span className={`admin-drawer-title ${isSidebarOpen ? "opacity-100" : "opacity-0"}`}>
-            Admin<span className="admin-drawer-brand-highlight">Panel</span>
+            Guru<span className="admin-drawer-brand-highlight">AdminPanel</span>
           </span>
         </div>
         <button onClick={onToggle} className="admin-drawer-toggle" aria-label="Toggle sidebar">
