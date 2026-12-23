@@ -1,19 +1,23 @@
 .edu-page {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
-  padding: 2rem;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
   color: #ffffff;
   font-family: "Inter", sans-serif;
-  min-height: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .edu-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.8rem;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .edu-header-text {
@@ -22,20 +26,20 @@
 }
 
 .edu-header h2 {
-  font-size: 1.55rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  margin: 0 0 0.25rem;
-  line-height: 1.25;
+  letter-spacing: -0.4px;
+  margin: 0 0 0.15rem;
+  line-height: 1.2;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
 .edu-subtitle {
-  font-size: 0.83rem;
+  font-size: 0.62rem;
   color: #8a8a8a;
-  line-height: 1.55;
+  line-height: 1.45;
   margin: 0;
   text-align: left;
   word-break: break-word;
@@ -45,19 +49,25 @@
 .edu-add-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 9px;
+  gap: 0.3rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
   background: linear-gradient(135deg, #42e642, #429b42);
   color: #000000;
   border: none;
-  font-size: 0.82rem;
+  font-size: 0.62rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
   flex-shrink: 0;
   white-space: nowrap;
+  font-family: inherit;
+}
+
+.edu-add-btn svg {
+  width: 13px;
+  height: 13px;
 }
 
 .edu-add-btn:hover {
@@ -67,16 +77,54 @@
 
 .edu-form-anchor {
   scroll-margin-top: 1rem;
+  flex-shrink: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.edu-form-anchor::-webkit-scrollbar {
+  width: 5px;
+}
+
+.edu-form-anchor::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
+}
+
+.edu-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding-right: 0.2rem;
+}
+
+.edu-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.edu-scroll::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 .edu-loading {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 3rem 1rem;
+  gap: 0.45rem;
+  padding: 1.8rem 0.8rem;
   color: #8a8a8a;
-  font-size: 0.85rem;
+  font-size: 0.64rem;
+}
+
+.edu-loading svg {
+  width: 18px;
+  height: 18px;
 }
 
 .edu-spin {
@@ -92,37 +140,46 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  padding: 3rem 1.5rem;
+  gap: 0.55rem;
+  padding: 2rem 1rem;
   border: 1px dashed #262626;
-  border-radius: 14px;
+  border-radius: 11px;
   color: #6a6a6a;
-  font-size: 0.85rem;
+  font-size: 0.64rem;
   text-align: center;
+}
+
+.edu-empty p {
+  max-width: 300px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .edu-empty-icon {
   color: #42e642;
   opacity: 0.6;
+  width: 24px;
+  height: 24px;
 }
 
 .edu-list {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.45rem;
 }
 
 .edu-card {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1.1rem 1.2rem;
-  border-radius: 12px;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
   background: #080808;
   border: 1px solid #1a1a1a;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .edu-card:hover {
@@ -136,14 +193,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 9px;
   background: linear-gradient(135deg, rgba(66, 230, 66, 0.1), rgba(66, 155, 66, 0.05));
   border: 1px solid rgba(66, 230, 66, 0.2);
   color: #42e642;
   flex-shrink: 0;
   overflow: hidden;
+}
+
+.edu-card-thumb svg {
+  width: 16px;
+  height: 16px;
 }
 
 .edu-card-thumb img {
@@ -156,30 +218,29 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.28rem;
   min-width: 0;
 }
 
 .edu-card-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   min-width: 0;
-  width: 100%;
 }
 
 .edu-card-head h4 {
-  font-size: 0.94rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  min-width: 0;
   transition: color 0.25s ease;
-  width: 100%;
 }
 
 .edu-card:hover .edu-card-head h4 {
@@ -187,44 +248,60 @@
 }
 
 .edu-card-institution {
-  font-size: 0.78rem;
+  font-size: 0.54rem;
   color: #42e642;
   font-weight: 600;
-  line-height: 1.45;
-  text-align: left;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  width: 100%;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 0.12rem 0.42rem;
+  border-radius: 20px;
+  background: rgba(66, 230, 66, 0.08);
+  border: 1px solid rgba(66, 230, 66, 0.3);
+  flex-shrink: 0;
 }
 
 .edu-card-period {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
+  gap: 0.28rem;
+  font-size: 0.54rem;
   color: #7a7a7a;
   font-weight: 500;
-  line-height: 1.5;
-  flex-wrap: wrap;
+  line-height: 1.45;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+
+.edu-card-period svg {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
 }
 
 .edu-card-desc {
-  font-size: 0.81rem;
+  font-size: 0.6rem;
   color: #b8b8b8;
-  line-height: 1.65;
-  margin: 0.25rem 0 0;
+  line-height: 1.55;
+  margin: 0;
   white-space: pre-line;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .edu-card-actions {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.25rem;
   flex-shrink: 0;
   align-self: flex-start;
 }
@@ -233,14 +310,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   background: #141414;
   border: 1px solid #262626;
   color: #b8b8b8;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edu-action-btn svg {
+  width: 12px;
+  height: 12px;
 }
 
 .edu-action-btn:hover:not(:disabled) {
@@ -260,20 +342,21 @@
 .edu-more-row {
   display: flex;
   justify-content: center;
-  padding-top: 0.4rem;
+  padding-top: 0.3rem;
 }
 
 .edu-more-btn {
-  padding: 0.55rem 1.4rem;
-  border-radius: 9px;
+  padding: 0.42rem 1.05rem;
+  border-radius: 8px;
   background: #0d0d0d;
   border: 1.5px solid #262626;
   color: #b8b8b8;
-  font-size: 0.8rem;
+  font-size: 0.6rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .edu-more-btn:hover {
@@ -298,10 +381,10 @@
 .edu-confirm-card {
   background: #0a0a0a;
   border: 1px solid #262626;
-  border-radius: 14px;
-  padding: 1.4rem 1.3rem 1.1rem;
+  border-radius: 11px;
+  padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
-  max-width: 420px;
+  max-width: 360px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
   animation: edu-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -312,18 +395,21 @@
 }
 
 .edu-confirm-card h4 {
-  font-size: 1rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
   color: #ffffff;
+  line-height: 1.4;
   text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .edu-confirm-card p {
-  font-size: 0.82rem;
+  font-size: 0.62rem;
   color: #b8b8b8;
-  line-height: 1.65;
-  margin: 0 0 1.2rem;
+  line-height: 1.55;
+  margin: 0 0 0.85rem;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -336,20 +422,21 @@
 
 .edu-confirm-actions {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.45rem;
   justify-content: flex-end;
 }
 
 .edu-confirm-cancel,
 .edu-confirm-delete {
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.62rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   border: 1px solid transparent;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .edu-confirm-cancel {
@@ -375,33 +462,91 @@
 }
 
 @media (max-width: 768px) {
-  .edu-page { padding: 1.4rem 1rem; }
-  .edu-header h2 { font-size: 1.3rem; }
-  .edu-add-btn { width: 100%; justify-content: center; }
+  .edu-page {
+    padding: 0.75rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  .edu-header h2 {
+    font-size: 0.86rem;
+  }
+
+  .edu-subtitle {
+    font-size: 0.56rem;
+  }
+
+  .edu-add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
   .edu-card {
     flex-wrap: wrap;
-    padding: 1rem;
+    padding: 0.6rem 0.7rem;
   }
+
   .edu-card-main {
-    flex-basis: calc(100% - 88px);
+    flex-basis: calc(100% - 64px);
   }
+
   .edu-card-actions {
     width: 100%;
     justify-content: flex-end;
-    padding-top: 0.55rem;
+    padding-top: 0.4rem;
     border-top: 1px dashed #1e1e1e;
-    margin-top: 0.4rem;
+    margin-top: 0.28rem;
   }
 }
 
 @media (max-width: 480px) {
-  .edu-page { padding: 1rem 0.8rem; }
-  .edu-header h2 { font-size: 1.15rem; }
-  .edu-subtitle { font-size: 0.76rem; }
-  .edu-card-main { flex-basis: 100%; }
-  .edu-card-thumb { width: 100%; height: 150px; }
-  .edu-card-thumb img { object-fit: cover; }
-  .edu-confirm-actions { flex-direction: column-reverse; }
+  .edu-page {
+    padding: 0.6rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .edu-header h2 {
+    font-size: 0.76rem;
+  }
+
+  .edu-subtitle {
+    font-size: 0.52rem;
+  }
+
+  .edu-card-head h4 {
+    font-size: 0.62rem;
+  }
+
+  .edu-card-institution {
+    font-size: 0.5rem;
+  }
+
+  .edu-card-desc {
+    font-size: 0.56rem;
+  }
+
+  .edu-card-main {
+    flex-basis: 100%;
+  }
+
+  .edu-card-thumb {
+    width: 100%;
+    height: 120px;
+  }
+
+  .edu-card-thumb img {
+    object-fit: cover;
+  }
+
+  .edu-confirm-card {
+    padding: 0.8rem 0.75rem 0.65rem;
+  }
+
+  .edu-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
   .edu-confirm-cancel,
-  .edu-confirm-delete { width: 100%; }
+  .edu-confirm-delete {
+    width: 100%;
+  }
 }
