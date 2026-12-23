@@ -147,12 +147,6 @@
   color: #6a6a6a;
   font-size: 0.64rem;
   text-align: center;
-  transition: border-color 0.3s ease, background 0.3s ease;
-}
-
-.exp-empty:hover {
-  border-color: rgba(66, 230, 66, 0.4);
-  background: rgba(66, 230, 66, 0.02);
 }
 
 .exp-empty p {
@@ -166,18 +160,6 @@
   opacity: 0.6;
   width: 24px;
   height: 24px;
-  animation: exp-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes exp-pulse {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
 }
 
 .exp-list {
@@ -195,85 +177,54 @@
   background: #080808;
   border: 1px solid #1a1a1a;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   min-width: 0;
   flex-shrink: 0;
 }
 
-.exp-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, #42e642, #429b42);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .exp-card:hover {
   border-color: rgba(66, 230, 66, 0.35);
   background: #0c0c0c;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(66, 230, 66, 0.08);
-}
-
-.exp-card:hover::before {
-  transform: scaleY(1);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
 }
 
 .exp-card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 56px;
+  height: 56px;
   border-radius: 9px;
   background: linear-gradient(135deg, rgba(66, 230, 66, 0.1), rgba(66, 155, 66, 0.05));
   border: 1px solid rgba(66, 230, 66, 0.2);
   color: #42e642;
   flex-shrink: 0;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
 }
 
 .exp-card-icon svg {
-  width: 15px;
-  height: 15px;
-}
-
-.exp-card:hover .exp-card-icon {
-  background: linear-gradient(135deg, rgba(66, 230, 66, 0.18), rgba(66, 155, 66, 0.1));
-  border-color: rgba(66, 230, 66, 0.45);
-  transform: scale(1.06) rotate(-3deg);
-  box-shadow: 0 6px 20px rgba(66, 230, 66, 0.2);
+  width: 16px;
+  height: 16px;
 }
 
 .exp-card-main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.22rem;
+  gap: 0.28rem;
   min-width: 0;
-  width: 100%;
 }
 
 .exp-card-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.12rem;
-  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   min-width: 0;
 }
 
 .exp-card-head h4 {
-  display: block;
-  width: 100%;
   font-size: 0.68rem;
   font-weight: 700;
   color: #ffffff;
@@ -282,6 +233,7 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  min-width: 0;
   transition: color 0.25s ease;
 }
 
@@ -290,20 +242,19 @@
 }
 
 .exp-card-company {
-  display: block;
-  width: 100%;
-  font-size: 0.58rem;
+  font-size: 0.54rem;
   color: #42e642;
   font-weight: 600;
-  line-height: 1.4;
-  text-align: left;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  transition: color 0.25s ease;
-}
-
-.exp-card:hover .exp-card-company {
-  color: #8ef58e;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 0.12rem 0.42rem;
+  border-radius: 20px;
+  background: rgba(66, 230, 66, 0.08);
+  border: 1px solid rgba(66, 230, 66, 0.3);
+  flex-shrink: 0;
 }
 
 .exp-card-period {
@@ -318,8 +269,6 @@
   word-break: break-word;
   overflow-wrap: anywhere;
   flex-wrap: wrap;
-  width: 100%;
-  transition: color 0.25s ease;
 }
 
 .exp-card-period svg {
@@ -328,21 +277,20 @@
   flex-shrink: 0;
 }
 
-.exp-card:hover .exp-card-period {
-  color: #a8a8a8;
-}
-
 .exp-card-desc {
-  display: block;
-  width: 100%;
   font-size: 0.6rem;
   color: #b8b8b8;
   line-height: 1.55;
-  margin: 0.15rem 0 0;
+  margin: 0;
   white-space: pre-line;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .exp-card-actions {
@@ -375,19 +323,14 @@
   background: #1a1a1a;
   border-color: rgba(66, 230, 66, 0.5);
   color: #42e642;
-  transform: translateY(-2px) scale(1.05);
+  transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(66, 230, 66, 0.2);
-}
-
-.exp-action-btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.95);
 }
 
 .exp-action-danger:hover:not(:disabled) {
   background: rgba(255, 85, 85, 0.1);
   border-color: rgba(255, 85, 85, 0.55);
   color: #ff7777;
-  box-shadow: 0 4px 14px rgba(255, 85, 85, 0.25);
 }
 
 .exp-more-row {
@@ -427,12 +370,6 @@
   justify-content: center;
   z-index: 1000;
   padding: 1rem;
-  animation: exp-overlay-in 0.25s ease;
-}
-
-@keyframes exp-overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .exp-confirm-card {
@@ -442,7 +379,7 @@
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(66, 230, 66, 0.1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
   animation: exp-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -490,7 +427,7 @@
   font-size: 0.62rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s ease;
   border: 1px solid transparent;
   white-space: nowrap;
   font-family: inherit;
@@ -505,8 +442,6 @@
 .exp-confirm-cancel:hover {
   background: #1a1a1a;
   color: #ffffff;
-  border-color: #333;
-  transform: translateY(-1px);
 }
 
 .exp-confirm-delete {
@@ -518,10 +453,6 @@
 .exp-confirm-delete:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(255, 68, 68, 0.5);
-}
-
-.exp-confirm-delete:active {
-  transform: translateY(0) scale(0.98);
 }
 
 @media (max-width: 768px) {
@@ -549,7 +480,7 @@
   }
 
   .exp-card-main {
-    flex-basis: calc(100% - 40px);
+    flex-basis: calc(100% - 64px);
   }
 
   .exp-card-actions {
@@ -580,7 +511,7 @@
   }
 
   .exp-card-company {
-    font-size: 0.54rem;
+    font-size: 0.5rem;
   }
 
   .exp-card-desc {
@@ -589,6 +520,11 @@
 
   .exp-card-main {
     flex-basis: 100%;
+  }
+
+  .exp-card-icon {
+    width: 100%;
+    height: 120px;
   }
 
   .exp-confirm-card {
