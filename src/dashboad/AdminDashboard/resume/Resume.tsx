@@ -344,72 +344,74 @@ const Resume = () => {
         )}
       </div>
 
-      {loading ? (
-        <div className="resume-loading">
-          <span className="resume-spin" />
-          <span>Loading resume...</span>
-        </div>
-      ) : !resume ? (
-        <div className="resume-empty">
-          <div className="resume-empty-icon">R</div>
-          <p>No resume uploaded yet. Upload one to get started.</p>
-          <button className="resume-add-btn" onClick={openForm}>
-            Upload Resume
-          </button>
-        </div>
-      ) : (
-        <div className="resume-card">
-          <div className="resume-card-icon">PDF</div>
-
-          <div className="resume-card-main">
-            <div className="resume-card-head">
-              <h4>{fileNameFromUrl(displayUrl(resume))}</h4>
-              <span
-                className={`resume-pill ${
-                  resume.isActive ? "resume-pill-active" : "resume-pill-inactive"
-                }`}
-              >
-                {resume.isActive ? "Active" : "Inactive"}
-              </span>
-            </div>
-            {resume.updatedAt && (
-              <p className="resume-card-meta">
-                Last updated: {formatDate(resume.updatedAt)}
-              </p>
-            )}
+      <div className="resume-scroll">
+        {loading ? (
+          <div className="resume-loading">
+            <span className="resume-spin" />
+            <span>Loading resume...</span>
           </div>
-
-          <div className="resume-card-actions">
-            {isSuperAdmin && (
-              <button
-                className="resume-action-btn resume-action-primary"
-                onClick={handleDownload}
-                disabled={downloading}
-                title="Download resume"
-              >
-                {downloading ? <span className="resume-spin" /> : "Download"}
-              </button>
-            )}
-            <button
-              className="resume-action-btn"
-              onClick={handleToggleActive}
-              disabled={toggling}
-              title={resume.isActive ? "Deactivate" : "Activate"}
-            >
-              {toggling ? <span className="resume-spin" /> : resume.isActive ? "Deactivate" : "Activate"}
+        ) : !resume ? (
+          <div className="resume-empty">
+            <div className="resume-empty-icon">R</div>
+            <p>No resume uploaded yet. Upload one to get started.</p>
+            <button className="resume-add-btn" onClick={openForm}>
+              Upload Resume
             </button>
-            {isSuperAdmin && (
-              <button
-                className="resume-action-btn resume-action-danger"
-                onClick={() => setConfirmDelete(true)}
-                title="Delete resume"
-              >
-                Delete
-              </button>
-            )}
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="resume-card">
+            <div className="resume-card-icon">PDF</div>
+
+            <div className="resume-card-main">
+              <div className="resume-card-head">
+                <h4>{fileNameFromUrl(displayUrl(resume))}</h4>
+                <span
+                  className={`resume-pill ${
+                    resume.isActive ? "resume-pill-active" : "resume-pill-inactive"
+                  }`}
+                >
+                  {resume.isActive ? "Active" : "Inactive"}
+                </span>
+              </div>
+              {resume.updatedAt && (
+                <p className="resume-card-meta">
+                  Last updated: {formatDate(resume.updatedAt)}
+                </p>
+              )}
+            </div>
+
+            <div className="resume-card-actions">
+              {isSuperAdmin && (
+                <button
+                  className="resume-action-btn resume-action-primary"
+                  onClick={handleDownload}
+                  disabled={downloading}
+                  title="Download resume"
+                >
+                  {downloading ? <span className="resume-spin" /> : "Download"}
+                </button>
+              )}
+              <button
+                className="resume-action-btn"
+                onClick={handleToggleActive}
+                disabled={toggling}
+                title={resume.isActive ? "Deactivate" : "Activate"}
+              >
+                {toggling ? <span className="resume-spin" /> : resume.isActive ? "Deactivate" : "Activate"}
+              </button>
+              {isSuperAdmin && (
+                <button
+                  className="resume-action-btn resume-action-danger"
+                  onClick={() => setConfirmDelete(true)}
+                  title="Delete resume"
+                >
+                  Delete
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
 
       {confirmDelete && (
         <div className="resume-confirm-overlay" onClick={() => setConfirmDelete(false)}>

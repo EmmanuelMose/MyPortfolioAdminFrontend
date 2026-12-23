@@ -148,7 +148,7 @@ const CommunityMoments = () => {
           <p>No community moments yet. Add your first one above.</p>
         </div>
       ) : (
-        <>
+        <div className="cm-scroll">
           <div className="cm-grid">
             {visibleItems.map((item) => {
               const image = item.imageCloudinaryUrl || item.imageUrl || "";
@@ -203,7 +203,7 @@ const CommunityMoments = () => {
               </button>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {confirmDelete && (

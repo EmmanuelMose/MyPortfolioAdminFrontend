@@ -206,7 +206,7 @@ const Pictorials = () => {
           <p>No pictorials in {categoryLabel(activeCategory)} yet. Add your first one above.</p>
         </div>
       ) : (
-        <>
+        <div className="pic-scroll">
           <div className="pic-grid">
             {visibleItems.map((item, idx) => {
               const image = item.imageCloudinaryUrl || item.imageUrl || "";
@@ -260,7 +260,7 @@ const Pictorials = () => {
               </button>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {activeLightbox && activeLightboxImage && (

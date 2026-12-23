@@ -1,18 +1,30 @@
 .ccm-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.3rem;
+  gap: 0.55rem;
+  padding: 0.75rem;
   border: 1px solid rgba(66, 230, 66, 0.25);
-  border-radius: 14px;
+  border-radius: 10px;
   background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   animation: ccm-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   scroll-margin-top: 1rem;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.ccm-form::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ccm-form::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 @keyframes ccm-fade {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -20,22 +32,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .ccm-form-header h3 {
-  font-size: 0.95rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.2px;
 }
 
 .ccm-form-close {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   background: #141414;
   border: 1px solid #262626;
   color: #8a8a8a;
@@ -44,8 +61,13 @@
   flex-shrink: 0;
 }
 
+.ccm-form-close svg {
+  width: 10px;
+  height: 10px;
+}
+
 .ccm-form-close:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.5);
+  border-color: rgba(255, 85, 85, 0.55);
   color: #ff7777;
   background: rgba(255, 85, 85, 0.08);
   transform: rotate(90deg);
@@ -54,13 +76,13 @@
 .ccm-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
+  gap: 0.5rem;
 }
 
 .ccm-field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.18rem;
   min-width: 0;
 }
 
@@ -68,15 +90,16 @@
   grid-column: 1 / -1;
 }
 
-.ccm-field label {
-  font-size: 0.72rem;
+.ccm-field > label {
+  font-size: 0.52rem;
   font-weight: 600;
   color: #b8b8b8;
   text-align: left;
+  letter-spacing: 0.2px;
   transition: color 0.25s ease;
 }
 
-.ccm-field:focus-within label {
+.ccm-field:focus-within > label {
   color: #42e642;
 }
 
@@ -84,13 +107,16 @@
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .ccm-input-icon {
   position: absolute;
-  left: 0.7rem;
+  left: 0.42rem;
   color: #6a6a6a;
   pointer-events: none;
+  width: 11px;
+  height: 11px;
   transition: color 0.25s ease, transform 0.25s ease;
 }
 
@@ -102,24 +128,25 @@
 .ccm-field input,
 .ccm-field textarea {
   width: 100%;
-  padding: 0.6rem 0.85rem;
-  border-radius: 9px;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px;
   border: 1.5px solid #262626;
   background: #0d0d0d;
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.58rem;
   font-family: inherit;
-  line-height: 1.55;
+  line-height: 1.45;
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   resize: vertical;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .ccm-input-wrapper input {
-  padding-left: 2.2rem;
+  padding-left: 1.55rem;
 }
 
 .ccm-field input::placeholder,
@@ -140,20 +167,31 @@
   box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
 }
 
+.ccm-field textarea {
+  min-height: 70px;
+  max-height: 180px;
+}
+
 .ccm-file-input {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.85rem;
-  border-radius: 9px;
+  gap: 0.35rem;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px;
   border: 1.5px dashed #262626;
   background: #0d0d0d;
   color: #8a8a8a;
-  font-size: 0.78rem;
+  font-size: 0.58rem;
   cursor: pointer;
   transition: all 0.25s ease;
   overflow: hidden;
   min-width: 0;
+}
+
+.ccm-file-input svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
 }
 
 .ccm-file-input:hover {
@@ -174,22 +212,25 @@
 
 .ccm-form-actions {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.35rem;
   justify-content: flex-end;
-  padding-top: 0.2rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .ccm-cancel-btn {
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
+  padding: 0.32rem 0.7rem;
+  border-radius: 6px;
   background: transparent;
   border: 1.5px solid #262626;
   color: #b8b8b8;
-  font-size: 0.8rem;
+  font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .ccm-cancel-btn:hover:not(:disabled) {
@@ -201,18 +242,24 @@
 .ccm-submit-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.55rem 1.2rem;
-  border-radius: 8px;
+  gap: 0.24rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 6px;
   background: linear-gradient(135deg, #42e642, #429b42);
   color: #000000;
   border: none;
-  font-size: 0.8rem;
+  font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
   white-space: nowrap;
+  font-family: inherit;
+}
+
+.ccm-submit-btn svg {
+  width: 10px;
+  height: 10px;
 }
 
 .ccm-submit-btn:hover:not(:disabled) {
@@ -235,8 +282,48 @@
 }
 
 @media (max-width: 768px) {
-  .ccm-grid { grid-template-columns: 1fr; }
-  .ccm-form-actions { flex-direction: column-reverse; }
+  .ccm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ccm-form-actions {
+    flex-direction: column-reverse;
+  }
+
   .ccm-cancel-btn,
-  .ccm-submit-btn { width: 100%; justify-content: center; }
+  .ccm-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ccm-form {
+    padding: 0.6rem;
+    gap: 0.45rem;
+  }
+
+  .ccm-form-header h3 {
+    font-size: 0.62rem;
+  }
+
+  .ccm-field > label {
+    font-size: 0.48rem;
+  }
+
+  .ccm-field input,
+  .ccm-field textarea {
+    font-size: 0.54rem;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .ccm-input-wrapper input {
+    padding-left: 1.4rem;
+  }
+
+  .ccm-cancel-btn,
+  .ccm-submit-btn {
+    font-size: 0.52rem;
+    padding: 0.3rem 0.6rem;
+  }
 }

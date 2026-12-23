@@ -302,81 +302,83 @@ const ContactManagement = () => {
         />
       </div>
 
-      {loading ? (
-        <div className="contact-loading">
-          <span className="contact-spin" />
-          <span>Loading contacts...</span>
-        </div>
-      ) : contacts.length === 0 ? (
-        <div className="contact-empty">
-          No contact messages yet. Inquiries submitted through the public form will appear here.
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="contact-empty">
-          No messages match your current filter or search.
-        </div>
-      ) : (
-        <div className="contact-list">
-          {filtered.map((c) => {
-            const status = normalizeStatus(c.status);
-            return (
-              <div
-                className={`contact-row ${status === "solved" ? "contact-row-solved" : ""}`}
-                key={c.id}
-              >
-                <div className="contact-row-main" onClick={() => openThread(c.id)}>
-                  <div className="contact-row-head">
-                    <span className="contact-name">{c.name}</span>
+      <div className="contact-scroll">
+        {loading ? (
+          <div className="contact-loading">
+            <span className="contact-spin" />
+            <span>Loading contacts...</span>
+          </div>
+        ) : contacts.length === 0 ? (
+          <div className="contact-empty">
+            No contact messages yet. Inquiries submitted through the public form will appear here.
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="contact-empty">
+            No messages match your current filter or search.
+          </div>
+        ) : (
+          <div className="contact-list">
+            {filtered.map((c) => {
+              const status = normalizeStatus(c.status);
+              return (
+                <div
+                  className={`contact-row ${status === "solved" ? "contact-row-solved" : ""}`}
+                  key={c.id}
+                >
+                  <div className="contact-row-main" onClick={() => openThread(c.id)}>
+                    <div className="contact-row-head">
+                      <span className="contact-name">{c.name}</span>
 
-                    <span
-                      className={`contact-pill ${
-                        status === "solved"
-                          ? "contact-pill-solved"
-                          : "contact-pill-pending"
-                      }`}
-                    >
-                      {status === "solved" ? "Solved" : "Pending"}
+                      <span
+                        className={`contact-pill ${
+                          status === "solved"
+                            ? "contact-pill-solved"
+                            : "contact-pill-pending"
+                        }`}
+                      >
+                        {status === "solved" ? "Solved" : "Pending"}
+                      </span>
+
+                      <span className="contact-method">{c.contactMethod}</span>
+                    </div>
+
+                    <span className="contact-email">{c.email}</span>
+
+                    <p className="contact-preview">{c.message}</p>
+
+                    <span className="contact-meta">
+                      {c.phoneNumber} · {formatDate(c.createdAt)}
                     </span>
-
-                    <span className="contact-method">{c.contactMethod}</span>
                   </div>
 
-                  <span className="contact-email">{c.email}</span>
-
-                  <p className="contact-preview">{c.message}</p>
-
-                  <span className="contact-meta">
-                    {c.phoneNumber} · {formatDate(c.createdAt)}
-                  </span>
-                </div>
-
-                <div className="contact-row-actions">
-                  <button className="contact-btn" onClick={() => openThread(c.id)}>
-                    Open
-                  </button>
-
-                  <button
-                    className="contact-btn"
-                    onClick={() => handleToggleStatus(c)}
-                    disabled={toggling}
-                  >
-                    {status === "solved" ? "Reopen" : "Resolve"}
-                  </button>
-
-                  {isSuperAdmin && (
-                    <button
-                      className="contact-btn contact-btn-danger"
-                      onClick={() => setConfirmDeleteThread(c)}
-                    >
-                      Delete
+                  <div className="contact-row-actions">
+                    <button className="contact-btn" onClick={() => openThread(c.id)}>
+                      Open
                     </button>
-                  )}
+
+                    <button
+                      className="contact-btn"
+                      onClick={() => handleToggleStatus(c)}
+                      disabled={toggling}
+                    >
+                      {status === "solved" ? "Reopen" : "Resolve"}
+                    </button>
+
+                    {isSuperAdmin && (
+                      <button
+                        className="contact-btn contact-btn-danger"
+                        onClick={() => setConfirmDeleteThread(c)}
+                      >
+                        Delete
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {activeId !== null && (
         <div className="contact-thread-overlay" onClick={closeThread}>

@@ -1,19 +1,23 @@
 .pic-page {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
-  padding: 2rem;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
   color: #ffffff;
   font-family: "Inter", sans-serif;
-  min-height: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .pic-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.8rem;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .pic-header-text {
@@ -22,20 +26,20 @@
 }
 
 .pic-header h2 {
-  font-size: 1.55rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  margin: 0 0 0.25rem;
-  line-height: 1.25;
+  letter-spacing: -0.4px;
+  margin: 0 0 0.15rem;
+  line-height: 1.2;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
 .pic-subtitle {
-  font-size: 0.83rem;
+  font-size: 0.62rem;
   color: #8a8a8a;
-  line-height: 1.55;
+  line-height: 1.45;
   margin: 0;
   text-align: left;
   word-break: break-word;
@@ -45,19 +49,25 @@
 .pic-add-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 9px;
+  gap: 0.3rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
   background: linear-gradient(135deg, #42e642, #429b42);
   color: #000000;
   border: none;
-  font-size: 0.82rem;
+  font-size: 0.62rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
   flex-shrink: 0;
   white-space: nowrap;
+  font-family: inherit;
+}
+
+.pic-add-btn svg {
+  width: 13px;
+  height: 13px;
 }
 
 .pic-add-btn:hover {
@@ -67,21 +77,23 @@
 
 .pic-tabs {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .pic-tab {
-  padding: 0.5rem 1rem;
-  border-radius: 9px;
+  padding: 0.34rem 0.7rem;
+  border-radius: 7px;
   background: #0d0d0d;
   border: 1.5px solid #262626;
   color: #b8b8b8;
-  font-size: 0.8rem;
+  font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .pic-tab:hover {
@@ -97,16 +109,54 @@
 
 .pic-form-anchor {
   scroll-margin-top: 1rem;
+  flex-shrink: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.pic-form-anchor::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pic-form-anchor::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
+}
+
+.pic-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding-right: 0.2rem;
+}
+
+.pic-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 .pic-loading {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 3rem 1rem;
+  gap: 0.45rem;
+  padding: 1.8rem 0.8rem;
   color: #8a8a8a;
-  font-size: 0.85rem;
+  font-size: 0.64rem;
+}
+
+.pic-loading svg {
+  width: 18px;
+  height: 18px;
 }
 
 .pic-spin {
@@ -122,31 +172,39 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  padding: 3rem 1.5rem;
+  gap: 0.55rem;
+  padding: 2rem 1rem;
   border: 1px dashed #262626;
-  border-radius: 14px;
+  border-radius: 11px;
   color: #6a6a6a;
-  font-size: 0.85rem;
+  font-size: 0.64rem;
   text-align: center;
+}
+
+.pic-empty p {
+  max-width: 300px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .pic-empty-icon {
   color: #42e642;
   opacity: 0.6;
+  width: 24px;
+  height: 24px;
 }
 
 .pic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.55rem;
   width: 100%;
 }
 
 .pic-card {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #080808;
   border: 1px solid #1a1a1a;
   overflow: hidden;
@@ -178,6 +236,11 @@
   font-family: inherit;
 }
 
+.pic-card-thumb svg {
+  width: 20px;
+  height: 20px;
+}
+
 .pic-card-thumb img {
   display: block;
   width: 100%;
@@ -192,14 +255,14 @@
 
 .pic-expand-btn {
   position: absolute;
-  bottom: 0.5rem;
-  right: 0.5rem;
+  bottom: 0.4rem;
+  right: 0.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -211,6 +274,11 @@
   pointer-events: none;
 }
 
+.pic-expand-btn svg {
+  width: 11px;
+  height: 11px;
+}
+
 .pic-card:hover .pic-expand-btn {
   opacity: 1;
   transform: translateY(0);
@@ -219,8 +287,8 @@
 .pic-card-title {
   display: block;
   margin: 0;
-  padding: 0.7rem 0.85rem;
-  font-size: 0.85rem;
+  padding: 0.5rem 0.65rem 0.35rem;
+  font-size: 0.62rem;
   font-weight: 600;
   color: #ffffff;
   line-height: 1.4;
@@ -229,9 +297,10 @@
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.6rem;
+  min-height: 2rem;
   background: transparent;
   border: none;
   transition: color 0.25s ease;
@@ -243,9 +312,9 @@
 
 .pic-card-actions {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.25rem;
   justify-content: flex-end;
-  padding: 0 0.85rem 0.75rem;
+  padding: 0 0.65rem 0.55rem;
   margin: 0;
   background: transparent;
   border: none;
@@ -256,15 +325,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   background: #141414;
   border: 1px solid #262626;
   color: #b8b8b8;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
+}
+
+.pic-action-btn svg {
+  width: 11px;
+  height: 11px;
 }
 
 .pic-action-btn:hover:not(:disabled) {
@@ -272,6 +346,7 @@
   border-color: rgba(66, 230, 66, 0.5);
   color: #42e642;
   transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(66, 230, 66, 0.2);
 }
 
 .pic-action-danger:hover:not(:disabled) {
@@ -283,20 +358,21 @@
 .pic-more-row {
   display: flex;
   justify-content: center;
-  padding-top: 0.4rem;
+  padding-top: 0.3rem;
 }
 
 .pic-more-btn {
-  padding: 0.55rem 1.4rem;
-  border-radius: 9px;
+  padding: 0.42rem 1.05rem;
+  border-radius: 8px;
   background: #0d0d0d;
   border: 1.5px solid #262626;
   color: #b8b8b8;
-  font-size: 0.8rem;
+  font-size: 0.6rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .pic-more-btn:hover {
@@ -435,10 +511,10 @@
 .pic-confirm-card {
   background: #0a0a0a;
   border: 1px solid #262626;
-  border-radius: 14px;
-  padding: 1.4rem 1.3rem 1.1rem;
+  border-radius: 11px;
+  padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
-  max-width: 420px;
+  max-width: 360px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
   animation: pic-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -449,18 +525,21 @@
 }
 
 .pic-confirm-card h4 {
-  font-size: 1rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
   color: #ffffff;
+  line-height: 1.4;
   text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .pic-confirm-card p {
-  font-size: 0.82rem;
+  font-size: 0.62rem;
   color: #b8b8b8;
-  line-height: 1.65;
-  margin: 0 0 1.2rem;
+  line-height: 1.55;
+  margin: 0 0 0.85rem;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -473,20 +552,21 @@
 
 .pic-confirm-actions {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.45rem;
   justify-content: flex-end;
 }
 
 .pic-confirm-cancel,
 .pic-confirm-delete {
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.62rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
   border: 1px solid transparent;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .pic-confirm-cancel {
@@ -513,33 +593,116 @@
 
 @media (max-width: 1024px) {
   .pic-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  .pic-page { padding: 1.4rem 1rem; }
-  .pic-header h2 { font-size: 1.3rem; }
-  .pic-add-btn { width: 100%; justify-content: center; }
-  .pic-grid { grid-template-columns: 1fr; gap: 0.9rem; }
-  .pic-card-thumb { aspect-ratio: 16 / 10; }
-  .pic-card-title { font-size: 0.88rem; padding: 0.75rem 0.9rem; min-height: auto; }
-  .pic-lightbox { padding: 0.75rem; }
-  .pic-lightbox-image { max-width: 96vw; max-height: 76vh; }
-  .pic-lightbox-nav { width: 38px; height: 38px; }
-  .pic-lightbox-prev { left: 0.35rem; }
-  .pic-lightbox-next { right: 0.35rem; }
+  .pic-page {
+    padding: 0.75rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  .pic-header h2 {
+    font-size: 0.86rem;
+  }
+
+  .pic-subtitle {
+    font-size: 0.56rem;
+  }
+
+  .pic-add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pic-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.45rem;
+  }
+
+  .pic-card-title {
+    font-size: 0.58rem;
+    padding: 0.45rem 0.55rem 0.3rem;
+    min-height: 1.8rem;
+  }
+
+  .pic-lightbox {
+    padding: 0.75rem;
+  }
+
+  .pic-lightbox-image {
+    max-width: 96vw;
+    max-height: 76vh;
+  }
+
+  .pic-lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pic-lightbox-prev {
+    left: 0.35rem;
+  }
+
+  .pic-lightbox-next {
+    right: 0.35rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .pic-page { padding: 1rem 0.8rem; }
-  .pic-header h2 { font-size: 1.15rem; }
-  .pic-subtitle { font-size: 0.76rem; }
-  .pic-card-title { font-size: 0.82rem; padding: 0.65rem 0.8rem; }
-  .pic-confirm-card { padding: 1.2rem 1rem 0.9rem; }
-  .pic-confirm-actions { flex-direction: column-reverse; }
+  .pic-page {
+    padding: 0.6rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .pic-header h2 {
+    font-size: 0.76rem;
+  }
+
+  .pic-subtitle {
+    font-size: 0.52rem;
+  }
+
+  .pic-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.4rem;
+  }
+
+  .pic-card-title {
+    font-size: 0.54rem;
+    padding: 0.4rem 0.5rem 0.25rem;
+    min-height: 1.6rem;
+  }
+
+  .pic-card-actions {
+    padding: 0 0.5rem 0.45rem;
+  }
+
+  .pic-tab {
+    font-size: 0.52rem;
+    padding: 0.28rem 0.55rem;
+  }
+
+  .pic-confirm-card {
+    padding: 0.8rem 0.75rem 0.65rem;
+  }
+
+  .pic-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
   .pic-confirm-cancel,
-  .pic-confirm-delete { width: 100%; }
-  .pic-lightbox-close { width: 36px; height: 36px; }
-  .pic-lightbox-title { font-size: 0.82rem; }
+  .pic-confirm-delete {
+    width: 100%;
+  }
+
+  .pic-lightbox-close {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pic-lightbox-title {
+    font-size: 0.82rem;
+  }
 }
