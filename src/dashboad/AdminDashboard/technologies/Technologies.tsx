@@ -131,7 +131,7 @@ const Technologies = () => {
           <p>No technologies yet. Add your first one above.</p>
         </div>
       ) : (
-        <>
+        <div className="tech-scroll">
           <div className="tech-grid">
             {visibleItems.map((item) => {
               const image = item.imageCloudinaryUrl || item.imageUrl || "";
@@ -178,7 +178,7 @@ const Technologies = () => {
               </button>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {confirmDelete && (
