@@ -7,8 +7,18 @@
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   box-sizing: border-box;
+}
+
+.edu-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.edu-page::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 .edu-header {
@@ -78,9 +88,10 @@
 .edu-form-anchor {
   scroll-margin-top: 1rem;
   flex-shrink: 0;
-  max-height: 100%;
+  max-height: 70vh;
   overflow-y: auto;
   overflow-x: hidden;
+  min-height: 0;
 }
 
 .edu-form-anchor::-webkit-scrollbar {
@@ -93,23 +104,12 @@
 }
 
 .edu-scroll {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  overflow-y: auto;
-  overflow-x: hidden;
   min-height: 0;
-  padding-right: 0.2rem;
-}
-
-.edu-scroll::-webkit-scrollbar {
-  width: 5px;
-}
-
-.edu-scroll::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
-  border-radius: 4px;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
 .edu-loading {
@@ -292,11 +292,6 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .edu-card-actions {
@@ -480,6 +475,10 @@
     justify-content: center;
   }
 
+  .edu-form-anchor {
+    max-height: 60vh;
+  }
+
   .edu-card {
     flex-wrap: wrap;
     padding: 0.6rem 0.7rem;
@@ -510,6 +509,10 @@
 
   .edu-subtitle {
     font-size: 0.52rem;
+  }
+
+  .edu-form-anchor {
+    max-height: 55vh;
   }
 
   .edu-card-head h4 {
