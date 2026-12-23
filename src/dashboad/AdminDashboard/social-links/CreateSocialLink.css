@@ -9,6 +9,20 @@
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   animation: csl-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   scroll-margin-top: 1rem;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  min-height: 0;
+}
+
+.csl-form::-webkit-scrollbar {
+  width: 4px;
+}
+
+.csl-form::-webkit-scrollbar-thumb {
+  background: rgba(66, 230, 66, 0.2);
+  border-radius: 4px;
 }
 
 @keyframes csl-fade {
@@ -21,6 +35,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .csl-form-header h3 {
@@ -61,6 +78,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.65rem;
+  flex-shrink: 0;
 }
 
 .csl-field {
@@ -118,6 +136,7 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .csl-input-wrapper input {
@@ -206,7 +225,14 @@
   display: flex;
   gap: 0.45rem;
   justify-content: flex-end;
-  padding-top: 0.15rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  background: #060606;
+  padding-bottom: 0.1rem;
+  margin-bottom: -0.1rem;
 }
 
 .csl-cancel-btn {
