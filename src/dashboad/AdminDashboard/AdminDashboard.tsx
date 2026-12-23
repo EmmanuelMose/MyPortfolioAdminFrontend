@@ -92,7 +92,12 @@ const AdminDashboard = () => {
               <span />
               <span />
             </button>
-            <h1 className="admin-dashboard-title">Admin Panel</h1>
+            <h1 className="admin-dashboard-title" title="Welcome To Emmanuel Guru Portfolio Management Page">
+              <span className="admin-dashboard-title-accent">Welcome</span>{" "}
+              <span className="admin-dashboard-title-rest">
+                To Emmanuel Guru Portfolio Management Page
+              </span>
+            </h1>
           </div>
           <div className="admin-dashboard-header-right">
             <div className={`admin-dashboard-role-badge ${roleClass}`}>{roleLabel}</div>
