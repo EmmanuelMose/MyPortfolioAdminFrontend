@@ -108,97 +108,99 @@ const DownloadRequests = () => {
         </div>
       </div>
 
-      {loading ? (
-        <div className="dr-loading">
-          <Loader2 size={22} className="dr-spin" />
-          <span>Loading requests...</span>
-        </div>
-      ) : items.length === 0 ? (
-        <div className="dr-empty">
-          <Clock size={26} className="dr-empty-icon" />
-          <p>No download requests yet.</p>
-        </div>
-      ) : (
-        <>
-          <section className="dr-section">
-            <h3 className="dr-section-title">
-              Pending <span>{pending.length}</span>
-            </h3>
-            {pending.length === 0 ? (
-              <div className="dr-empty-small">No pending requests.</div>
-            ) : (
-              <div className="dr-list">
-                {pending.map((item) => (
-                  <div className="dr-card dr-card-pending" key={item.id}>
-                    <div className="dr-card-icon">{typeIcon(item.requestType)}</div>
-                    <div className="dr-card-main">
-                      <div className="dr-card-head">
-                        <span className="dr-type-pill">{item.requestType}</span>
-                        {item.targetId && <span className="dr-target">#{item.targetId}</span>}
-                      </div>
-                      <div className="dr-card-email">
-                        <User size={12} />
-                        <span>{item.requesterEmail}</span>
-                      </div>
-                      <span className="dr-card-date">{formatDate(item.createdAt)}</span>
-                    </div>
-                    <div className="dr-card-actions">
-                      <button
-                        className="dr-action-btn dr-approve"
-                        onClick={() => handleApprove(item.id)}
-                        disabled={busyId === item.id}
-                        title="Approve"
-                      >
-                        {busyId === item.id ? (
-                          <Loader2 size={14} className="dr-spin" />
-                        ) : (
-                          <CheckCircle size={14} />
-                        )}
-                      </button>
-                      <button
-                        className="dr-action-btn dr-reject"
-                        onClick={() => handleReject(item.id)}
-                        disabled={busyId === item.id}
-                        title="Reject"
-                      >
-                        <XCircle size={14} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-
-          {others.length > 0 && (
+      <div className="dr-scroll">
+        {loading ? (
+          <div className="dr-loading">
+            <Loader2 size={22} className="dr-spin" />
+            <span>Loading requests...</span>
+          </div>
+        ) : items.length === 0 ? (
+          <div className="dr-empty">
+            <Clock size={26} className="dr-empty-icon" />
+            <p>No download requests yet.</p>
+          </div>
+        ) : (
+          <>
             <section className="dr-section">
               <h3 className="dr-section-title">
-                History <span>{others.length}</span>
+                Pending <span>{pending.length}</span>
               </h3>
-              <div className="dr-list">
-                {others.map((item) => (
-                  <div className="dr-card" key={item.id}>
-                    <div className="dr-card-icon">{typeIcon(item.requestType)}</div>
-                    <div className="dr-card-main">
-                      <div className="dr-card-head">
-                        <span className="dr-type-pill">{item.requestType}</span>
-                        <span className={`dr-status dr-status-${item.status.toLowerCase()}`}>
-                          {item.status}
-                        </span>
+              {pending.length === 0 ? (
+                <div className="dr-empty-small">No pending requests.</div>
+              ) : (
+                <div className="dr-list">
+                  {pending.map((item) => (
+                    <div className="dr-card dr-card-pending" key={item.id}>
+                      <div className="dr-card-icon">{typeIcon(item.requestType)}</div>
+                      <div className="dr-card-main">
+                        <div className="dr-card-head">
+                          <span className="dr-type-pill">{item.requestType}</span>
+                          {item.targetId && <span className="dr-target">#{item.targetId}</span>}
+                        </div>
+                        <div className="dr-card-email">
+                          <User size={12} />
+                          <span>{item.requesterEmail}</span>
+                        </div>
+                        <span className="dr-card-date">{formatDate(item.createdAt)}</span>
                       </div>
-                      <div className="dr-card-email">
-                        <Mail size={12} />
-                        <span>{item.requesterEmail}</span>
+                      <div className="dr-card-actions">
+                        <button
+                          className="dr-action-btn dr-approve"
+                          onClick={() => handleApprove(item.id)}
+                          disabled={busyId === item.id}
+                          title="Approve"
+                        >
+                          {busyId === item.id ? (
+                            <Loader2 size={14} className="dr-spin" />
+                          ) : (
+                            <CheckCircle size={14} />
+                          )}
+                        </button>
+                        <button
+                          className="dr-action-btn dr-reject"
+                          onClick={() => handleReject(item.id)}
+                          disabled={busyId === item.id}
+                          title="Reject"
+                        >
+                          <XCircle size={14} />
+                        </button>
                       </div>
-                      <span className="dr-card-date">{formatDate(item.createdAt)}</span>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </section>
-          )}
-        </>
-      )}
+
+            {others.length > 0 && (
+              <section className="dr-section">
+                <h3 className="dr-section-title">
+                  History <span>{others.length}</span>
+                </h3>
+                <div className="dr-list">
+                  {others.map((item) => (
+                    <div className="dr-card" key={item.id}>
+                      <div className="dr-card-icon">{typeIcon(item.requestType)}</div>
+                      <div className="dr-card-main">
+                        <div className="dr-card-head">
+                          <span className="dr-type-pill">{item.requestType}</span>
+                          <span className={`dr-status dr-status-${item.status.toLowerCase()}`}>
+                            {item.status}
+                          </span>
+                        </div>
+                        <div className="dr-card-email">
+                          <Mail size={12} />
+                          <span>{item.requesterEmail}</span>
+                        </div>
+                        <span className="dr-card-date">{formatDate(item.createdAt)}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };
