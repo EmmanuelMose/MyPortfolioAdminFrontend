@@ -28,7 +28,7 @@ import Contact from "./dashboad/AdminDashboard/contact/Contact";
 import DownloadRequests from "./dashboad/AdminDashboard/download-requests/DownloadRequests";
 import Admins from "./dashboad/AdminDashboard/admins/Admins";
 import Settings from "./dashboad/AdminDashboard/settings/Settings";
-import Logs from "./dashboad/AdminDashboard/logs/Logs";
+import Logs from "./dashboad/AdminDashboard/Log/Logs";
 import Security from "./dashboad/AdminDashboard/security/Security";
 
 const ProtectedRoute = () => {
