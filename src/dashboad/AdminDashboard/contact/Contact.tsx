@@ -48,6 +48,19 @@ const normalizeStatus = (raw: string | null | undefined) => {
   return "pending";
 };
 
+const isAdminSender = (m: ContactMessage) =>
+  m.direction === "outbound" || !!m.sentByAdminId;
+
+const bubbleSenderLabel = (m: ContactMessage) => {
+  if (isAdminSender(m)) return "You (Admin)";
+  return m.fromAddress || "Visitor";
+};
+
+const bubbleRecipientLabel = (m: ContactMessage) => {
+  if (isAdminSender(m)) return m.toAddress || "Visitor";
+  return m.toAddress || "You (Admin)";
+};
+
 const ContactManagement = () => {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
@@ -112,6 +125,14 @@ const ContactManagement = () => {
       setThreadLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (activeId === null) return;
+    const interval = setInterval(() => {
+      loadThread(activeId);
+    }, 10000);
+    return () => clearInterval(interval);
+  }, [activeId, loadThread]);
 
   const openThread = (id: number) => {
     setActiveId(id);
@@ -424,20 +445,22 @@ const ContactManagement = () => {
                   {threadMessages.map((m) => (
                     <div
                       className={`contact-bubble ${
-                        m.direction === "outbound"
-                          ? "contact-bubble-out"
-                          : "contact-bubble-in"
+                        isAdminSender(m) ? "contact-bubble-out" : "contact-bubble-in"
                       }`}
                       key={m.id}
                     >
                       <div className="contact-bubble-head">
                         <span className="contact-bubble-from">
-                          {m.direction === "outbound" ? "You" : m.fromAddress}
+                          {bubbleSenderLabel(m)}
                         </span>
 
                         <span className="contact-bubble-time">
                           {formatDate(m.createdAt)}
                         </span>
+                      </div>
+
+                      <div className="contact-bubble-to">
+                        To: {bubbleRecipientLabel(m)}
                       </div>
 
                       {m.subject && (

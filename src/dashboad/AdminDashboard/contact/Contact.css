@@ -903,3 +903,11 @@
     width: 100%;
   }
 }
+.contact-bubble-to {
+  font-size: 0.5rem;
+  color: #7a7a7a;
+  line-height: 1.4;
+  margin-bottom: 0.15rem;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
