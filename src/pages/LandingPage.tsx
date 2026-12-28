@@ -7,10 +7,11 @@ import LandingRoles from "../components/landing-roles/LandingRoles";
 import LandingFaq from "../components/landing-faq/LandingFaq";
 import LandingCta from "../components/landing-cta/LandingCta";
 import LandingFooter from "../components/landing-footer/LandingFooter";
+import "./LandingPage.css";
 
 const LandingPage = () => {
   return (
-    <>
+    <div className="landing-scroll">
       <LandingHeader />
       <LandingHero />
       <LandingStats />
@@ -20,7 +21,7 @@ const LandingPage = () => {
       <LandingFaq />
       <LandingCta />
       <LandingFooter />
-    </>
+    </div>
   );
 };
 
