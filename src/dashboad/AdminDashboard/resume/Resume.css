@@ -3,12 +3,13 @@
   flex-direction: column;
   gap: 0.7rem;
   padding: 1rem 1.2rem;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
   overflow: hidden;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .resume-header {
@@ -34,11 +35,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .resume-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -52,14 +54,14 @@
   gap: 0.3rem;
   padding: 0.42rem 0.85rem;
   border-radius: 8px;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-size: 0.62rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 14px var(--primary-glow);
   flex-shrink: 0;
   white-space: nowrap;
   font-family: inherit;
@@ -67,7 +69,7 @@
 
 .resume-add-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 26px var(--primary-glow-strong);
 }
 
 .resume-add-btn:active {
@@ -87,7 +89,7 @@
 }
 
 .resume-form-anchor::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -107,7 +109,7 @@
 }
 
 .resume-scroll::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -116,15 +118,16 @@
   flex-direction: column;
   gap: 0.55rem;
   padding: 0.75rem;
-  border: 1px solid rgba(66, 230, 66, 0.25);
+  border: 1px solid var(--primary-border);
   border-radius: 10px;
-  background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
+  background: var(--bg-card);
   animation: resume-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-card);
   scroll-margin-top: 1rem;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .resume-form::-webkit-scrollbar {
@@ -132,7 +135,7 @@
 }
 
 .resume-form::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -147,14 +150,14 @@
   justify-content: space-between;
   gap: 0.6rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-soft);
   flex-shrink: 0;
 }
 
 .resume-form-header h3 {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: -0.2px;
   line-height: 1.35;
@@ -170,9 +173,9 @@
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #8a8a8a;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-dim);
   cursor: pointer;
   transition: all 0.25s ease;
   flex-shrink: 0;
@@ -182,9 +185,9 @@
 }
 
 .resume-form-close:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.55);
-  color: #ff7777;
-  background: rgba(255, 85, 85, 0.08);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  background: var(--danger-bg);
   transform: rotate(90deg);
 }
 
@@ -198,7 +201,7 @@
 .resume-field > label {
   font-size: 0.52rem;
   font-weight: 600;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.4;
   text-align: left;
   letter-spacing: 0.2px;
@@ -208,7 +211,7 @@
 }
 
 .resume-field:focus-within > label {
-  color: #42e642;
+  color: var(--primary);
 }
 
 .resume-field input[type="url"],
@@ -216,9 +219,9 @@
   width: 100%;
   padding: 0.34rem 0.5rem;
   border-radius: 6px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.58rem;
   font-family: inherit;
   line-height: 1.45;
@@ -232,20 +235,20 @@
 
 .resume-field input[type="url"]::placeholder,
 .resume-field input[type="text"]::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .resume-field input[type="url"]:hover,
 .resume-field input[type="text"]:hover {
-  border-color: #3a3a3a;
-  background: #101010;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
 }
 
 .resume-field input[type="url"]:focus,
 .resume-field input[type="text"]:focus {
-  border-color: #42e642;
-  background: #101010;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .resume-field input:disabled {
@@ -255,7 +258,7 @@
 
 .resume-field-hint {
   font-size: 0.48rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   line-height: 1.45;
   text-align: left;
 }
@@ -269,7 +272,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.58rem;
-  color: #d0d0d0;
+  color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
 }
@@ -277,7 +280,7 @@
 .resume-checkbox-label input[type="checkbox"] {
   width: 13px;
   height: 13px;
-  accent-color: #42e642;
+  accent-color: var(--primary);
   cursor: pointer;
 }
 
@@ -306,9 +309,9 @@
   justify-content: center;
   padding: 0.34rem 0.7rem;
   border-radius: 6px;
-  background: #141414;
-  border: 1.5px solid #262626;
-  color: #d0d0d0;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-mid);
+  color: var(--text-secondary);
   font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
@@ -318,15 +321,15 @@
 }
 
 .resume-file-label:hover {
-  border-color: rgba(66, 230, 66, 0.5);
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.05);
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
   transform: translateY(-1px);
 }
 
 .resume-file-hint {
   font-size: 0.52rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
 }
 
 .resume-file-selected {
@@ -336,13 +339,13 @@
   gap: 0.5rem;
   padding: 0.34rem 0.5rem;
   border-radius: 6px;
-  background: rgba(66, 230, 66, 0.06);
-  border: 1.5px solid rgba(66, 230, 66, 0.3);
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-border);
 }
 
 .resume-file-name {
   font-size: 0.56rem;
-  color: #d0d0d0;
+  color: var(--text-secondary);
   word-break: break-all;
   overflow-wrap: anywhere;
   min-width: 0;
@@ -352,9 +355,9 @@
 .resume-file-clear {
   padding: 0.24rem 0.5rem;
   border-radius: 5px;
-  background: rgba(255, 85, 85, 0.08);
-  border: 1px solid rgba(255, 85, 85, 0.3);
-  color: #ff7777;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
   font-size: 0.52rem;
   font-weight: 600;
   cursor: pointer;
@@ -365,14 +368,14 @@
 
 .resume-file-clear:hover:not(:disabled) {
   background: rgba(255, 85, 85, 0.14);
-  border-color: #ff5555;
+  border-color: var(--danger);
 }
 
 .resume-form-error {
   font-size: 0.54rem;
-  color: #ff7777;
-  background: rgba(255, 85, 85, 0.06);
-  border: 1px solid rgba(255, 85, 85, 0.3);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
   border-radius: 6px;
   padding: 0.34rem 0.5rem;
   line-height: 1.45;
@@ -385,7 +388,7 @@
   gap: 0.35rem;
   justify-content: flex-end;
   padding-top: 0.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-soft);
   flex-shrink: 0;
 }
 
@@ -393,8 +396,8 @@
   padding: 0.32rem 0.7rem;
   border-radius: 6px;
   background: transparent;
-  border: 1.5px solid #262626;
-  color: #b8b8b8;
+  border: 1.5px solid var(--border-mid);
+  color: var(--text-muted);
   font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
@@ -404,9 +407,9 @@
 }
 
 .resume-cancel-btn:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.5);
-  color: #ff7777;
-  background: rgba(255, 85, 85, 0.08);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  background: var(--danger-bg);
 }
 
 .resume-submit-btn {
@@ -415,21 +418,21 @@
   gap: 0.24rem;
   padding: 0.32rem 0.75rem;
   border-radius: 6px;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 12px var(--primary-glow);
   white-space: nowrap;
   font-family: inherit;
 }
 
 .resume-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 24px var(--primary-glow-strong);
 }
 
 .resume-submit-btn:active:not(:disabled) {
@@ -453,8 +456,8 @@
 }
 
 .resume-loading .resume-spin {
-  border: 2px solid rgba(66, 230, 66, 0.25);
-  border-top-color: #42e642;
+  border: 2px solid var(--primary-border);
+  border-top-color: var(--primary);
   width: 14px;
   height: 14px;
 }
@@ -465,7 +468,7 @@
   justify-content: center;
   gap: 0.45rem;
   padding: 1.8rem 0.8rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.64rem;
 }
 
@@ -480,9 +483,9 @@
   justify-content: center;
   gap: 0.55rem;
   padding: 2rem 1rem;
-  border: 1px dashed #262626;
+  border: 1px dashed var(--border-mid);
   border-radius: 11px;
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.64rem;
   text-align: center;
   line-height: 1.55;
@@ -490,8 +493,8 @@
 }
 
 .resume-empty:hover {
-  border-color: rgba(66, 230, 66, 0.4);
-  background: rgba(66, 230, 66, 0.02);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
 }
 
 .resume-empty p {
@@ -507,9 +510,9 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: linear-gradient(135deg, rgba(66, 230, 66, 0.1), rgba(66, 155, 66, 0.05));
-  border: 1px solid rgba(66, 230, 66, 0.25);
-  color: #42e642;
+  background: linear-gradient(135deg, var(--primary-soft-2), var(--primary-soft));
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   font-weight: 800;
   font-size: 11px;
   letter-spacing: 0.5px;
@@ -521,9 +524,9 @@
   gap: 0.65rem;
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
-  background: #080808;
-  border: 1px solid #1a1a1a;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, border-color 0.35s ease;
   position: relative;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -533,8 +536,8 @@
 }
 
 .resume-card:hover {
-  border-color: rgba(66, 230, 66, 0.35);
-  background: #0c0c0c;
+  border-color: var(--primary-border);
+  background: var(--bg-card);
   transform: translateY(-2px);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
 }
@@ -546,9 +549,9 @@
   width: 56px;
   height: 56px;
   border-radius: 9px;
-  background: linear-gradient(135deg, rgba(66, 230, 66, 0.1), rgba(66, 155, 66, 0.05));
-  border: 1px solid rgba(66, 230, 66, 0.2);
-  color: #42e642;
+  background: linear-gradient(135deg, var(--primary-soft-2), var(--primary-soft));
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   font-weight: 800;
   font-size: 10px;
   letter-spacing: 0.5px;
@@ -557,8 +560,8 @@
 }
 
 .resume-card:hover .resume-card-icon {
-  background: linear-gradient(135deg, rgba(66, 230, 66, 0.18), rgba(66, 155, 66, 0.1));
-  border-color: rgba(66, 230, 66, 0.45);
+  background: linear-gradient(135deg, var(--primary-soft-2), var(--primary-soft));
+  border-color: var(--primary-border);
 }
 
 .resume-card-main {
@@ -583,7 +586,7 @@
   display: block;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
   line-height: 1.35;
   text-align: left;
@@ -595,7 +598,7 @@
 }
 
 .resume-card:hover .resume-card-head h4 {
-  color: #42e642;
+  color: var(--primary);
 }
 
 .resume-pill {
@@ -612,22 +615,22 @@
 }
 
 .resume-pill-active {
-  color: #5eff5e;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .resume-pill-inactive {
-  color: #ff8888;
-  background: rgba(255, 85, 85, 0.08);
-  border-color: rgba(255, 85, 85, 0.3);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
 }
 
 .resume-card-link {
   display: block;
   width: 100%;
   font-size: 0.58rem;
-  color: #7a7a7a;
+  color: var(--text-dim);
   line-height: 1.5;
   margin: 0;
   text-align: left;
@@ -639,7 +642,7 @@
   display: block;
   width: 100%;
   font-size: 0.54rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -659,9 +662,9 @@
   justify-content: center;
   padding: 0.32rem 0.65rem;
   border-radius: 6px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-muted);
   font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
@@ -672,11 +675,11 @@
 }
 
 .resume-action-btn:hover:not(:disabled) {
-  background: #1a1a1a;
-  border-color: rgba(66, 230, 66, 0.5);
-  color: #42e642;
+  background: var(--bg-hover);
+  border-color: var(--primary-border);
+  color: var(--primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(66, 230, 66, 0.2);
+  box-shadow: 0 4px 14px var(--primary-glow);
 }
 
 .resume-action-btn:disabled {
@@ -685,30 +688,30 @@
 }
 
 .resume-action-danger:hover:not(:disabled) {
-  background: rgba(255, 85, 85, 0.1);
-  border-color: rgba(255, 85, 85, 0.55);
-  color: #ff7777;
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
   box-shadow: 0 4px 14px rgba(255, 85, 85, 0.25);
 }
 
 .resume-action-primary {
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 12px var(--primary-glow);
 }
 
 .resume-action-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #4bff4b, #4aad4a);
+  background: linear-gradient(135deg, var(--accent-glow-strong), var(--primary));
   color: #000000;
   border-color: transparent;
-  box-shadow: 0 8px 22px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 22px var(--primary-glow-strong);
 }
 
 .resume-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--overlay);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -725,14 +728,15 @@
 }
 
 .resume-confirm-card {
-  background: #0a0a0a;
-  border: 1px solid #262626;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-mid);
   border-radius: 11px;
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
   animation: resume-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 @keyframes resume-pop {
@@ -744,7 +748,7 @@
   font-size: 0.76rem;
   font-weight: 700;
   margin: 0 0 0.35rem;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.4;
   text-align: left;
   word-break: break-word;
@@ -753,7 +757,7 @@
 
 .resume-confirm-card p {
   font-size: 0.62rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.55;
   margin: 0 0 0.85rem;
   text-align: left;
@@ -781,15 +785,15 @@
 }
 
 .resume-confirm-cancel {
-  background: #141414;
-  border-color: #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
+  color: var(--text-muted);
 }
 
 .resume-confirm-cancel:hover:not(:disabled) {
-  background: #1a1a1a;
-  color: #ffffff;
-  border-color: #333;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .resume-confirm-delete {
@@ -850,7 +854,7 @@
     width: 100%;
     justify-content: flex-end;
     padding-top: 0.4rem;
-    border-top: 1px dashed #1e1e1e;
+    border-top: 1px dashed var(--border-soft);
     margin-top: 0.28rem;
   }
 }
@@ -889,7 +893,7 @@
     width: 100%;
     justify-content: flex-end;
     padding-top: 0.4rem;
-    border-top: 1px dashed #1e1e1e;
+    border-top: 1px dashed var(--border-soft);
     margin-top: 0.28rem;
   }
 
