@@ -3,13 +3,14 @@
   flex-direction: column;
   gap: 0.7rem;
   padding: 1rem 1.2rem;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .logs-page::-webkit-scrollbar {
@@ -17,7 +18,7 @@
 }
 
 .logs-page::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -44,11 +45,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .logs-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -59,9 +61,9 @@
 .logs-clear-btn {
   padding: 0.42rem 0.85rem;
   border-radius: 8px;
-  background: rgba(255, 85, 85, 0.06);
-  border: 1.5px solid rgba(255, 85, 85, 0.35);
-  color: #ff8888;
+  background: var(--danger-bg);
+  border: 1.5px solid var(--danger-border);
+  color: var(--danger);
   font-size: 0.62rem;
   font-weight: 700;
   cursor: pointer;
@@ -73,8 +75,8 @@
 
 .logs-clear-btn:hover:not(:disabled) {
   background: rgba(255, 85, 85, 0.14);
-  border-color: #ff5555;
-  color: #ff7777;
+  border-color: var(--danger);
+  color: var(--danger);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(255, 85, 85, 0.25);
 }
@@ -96,11 +98,12 @@
 .logs-tabs {
   display: flex;
   gap: 0.25rem;
-  background: #080808;
-  border: 1px solid #1a1a1a;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
   padding: 0.2rem;
   flex-shrink: 0;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .logs-tab {
@@ -111,7 +114,7 @@
   border-radius: 6px;
   background: transparent;
   border: none;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
@@ -122,26 +125,26 @@
 
 .logs-tab span {
   font-size: 0.5rem;
-  background: rgba(255, 255, 255, 0.06);
-  color: #b8b8b8;
+  background: var(--bg-hover);
+  color: var(--text-muted);
   padding: 0.06rem 0.32rem;
   border-radius: 20px;
   font-weight: 700;
 }
 
 .logs-tab:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  background: var(--primary-soft);
 }
 
 .logs-tab-active {
-  background: rgba(66, 230, 66, 0.12);
-  color: #42e642;
+  background: var(--primary-soft-2);
+  color: var(--primary);
 }
 
 .logs-tab-active span {
-  background: rgba(66, 230, 66, 0.2);
-  color: #42e642;
+  background: var(--primary-soft-2);
+  color: var(--primary);
 }
 
 .logs-search {
@@ -150,9 +153,9 @@
   max-width: 340px;
   padding: 0.34rem 0.5rem;
   border-radius: 6px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.58rem;
   font-family: inherit;
   line-height: 1.45;
@@ -161,18 +164,18 @@
 }
 
 .logs-search::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .logs-search:hover {
-  border-color: #3a3a3a;
-  background: #101010;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
 }
 
 .logs-search:focus {
-  border-color: #42e642;
-  background: #101010;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .logs-scroll {
@@ -190,7 +193,7 @@
   justify-content: center;
   gap: 0.45rem;
   padding: 1.8rem 0.8rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.64rem;
 }
 
@@ -198,8 +201,8 @@
   display: inline-block;
   width: 12px;
   height: 12px;
-  border: 2px solid rgba(66, 230, 66, 0.25);
-  border-top-color: #42e642;
+  border: 2px solid var(--primary-border);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: logs-spin 0.8s linear infinite;
 }
@@ -210,9 +213,9 @@
 
 .logs-empty {
   padding: 2rem 1rem;
-  border: 1px dashed #262626;
+  border: 1px dashed var(--border-mid);
   border-radius: 11px;
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.64rem;
   text-align: center;
   line-height: 1.55;
@@ -223,10 +226,11 @@
 .logs-table {
   display: flex;
   flex-direction: column;
-  border: 1px solid #1e1e1e;
+  border: 1px solid var(--border-soft);
   border-radius: 10px;
   overflow: hidden;
-  background: #050505;
+  background: var(--bg-card-solid);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .logs-table-head {
@@ -234,13 +238,13 @@
   grid-template-columns: 90px 1.2fr 1.2fr 2fr 90px 120px 70px;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: #0d0d0d;
+  background: var(--bg-elevated);
   font-size: 0.5rem;
-  color: #7a7a7a;
+  color: var(--text-dim);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  border-bottom: 1px solid #1e1e1e;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .logs-row {
@@ -249,7 +253,7 @@
   gap: 0.5rem;
   padding: 0.55rem 0.75rem;
   align-items: center;
-  border-bottom: 1px solid #141414;
+  border-bottom: 1px solid var(--border-soft);
   transition: background 0.2s ease;
 }
 
@@ -258,7 +262,7 @@
 }
 
 .logs-row:hover {
-  background: #0a0a0a;
+  background: var(--bg-card);
 }
 
 .logs-cell {
@@ -298,10 +302,16 @@
   border-color: rgba(66, 133, 244, 0.35);
 }
 
+[data-theme="light"] .logs-badge-visitor {
+  color: #1a5fb4;
+  background: rgba(26, 95, 180, 0.08);
+  border-color: rgba(26, 95, 180, 0.35);
+}
+
 .logs-badge-admin {
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .logs-badge-super {
@@ -310,9 +320,15 @@
   border-color: rgba(255, 215, 0, 0.35);
 }
 
+[data-theme="light"] .logs-badge-super {
+  color: #b8860b;
+  background: rgba(184, 134, 11, 0.08);
+  border-color: rgba(184, 134, 11, 0.35);
+}
+
 .logs-user-text {
   font-size: 0.58rem;
-  color: #d0d0d0;
+  color: var(--text-secondary);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -324,7 +340,7 @@
 
 .logs-action {
   font-size: 0.54rem;
-  color: #42e642;
+  color: var(--primary);
   font-weight: 700;
   font-family: "Courier New", monospace;
   letter-spacing: 0.3px;
@@ -338,7 +354,7 @@
 
 .logs-details {
   font-size: 0.56rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.45;
   white-space: nowrap;
   overflow: hidden;
@@ -350,7 +366,7 @@
 
 .logs-ip {
   font-size: 0.54rem;
-  color: #7a7a7a;
+  color: var(--text-dim);
   font-family: "Courier New", monospace;
   white-space: nowrap;
   overflow: hidden;
@@ -360,7 +376,7 @@
 
 .logs-when {
   font-size: 0.54rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -370,9 +386,9 @@
 .logs-delete-btn {
   padding: 0.24rem 0.5rem;
   border-radius: 5px;
-  background: rgba(255, 85, 85, 0.06);
-  border: 1px solid rgba(255, 85, 85, 0.28);
-  color: #ff8888;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
   font-size: 0.52rem;
   font-weight: 600;
   cursor: pointer;
@@ -383,8 +399,8 @@
 
 .logs-delete-btn:hover:not(:disabled) {
   background: rgba(255, 85, 85, 0.14);
-  border-color: #ff5555;
-  color: #ff7777;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .logs-delete-btn:disabled {
@@ -401,9 +417,9 @@
 .logs-more-btn {
   padding: 0.42rem 1.05rem;
   border-radius: 8px;
-  background: #0d0d0d;
-  border: 1.5px solid #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-mid);
+  color: var(--text-muted);
   font-size: 0.6rem;
   font-weight: 600;
   cursor: pointer;
@@ -413,15 +429,15 @@
 }
 
 .logs-more-btn:hover {
-  border-color: rgba(66, 230, 66, 0.5);
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.05);
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .logs-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--overlay);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -438,14 +454,15 @@
 }
 
 .logs-confirm-card {
-  background: #0a0a0a;
-  border: 1px solid #262626;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-mid);
   border-radius: 11px;
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
   animation: logs-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 @keyframes logs-pop {
@@ -457,7 +474,7 @@
   font-size: 0.76rem;
   font-weight: 700;
   margin: 0 0 0.35rem;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.4;
   text-align: left;
   word-break: break-word;
@@ -466,7 +483,7 @@
 
 .logs-confirm-card p {
   font-size: 0.62rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.55;
   margin: 0 0 0.85rem;
   text-align: left;
@@ -475,7 +492,7 @@
 }
 
 .logs-confirm-card p strong {
-  color: #42e642;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -499,15 +516,15 @@
 }
 
 .logs-confirm-cancel {
-  background: #141414;
-  border-color: #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
+  color: var(--text-muted);
 }
 
 .logs-confirm-cancel:hover:not(:disabled) {
-  background: #1a1a1a;
-  color: #ffffff;
-  border-color: #333;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .logs-confirm-delete {
@@ -539,16 +556,16 @@
     gap: 0.4rem;
     padding: 0.65rem 0.7rem;
     border-radius: 9px;
-    border: 1px solid #1a1a1a;
+    border: 1px solid var(--border-soft);
     margin: 0.35rem;
-    background: #080808;
+    background: var(--bg-card-solid);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
   }
 
   .logs-row:hover {
-    background: #0c0c0c;
-    border-color: rgba(66, 230, 66, 0.35);
+    background: var(--bg-card);
+    border-color: var(--primary-border);
     transform: translateY(-2px);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
   }
@@ -565,7 +582,7 @@
   .logs-cell-actions {
     justify-content: flex-end;
     padding-top: 0.35rem;
-    border-top: 1px dashed #1e1e1e;
+    border-top: 1px dashed var(--border-soft);
   }
 
   .logs-table {
