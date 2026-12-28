@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import AdminDrawer from "./aside/AdminDrawer";
+import ThemeToggle from "../components/theme-toggle/ThemeToggle";
 import "./AdminDashboard.css";
 
 const AdminDashboard = () => {
@@ -100,6 +101,7 @@ const AdminDashboard = () => {
             </h1>
           </div>
           <div className="admin-dashboard-header-right">
+            <ThemeToggle />
             <div className={`admin-dashboard-role-badge ${roleClass}`}>{roleLabel}</div>
             <div className="admin-dashboard-user-chip">
               <div className="admin-dashboard-user-avatar">{getInitials()}</div>

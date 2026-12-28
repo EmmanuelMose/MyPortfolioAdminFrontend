@@ -1,22 +1,13 @@
-:root {
-  --background: #000000;
-  --navbar: #333333;
-  --primary: #42e642;
-  --secondary: #429b42;
-  --text: #ffffff;
-  --logo: #0000ff;
-}
-
 .admin-drawer {
   height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
-  color: var(--text);
+  background: var(--bg-card);
+  color: var(--text-primary);
   box-shadow: 4px 0 32px rgba(0, 0, 0, 0.8);
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  border-right: 1px solid #1e1e1e;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
+  border-right: 1px solid var(--border-soft);
   position: sticky;
   top: 0;
   overflow: hidden;
@@ -37,7 +28,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 10px;
-  border-bottom: 1px solid #1e1e1e;
+  border-bottom: 1px solid var(--border-soft);
   flex-shrink: 0;
   gap: 6px;
 }
@@ -67,7 +58,7 @@
 .admin-drawer-title {
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--text-primary);
   transition: opacity 0.25s ease, width 0.25s ease;
   white-space: nowrap;
   letter-spacing: normal;
@@ -76,7 +67,7 @@
 
 .admin-drawer-brand-highlight {
   color: var(--primary);
-  text-shadow: 0 0 10px rgba(66, 230, 66, 0.5);
+  text-shadow: 0 0 10px var(--primary-glow-strong);
 }
 
 .opacity-0 {
@@ -95,9 +86,9 @@
   justify-content: center;
   padding: 0;
   border-radius: 7px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #8a8a8a;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-dim);
   cursor: pointer;
   transition: all 0.25s ease;
   flex-shrink: 0;
@@ -108,10 +99,10 @@
 }
 
 .admin-drawer-toggle:hover {
-  background: #1f1f1f;
+  background: var(--bg-hover);
   color: var(--primary);
   border-color: var(--primary);
-  box-shadow: 0 0 12px rgba(66, 230, 66, 0.35);
+  box-shadow: 0 0 12px var(--primary-glow-strong);
 }
 
 .admin-drawer-user {
@@ -119,9 +110,9 @@
   align-items: center;
   gap: 9px;
   padding: 12px 10px;
-  border-bottom: 1px solid #1e1e1e;
+  border-bottom: 1px solid var(--border-soft);
   flex-shrink: 0;
-  background: linear-gradient(180deg, rgba(66, 230, 66, 0.03) 0%, transparent 100%);
+  background: linear-gradient(180deg, var(--primary-soft) 0%, transparent 100%);
 }
 
 .admin-drawer-user-avatar {
@@ -136,7 +127,7 @@
   font-size: 11px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(66, 230, 66, 0.25), 0 4px 14px rgba(66, 230, 66, 0.3);
+  box-shadow: 0 0 0 2px var(--primary-glow), 0 4px 14px var(--primary-glow-strong);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -157,7 +148,7 @@
 .admin-drawer-user-name {
   font-size: 11px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -168,7 +159,7 @@
 
 .admin-drawer-user-email {
   font-size: 9.5px;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -180,7 +171,7 @@
 }
 
 .admin-drawer-user:hover .admin-drawer-user-email {
-  color: #b8b8b8;
+  color: var(--text-muted);
 }
 
 .admin-drawer-user-role {
@@ -209,7 +200,7 @@
 }
 
 .admin-drawer-nav::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.15);
+  background: var(--primary-border);
   border-radius: 3px;
 }
 
@@ -219,7 +210,7 @@
   justify-content: flex-start;
   padding: 8px 10px;
   border-radius: 8px;
-  color: #999999;
+  color: var(--text-muted);
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
@@ -238,16 +229,16 @@
 }
 
 .admin-drawer-link:hover {
-  background: rgba(66, 230, 66, 0.08);
+  background: var(--primary-soft);
   color: var(--primary);
   transform: translateX(2px);
 }
 
 .admin-drawer-link-active {
-  background: linear-gradient(90deg, rgba(66, 230, 66, 0.15) 0%, rgba(66, 230, 66, 0.03) 100%);
+  background: linear-gradient(90deg, var(--primary-soft-2) 0%, var(--primary-soft) 100%);
   color: var(--primary);
   font-weight: 600;
-  box-shadow: 0 0 0 1px rgba(66, 230, 66, 0.2) inset;
+  box-shadow: 0 0 0 1px var(--primary-border) inset;
 }
 
 .admin-drawer-link-active::before {
@@ -260,7 +251,7 @@
   height: 18px;
   background: var(--primary);
   border-radius: 0 3px 3px 0;
-  box-shadow: 0 0 12px rgba(66, 230, 66, 0.7);
+  box-shadow: 0 0 12px var(--primary-glow-strong);
 }
 
 .admin-drawer-text {
@@ -284,7 +275,7 @@
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  background: rgba(66, 230, 66, 0.1);
+  background: var(--primary-soft-2);
   color: var(--primary);
   transition: all 0.2s ease;
   letter-spacing: normal;
@@ -292,7 +283,7 @@
 }
 
 .admin-drawer-link:hover .admin-drawer-glyph {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-glow);
   transform: scale(1.05);
 }
 
@@ -303,7 +294,7 @@
 
 .admin-drawer-footer {
   padding: 9px 7px;
-  border-top: 1px solid #1e1e1e;
+  border-top: 1px solid var(--border-soft);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -317,9 +308,9 @@
   gap: 6px;
   padding: 8px;
   border-radius: 8px;
-  color: #ff5555;
-  background: rgba(255, 60, 60, 0.05);
-  border: 1px solid rgba(255, 60, 60, 0.2);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
   cursor: pointer;
   transition: all 0.25s ease;
   width: 100%;
@@ -332,20 +323,19 @@
 
 .admin-drawer-logout:hover {
   background: rgba(255, 60, 60, 0.14);
-  border-color: #ff5555;
-  color: #ff7777;
+  border-color: var(--danger);
   box-shadow: 0 0 20px rgba(255, 60, 60, 0.25);
   transform: translateY(-1px);
 }
 
 .admin-drawer-logout .admin-drawer-glyph {
   background: rgba(255, 60, 60, 0.15);
-  color: #ff5555;
+  color: var(--danger);
 }
 
 .admin-drawer-footer-text {
   font-size: 8.5px;
-  color: #444444;
+  color: var(--text-faint);
   text-align: center;
   white-space: nowrap;
   letter-spacing: normal;
