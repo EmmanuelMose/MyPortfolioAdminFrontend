@@ -3,13 +3,14 @@
   flex-direction: column;
   gap: 0.7rem;
   padding: 1rem 1.2rem;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .skills-page::-webkit-scrollbar {
@@ -17,7 +18,7 @@
 }
 
 .skills-page::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -44,11 +45,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .skills-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -62,14 +64,14 @@
   gap: 0.3rem;
   padding: 0.42rem 0.85rem;
   border-radius: 8px;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-size: 0.62rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 14px var(--primary-glow);
   flex-shrink: 0;
   white-space: nowrap;
   font-family: inherit;
@@ -82,7 +84,7 @@
 
 .skills-add-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 26px var(--primary-glow-strong);
 }
 
 .skills-form-anchor {
@@ -99,7 +101,7 @@
 }
 
 .skills-form-anchor::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -118,7 +120,7 @@
   justify-content: center;
   gap: 0.45rem;
   padding: 1.8rem 0.8rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.64rem;
 }
 
@@ -142,15 +144,15 @@
   justify-content: center;
   gap: 0.55rem;
   padding: 2rem 1rem;
-  border: 1px dashed #262626;
+  border: 1px dashed var(--border-mid);
   border-radius: 11px;
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.64rem;
   text-align: center;
 }
 
 .skills-empty-icon {
-  color: #42e642;
+  color: var(--primary);
   opacity: 0.6;
   width: 24px;
   height: 24px;
@@ -169,16 +171,16 @@
   gap: 0.6rem;
   padding: 0.55rem 0.7rem;
   border-radius: 9px;
-  background: #080808;
-  border: 1px solid #1a1a1a;
-  transition: all 0.2s ease;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
+  transition: all 0.2s ease, background 0.35s ease, border-color 0.35s ease;
   min-width: 0;
   flex-shrink: 0;
 }
 
 .skills-item:hover {
-  border-color: #262626;
-  background: #0b0b0b;
+  border-color: var(--border-mid);
+  background: var(--bg-card);
 }
 
 .skills-item-inactive {
@@ -192,9 +194,9 @@
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: rgba(66, 230, 66, 0.08);
-  border: 1px solid rgba(66, 230, 66, 0.2);
-  color: #42e642;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   font-size: 0.56rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -211,7 +213,7 @@
 .skills-item-title {
   font-size: 0.68rem;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--text-primary);
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -238,15 +240,15 @@
 }
 
 .skills-pill-active {
-  color: #5eff5e;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .skills-pill-inactive {
-  color: #999999;
-  background: rgba(120, 120, 120, 0.08);
-  border-color: #2a2a2a;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
 }
 
 .skills-item-actions {
@@ -263,9 +265,9 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -276,9 +278,9 @@
 }
 
 .skills-action-btn:hover:not(:disabled) {
-  background: #1a1a1a;
-  border-color: rgba(66, 230, 66, 0.4);
-  color: #42e642;
+  background: var(--bg-hover);
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .skills-action-btn:disabled {
@@ -287,15 +289,15 @@
 }
 
 .skills-action-danger:hover:not(:disabled) {
-  background: rgba(255, 85, 85, 0.1);
-  border-color: rgba(255, 85, 85, 0.5);
-  color: #ff7777;
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
 }
 
 .skills-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -305,14 +307,15 @@
 }
 
 .skills-confirm-card {
-  background: #0a0a0a;
-  border: 1px solid #262626;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-mid);
   border-radius: 11px;
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
   animation: skills-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 @keyframes skills-pop {
@@ -324,7 +327,7 @@
   font-size: 0.76rem;
   font-weight: 700;
   margin: 0 0 0.35rem;
-  color: #ffffff;
+  color: var(--text-primary);
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -332,7 +335,7 @@
 
 .skills-confirm-card p {
   font-size: 0.62rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.55;
   margin: 0 0 0.85rem;
   text-align: left;
@@ -341,7 +344,7 @@
 }
 
 .skills-confirm-card p strong {
-  color: #42e642;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -365,14 +368,14 @@
 }
 
 .skills-confirm-cancel {
-  background: #141414;
-  border-color: #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
+  color: var(--text-muted);
 }
 
 .skills-confirm-cancel:hover {
-  background: #1a1a1a;
-  color: #ffffff;
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .skills-confirm-delete {
@@ -418,7 +421,7 @@
     grid-column: 1 / -1;
     justify-content: flex-end;
     padding-top: 0.4rem;
-    border-top: 1px dashed #1e1e1e;
+    border-top: 1px dashed var(--border-soft);
     margin-top: 0.28rem;
   }
 }
