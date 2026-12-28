@@ -3,13 +3,14 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1rem 1.2rem;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .hero-page::-webkit-scrollbar {
@@ -17,7 +18,7 @@
 }
 
 .hero-page::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -44,11 +45,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .hero-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -62,9 +64,9 @@
   gap: 0.3rem;
   padding: 0.4rem 0.8rem;
   border-radius: 8px;
-  background: rgba(66, 230, 66, 0.06);
-  border: 1.5px solid rgba(66, 230, 66, 0.35);
-  color: #42e642;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-border);
+  color: var(--primary);
   font-size: 0.62rem;
   font-weight: 600;
   cursor: pointer;
@@ -80,10 +82,10 @@
 }
 
 .hero-edit-btn:hover {
-  background: rgba(66, 230, 66, 0.12);
-  border-color: #42e642;
+  background: var(--primary-soft-2);
+  border-color: var(--primary);
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.28);
+  box-shadow: 0 8px 26px var(--primary-glow);
 }
 
 .hero-form-anchor {
@@ -100,7 +102,7 @@
 }
 
 .hero-form-anchor::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -120,7 +122,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.68rem;
   font-family: "Inter", sans-serif;
 }
@@ -145,17 +147,18 @@
   justify-content: center;
   gap: 0.7rem;
   padding: 2.5rem 1.2rem;
-  border: 1px dashed #262626;
+  border: 1px dashed var(--border-mid);
   border-radius: 11px;
-  color: #6a6a6a;
+  color: var(--text-faint);
   text-align: center;
-  background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
+  background: var(--bg-card);
   flex: 1;
   overflow-y: auto;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .hero-empty-icon {
-  color: #42e642;
+  color: var(--primary);
   opacity: 0.6;
   width: 24px;
   height: 24px;
@@ -163,14 +166,14 @@
 
 .hero-empty h2 {
   font-size: 0.86rem;
-  color: #ffffff;
+  color: var(--text-primary);
   font-weight: 700;
   margin: 0;
 }
 
 .hero-empty p {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   max-width: 360px;
   line-height: 1.55;
   margin: 0;
@@ -183,14 +186,14 @@
   margin-top: 0.3rem;
   padding: 0.45rem 0.95rem;
   border-radius: 8px;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-size: 0.64rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 14px var(--primary-glow);
   white-space: nowrap;
   font-family: inherit;
 }
@@ -202,7 +205,7 @@
 
 .hero-add-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 26px var(--primary-glow-strong);
 }
 
 .hero-display {
@@ -213,12 +216,13 @@
   gap: 1rem;
   padding: 1.1rem 1rem;
   border-radius: 11px;
-  border: 1px solid #1e1e1e;
-  background: linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .hero-display::-webkit-scrollbar {
@@ -226,7 +230,7 @@
 }
 
 .hero-display::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -237,15 +241,15 @@
   width: 130px;
   height: 130px;
   flex-shrink: 0;
-  background: #141414;
-  border: 1px solid #262626;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background 0.35s ease;
 }
 
 .hero-display-image-wrapper:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 40px rgba(66, 230, 66, 0.08);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 40px var(--primary-soft);
 }
 
 .hero-display-image {
@@ -268,9 +272,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  color: #4a4a4a;
+  color: var(--text-faint);
   font-size: 0.54rem;
-  background: repeating-linear-gradient(45deg, #0e0e0e, #0e0e0e 10px, #141414 10px, #141414 20px);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--bg-elevated),
+    var(--bg-elevated) 10px,
+    var(--bg-hover) 10px,
+    var(--bg-hover) 20px
+  );
 }
 
 .hero-display-image-placeholder svg {
@@ -292,7 +302,7 @@
 .hero-display-greeting {
   display: block;
   font-size: 0.86rem;
-  color: #42e642;
+  color: var(--primary);
   font-weight: 700;
   letter-spacing: 0.4px;
   line-height: 1.4;
@@ -304,11 +314,11 @@
 .hero-display-name {
   font-size: 1.15rem;
   font-weight: 900;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.2;
   letter-spacing: -0.6px;
   margin: 0;
-  text-shadow: 0 0 30px rgba(66, 230, 66, 0.15);
+  text-shadow: 0 0 30px var(--primary-soft-2);
   word-break: break-word;
   overflow-wrap: anywhere;
   text-align: left;
@@ -317,7 +327,7 @@
 
 .hero-display-bio {
   font-size: 0.66rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
   white-space: pre-line;
@@ -356,14 +366,14 @@
 }
 
 .hero-cv-download {
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
-  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 14px var(--primary-glow);
 }
 
 .hero-cv-download:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 26px var(--primary-glow-strong);
 }
 
 .hero-cv-note {
@@ -374,11 +384,12 @@
   border-radius: 8px;
   font-size: 0.6rem;
   font-weight: 600;
-  color: #8a8a8a;
-  background: #0d0d0d;
-  border: 1px solid #262626;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
   white-space: nowrap;
   cursor: default;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
 .hero-cv-note svg {
