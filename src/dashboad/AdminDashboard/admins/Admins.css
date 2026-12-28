@@ -1,10 +1,3 @@
-:root {
-  --background: #000000;
-  --primary: #42e642;
-  --secondary: #429b42;
-  --text: #ffffff;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -16,13 +9,14 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1rem 1.2rem;
-  color: var(--text);
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .admins-page::-webkit-scrollbar {
@@ -30,7 +24,7 @@
 }
 
 .admins-page::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -52,11 +46,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .admins-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -76,12 +71,13 @@
   align-items: center;
   gap: 0.28rem;
   font-size: 0.58rem;
-  color: #b8b8b8;
-  background: #0d0d0d;
-  border: 1px solid #1e1e1e;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
   padding: 0.28rem 0.6rem;
   border-radius: 7px;
   white-space: nowrap;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .admins-stat strong {
@@ -107,7 +103,7 @@
 .admins-invite-icon {
   position: absolute;
   left: 0.55rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   pointer-events: none;
   width: 13px;
   height: 13px;
@@ -122,23 +118,23 @@
   width: 100%;
   padding: 0.45rem 0.7rem 0.45rem 1.7rem;
   border-radius: 8px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: var(--text);
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.64rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all 0.25s ease, background 0.35s ease, border-color 0.35s ease;
   box-sizing: border-box;
 }
 
 .admins-invite-wrapper input::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .admins-invite-wrapper input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.1);
+  box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 .admins-invite-btn {
@@ -154,7 +150,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 3px 14px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 14px var(--primary-glow);
   white-space: nowrap;
   font-family: inherit;
 }
@@ -166,7 +162,7 @@
 
 .admins-invite-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(66, 230, 66, 0.4);
+  box-shadow: 0 6px 22px var(--primary-glow-strong);
 }
 
 .admins-invite-btn:disabled {
@@ -189,7 +185,7 @@
   gap: 0.45rem;
   padding: 1.4rem 0.8rem;
   justify-content: center;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.64rem;
 }
 
@@ -216,7 +212,7 @@
 .admins-section-title {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #e0e0e0;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -228,7 +224,7 @@
 .admins-section-title span {
   font-size: 0.52rem;
   color: var(--primary);
-  background: rgba(66, 230, 66, 0.1);
+  background: var(--primary-soft);
   padding: 0.1rem 0.4rem;
   border-radius: 20px;
   font-weight: 700;
@@ -236,9 +232,9 @@
 
 .admins-empty {
   padding: 1.1rem 0.8rem;
-  border: 1px dashed #262626;
+  border: 1px dashed var(--border-mid);
   border-radius: 10px;
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.62rem;
   text-align: center;
 }
@@ -246,10 +242,11 @@
 .admins-table {
   display: flex;
   flex-direction: column;
-  border: 1px solid #1e1e1e;
+  border: 1px solid var(--border-soft);
   border-radius: 10px;
   overflow: hidden;
-  background: #050505;
+  background: var(--bg-card-solid);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .admins-table-head {
@@ -257,13 +254,14 @@
   grid-template-columns: 2fr 1.3fr 1fr 1.2fr 1.2fr;
   gap: 0.55rem;
   padding: 0.5rem 0.75rem;
-  background: #0d0d0d;
+  background: var(--bg-elevated);
   font-size: 0.54rem;
-  color: #7a7a7a;
+  color: var(--text-dim);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  border-bottom: 1px solid #1e1e1e;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .admins-row {
@@ -272,7 +270,7 @@
   gap: 0.55rem;
   padding: 0.55rem 0.75rem;
   align-items: center;
-  border-bottom: 1px solid #141414;
+  border-bottom: 1px solid var(--border-soft);
   transition: background 0.2s ease;
 }
 
@@ -281,7 +279,7 @@
 }
 
 .admins-row:hover {
-  background: #0a0a0a;
+  background: var(--bg-card);
 }
 
 .admins-cell {
@@ -317,11 +315,12 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--text-primary);
 }
 
 .admins-email {
   font-size: 0.54rem;
-  color: #7a7a7a;
+  color: var(--text-dim);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -335,7 +334,7 @@
 
 .admins-phone {
   font-size: 0.58rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
 }
 
 .admins-role {
@@ -364,27 +363,27 @@
 }
 
 .admins-pill-active {
-  color: #5eff5e;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .admins-pill-inactive {
-  color: #ff8888;
-  background: rgba(255, 85, 85, 0.08);
-  border-color: rgba(255, 85, 85, 0.3);
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
 }
 
 .admins-pill-granted {
-  color: #5eff5e;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .admins-pill-denied {
-  color: #aaaaaa;
-  background: rgba(120, 120, 120, 0.08);
-  border-color: #2a2a2a;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
 }
 
 .admins-cell-actions {
@@ -399,9 +398,9 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -412,11 +411,11 @@
 }
 
 .admins-action-btn:hover:not(:disabled) {
-  background: #1a1a1a;
-  border-color: rgba(66, 230, 66, 0.4);
+  background: var(--bg-hover);
+  border-color: var(--primary-border);
   color: var(--primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(66, 230, 66, 0.2);
+  box-shadow: 0 4px 14px var(--primary-glow);
 }
 
 .admins-action-btn:disabled {
@@ -425,19 +424,20 @@
 }
 
 .admins-action-danger:hover:not(:disabled) {
-  background: rgba(255, 85, 85, 0.1);
-  border-color: rgba(255, 85, 85, 0.5);
-  color: #ff7777;
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
   box-shadow: 0 4px 14px rgba(255, 85, 85, 0.2);
 }
 
 .admins-invites-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid #1e1e1e;
+  border: 1px solid var(--border-soft);
   border-radius: 10px;
   overflow: hidden;
-  background: #050505;
+  background: var(--bg-card-solid);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .admins-invite-item {
@@ -446,7 +446,7 @@
   justify-content: space-between;
   gap: 0.45rem;
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #141414;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .admins-invite-item:last-child {
@@ -467,9 +467,13 @@
   height: 12px;
 }
 
+[data-theme="light"] .admins-invite-clock {
+  color: #b06a00;
+}
+
 .admins-invite-email {
   font-size: 0.62rem;
-  color: #d0d0d0;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -484,7 +488,7 @@
   border-radius: 6px;
   background: transparent;
   border: 1px solid transparent;
-  color: #888888;
+  color: var(--text-faint);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -495,15 +499,15 @@
 }
 
 .admins-invite-delete:hover {
-  background: rgba(255, 85, 85, 0.1);
-  border-color: rgba(255, 85, 85, 0.4);
-  color: #ff7777;
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
 }
 
 .admins-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -513,14 +517,15 @@
 }
 
 .admins-confirm-card {
-  background: #0a0a0a;
-  border: 1px solid #262626;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-mid);
   border-radius: 11px;
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
   animation: admins-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 @keyframes admins-pop {
@@ -532,7 +537,7 @@
   font-size: 0.76rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
-  color: var(--text);
+  color: var(--text-primary);
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -540,7 +545,7 @@
 
 .admins-confirm-card p {
   font-size: 0.62rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.55;
   margin-bottom: 0.85rem;
   text-align: left;
@@ -577,14 +582,14 @@
 }
 
 .admins-confirm-cancel {
-  background: #141414;
-  border-color: #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
+  color: var(--text-muted);
 }
 
 .admins-confirm-cancel:hover {
-  background: #1a1a1a;
-  color: #ffffff;
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .admins-confirm-delete {
@@ -599,16 +604,16 @@
 }
 
 .admins-confirm-save {
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-weight: 700;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.3);
+  box-shadow: 0 3px 12px var(--primary-glow);
 }
 
 .admins-confirm-save:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 6px 20px var(--primary-glow-strong);
 }
 
 .admins-confirm-save:disabled {
@@ -629,10 +634,14 @@
   letter-spacing: 0.3px;
 }
 
+[data-theme="light"] .admins-unverified {
+  color: #b06a00;
+}
+
 .admins-edit-subtitle {
   margin-bottom: 0.75rem !important;
   font-size: 0.6rem !important;
-  color: #8a8a8a !important;
+  color: var(--text-dim) !important;
 }
 
 .admins-edit-fields {
@@ -651,7 +660,7 @@
 .admins-edit-field label {
   font-size: 0.56rem;
   font-weight: 600;
-  color: #b8b8b8;
+  color: var(--text-muted);
   text-align: left;
 }
 
@@ -659,19 +668,19 @@
   width: 100%;
   padding: 0.42rem 0.65rem;
   border-radius: 7px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.64rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all 0.25s ease, background 0.35s ease;
   box-sizing: border-box;
 }
 
 .admins-edit-field input:focus {
-  border-color: #42e642;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 @media (max-width: 900px) {
@@ -683,10 +692,10 @@
     grid-template-columns: 1fr;
     gap: 0.5rem;
     padding: 0.7rem;
-    border: 1px solid #1a1a1a;
+    border: 1px solid var(--border-soft);
     border-radius: 10px;
     margin-bottom: 0.45rem;
-    background: #080808;
+    background: var(--bg-card);
   }
 
   .admins-cell-contact {
@@ -698,7 +707,7 @@
   .admins-cell-actions {
     justify-content: flex-start;
     padding-top: 0.3rem;
-    border-top: 1px dashed #1e1e1e;
+    border-top: 1px dashed var(--border-soft);
     margin-top: 0.2rem;
   }
 
