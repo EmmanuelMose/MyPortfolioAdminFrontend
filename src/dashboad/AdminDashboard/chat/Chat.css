@@ -6,9 +6,10 @@
   height: 100%;
   max-height: 100%;
   overflow: hidden;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .chat-page-header {
@@ -26,11 +27,12 @@
   letter-spacing: -0.3px;
   margin: 0 0 0.1rem;
   line-height: 1.2;
+  color: var(--text-primary);
 }
 
 .chat-page-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
 }
@@ -41,11 +43,15 @@
 }
 
 .chat-page-status-online {
-  color: #42e642;
+  color: var(--primary);
 }
 
 .chat-page-status-offline {
   color: #ffaa44;
+}
+
+[data-theme="light"] .chat-page-status-offline {
+  color: #b06a00;
 }
 
 .chat-layout {
@@ -66,7 +72,7 @@
 .chat-page-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--overlay);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -77,31 +83,32 @@
 }
 
 .chat-page-confirm-card {
-  background: #0a0a0a;
-  border: 1px solid #262626;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-mid);
   border-radius: 10px;
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(66, 230, 66, 0.1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--primary-soft);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-page-confirm-card h4 {
   font-size: 0.78rem;
   font-weight: 700;
   margin: 0 0 0.3rem;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .chat-page-confirm-card p {
   font-size: 0.64rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.55;
   margin: 0 0 0.8rem;
 }
 
 .chat-page-confirm-card p strong {
-  color: #42e642;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -124,14 +131,14 @@
 }
 
 .chat-page-confirm-cancel {
-  background: #141414;
-  border-color: #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
+  color: var(--text-muted);
 }
 
 .chat-page-confirm-cancel:hover:not(:disabled) {
-  background: #1a1a1a;
-  color: #ffffff;
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .chat-page-confirm-delete {

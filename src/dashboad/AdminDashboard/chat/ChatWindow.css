@@ -1,30 +1,32 @@
 .chat-window {
   display: flex;
   flex-direction: column;
-  background: #080808;
-  border: 1px solid #1a1a1a;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
   border-radius: 10px;
   overflow: hidden;
   min-height: 0;
   max-height: 100%;
   height: 100%;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-window-actions {
   display: flex;
   justify-content: flex-end;
   padding: 0.32rem 0.7rem;
-  border-bottom: 1px solid #141414;
-  background: #0a0a0a;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-card);
   flex-shrink: 0;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-window-delete {
   padding: 0.24rem 0.6rem;
   border-radius: 6px;
-  background: rgba(255, 85, 85, 0.08);
-  border: 1px solid rgba(255, 85, 85, 0.35);
-  color: #ff8888;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
   font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
@@ -34,8 +36,7 @@
 
 .chat-window-delete:hover {
   background: rgba(255, 85, 85, 0.16);
-  border-color: #ff5555;
-  color: #ff7777;
+  border-color: var(--danger);
 }
 
 .chat-window-messages {
@@ -54,21 +55,22 @@
 }
 
 .chat-window-messages::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
 .chat-window-empty {
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.62rem;
   text-align: center;
   padding: 1.1rem 0.6rem;
 }
 
 .chat-window-empty-bottom {
-  border-top: 1px solid #141414;
-  background: #0a0a0a;
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-card);
   flex-shrink: 0;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-msg {
@@ -77,7 +79,7 @@
   gap: 0.16rem;
   padding: 0.45rem 0.62rem;
   border-radius: 9px;
-  border: 1px solid #1e1e1e;
+  border: 1px solid var(--border-soft);
   max-width: 74%;
   min-width: 0;
   word-break: break-word;
@@ -87,14 +89,14 @@
 
 .chat-msg-in {
   align-self: flex-start;
-  background: #101010;
-  border-color: #1e1e1e;
+  background: var(--bg-elevated);
+  border-color: var(--border-soft);
 }
 
 .chat-msg-out {
   align-self: flex-end;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .chat-msg-meta {
@@ -102,26 +104,26 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.5rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   flex-wrap: wrap;
 }
 
 .chat-msg-sender {
   font-weight: 700;
-  color: #b8b8b8;
+  color: var(--text-muted);
 }
 
 .chat-msg-out .chat-msg-sender {
-  color: #42e642;
+  color: var(--primary);
 }
 
 .chat-msg-time {
-  color: #6a6a6a;
+  color: var(--text-faint);
 }
 
 .chat-msg-body {
   font-size: 0.66rem;
-  color: #e8e8e8;
+  color: var(--text-primary);
   line-height: 1.5;
   white-space: pre-wrap;
 }
@@ -132,14 +134,14 @@
   justify-content: flex-end;
   gap: 0.3rem;
   font-size: 0.48rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   min-height: 0.6rem;
 }
 
 .chat-msg-edit-btn {
   background: transparent;
   border: none;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.48rem;
   cursor: pointer;
   text-decoration: underline;
@@ -148,7 +150,7 @@
 }
 
 .chat-msg-edit-btn:hover {
-  color: #42e642;
+  color: var(--primary);
 }
 
 .chat-msg-edit {
@@ -161,20 +163,21 @@
   width: 100%;
   padding: 0.32rem 0.45rem;
   border-radius: 6px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.64rem;
   font-family: inherit;
   line-height: 1.45;
   outline: none;
   resize: vertical;
   box-sizing: border-box;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-msg-edit textarea:focus {
-  border-color: #42e642;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .chat-msg-edit-actions {
@@ -186,9 +189,9 @@
 .chat-msg-edit-actions button {
   padding: 0.22rem 0.55rem;
   border-radius: 5px;
-  border: 1px solid #262626;
-  background: #141414;
-  color: #b8b8b8;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
   font-size: 0.54rem;
   font-weight: 700;
   cursor: pointer;
@@ -197,13 +200,13 @@
 }
 
 .chat-msg-edit-actions button:hover {
-  border-color: rgba(66, 230, 66, 0.5);
-  color: #42e642;
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .chat-window-typing {
   font-size: 0.56rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-style: italic;
   padding: 0.16rem 0.28rem;
 }
@@ -212,38 +215,39 @@
   display: flex;
   gap: 0.4rem;
   padding: 0.48rem 0.6rem;
-  border-top: 1px solid #141414;
-  background: #0a0a0a;
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-card);
   flex-shrink: 0;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-window-form input {
   flex: 1;
   padding: 0.4rem 0.56rem;
   border-radius: 7px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.64rem;
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.35s ease;
 }
 
 .chat-window-form input::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .chat-window-form input:focus {
-  border-color: #42e642;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .chat-window-form button {
   padding: 0 0.8rem;
   border-radius: 7px;
   border: none;
-  background: #42e642;
+  background: var(--primary);
   color: #000000;
   font-size: 0.62rem;
   font-weight: 700;
@@ -255,7 +259,7 @@
 
 .chat-window-form button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgba(66, 230, 66, 0.35);
+  box-shadow: 0 5px 14px var(--primary-glow-strong);
 }
 
 .chat-window-form button:disabled {

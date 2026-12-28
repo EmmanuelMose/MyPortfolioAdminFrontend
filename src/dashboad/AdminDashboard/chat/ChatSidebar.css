@@ -1,18 +1,19 @@
 .chat-sidebar {
   display: flex;
   flex-direction: column;
-  background: #080808;
-  border: 1px solid #1a1a1a;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
   border-radius: 10px;
   overflow: hidden;
   min-height: 0;
   max-height: 100%;
   height: 100%;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-sidebar-head {
   padding: 0.55rem 0.6rem;
-  border-bottom: 1px solid #1a1a1a;
+  border-bottom: 1px solid var(--border-soft);
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -30,13 +31,14 @@
   font-weight: 800;
   margin: 0;
   letter-spacing: -0.2px;
+  color: var(--text-primary);
 }
 
 .chat-sidebar-unread-badge {
   font-size: 0.5rem;
   font-weight: 700;
   color: #000000;
-  background: #42e642;
+  background: var(--primary);
   padding: 0.08rem 0.34rem;
   border-radius: 20px;
 }
@@ -44,10 +46,11 @@
 .chat-sidebar-tabs {
   display: flex;
   gap: 0.15rem;
-  background: #0d0d0d;
+  background: var(--bg-elevated);
   padding: 0.15rem;
   border-radius: 6px;
-  border: 1px solid #1a1a1a;
+  border: 1px solid var(--border-soft);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .chat-sidebar-tab {
@@ -56,7 +59,7 @@
   border-radius: 4px;
   background: transparent;
   border: none;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.58rem;
   font-weight: 700;
   cursor: pointer;
@@ -65,35 +68,35 @@
 }
 
 .chat-sidebar-tab:hover {
-  color: #d0d0d0;
+  color: var(--text-secondary);
 }
 
 .chat-sidebar-tab-active {
-  background: rgba(66, 230, 66, 0.12);
-  color: #42e642;
+  background: var(--primary-soft-2);
+  color: var(--primary);
 }
 
 .chat-sidebar-search {
   width: 100%;
   padding: 0.34rem 0.5rem;
   border-radius: 6px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.62rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.35s ease;
   box-sizing: border-box;
   font-family: inherit;
 }
 
 .chat-sidebar-search::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .chat-sidebar-search:focus {
-  border-color: #42e642;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .chat-sidebar-list {
@@ -110,13 +113,13 @@
 }
 
 .chat-sidebar-list::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
 .chat-sidebar-empty {
   padding: 1.1rem 0.6rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.62rem;
   text-align: center;
   line-height: 1.5;
@@ -130,7 +133,7 @@
   padding: 0.45rem 0.6rem;
   background: transparent;
   border: none;
-  border-bottom: 1px solid #141414;
+  border-bottom: 1px solid var(--border-soft);
   cursor: pointer;
   text-align: left;
   transition: background 0.2s ease;
@@ -143,12 +146,12 @@
 
 .chat-sidebar-conv:hover,
 .chat-sidebar-user:hover {
-  background: #0d0d0d;
+  background: var(--bg-elevated);
 }
 
 .chat-sidebar-conv-active {
-  background: rgba(66, 230, 66, 0.06);
-  border-left: 2px solid #42e642;
+  background: var(--primary-soft);
+  border-left: 2px solid var(--primary);
   padding-left: calc(0.6rem - 2px);
 }
 
@@ -157,9 +160,18 @@
   padding-left: calc(0.6rem - 2px);
 }
 
+[data-theme="light"] .chat-sidebar-conv-monitored {
+  border-left-color: rgba(184, 134, 11, 0.6);
+}
+
 .chat-sidebar-conv-monitored.chat-sidebar-conv-active {
   background: rgba(255, 170, 68, 0.08);
   border-left-color: #ffaa44;
+}
+
+[data-theme="light"] .chat-sidebar-conv-monitored.chat-sidebar-conv-active {
+  background: rgba(184, 134, 11, 0.1);
+  border-left-color: #b06a00;
 }
 
 .chat-sidebar-avatar {
@@ -170,7 +182,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   font-size: 8.5px;
   font-weight: 800;
@@ -184,16 +196,17 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 2px solid #080808;
+  border: 2px solid var(--bg-card-solid);
+  transition: border-color 0.35s ease;
 }
 
 .chat-sidebar-dot-online {
-  background: #42e642;
-  box-shadow: 0 0 6px rgba(66, 230, 66, 0.8);
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary-glow-strong);
 }
 
 .chat-sidebar-dot-offline {
-  background: #444444;
+  background: var(--text-faint);
 }
 
 .chat-sidebar-conv-main {
@@ -215,7 +228,7 @@
 .chat-sidebar-conv-name {
   font-size: 0.64rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -224,14 +237,14 @@
 
 .chat-sidebar-conv-time {
   font-size: 0.52rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .chat-sidebar-conv-preview {
   font-size: 0.58rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -242,7 +255,7 @@
   font-size: 0.48rem;
   font-weight: 700;
   color: #000000;
-  background: #42e642;
+  background: var(--primary);
   padding: 0.06rem 0.32rem;
   border-radius: 20px;
   flex-shrink: 0;
@@ -261,6 +274,12 @@
   letter-spacing: 0.2px;
 }
 
+[data-theme="light"] .chat-sidebar-monitored-pill {
+  color: #b06a00;
+  background: rgba(184, 134, 11, 0.1);
+  border-color: rgba(184, 134, 11, 0.4);
+}
+
 .chat-sidebar-user-info {
   flex: 1;
   display: flex;
@@ -272,7 +291,7 @@
 .chat-sidebar-user-name {
   font-size: 0.64rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -284,7 +303,7 @@
 
 .chat-sidebar-user-status {
   font-size: 0.54rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -301,12 +320,18 @@
   flex-shrink: 0;
 }
 
+[data-theme="light"] .chat-sidebar-super-pill {
+  color: #b8860b;
+  background: rgba(184, 134, 11, 0.12);
+  border-color: rgba(184, 134, 11, 0.4);
+}
+
 .chat-sidebar-user-cta {
   font-size: 0.52rem;
   font-weight: 700;
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.08);
-  border: 1px solid rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   padding: 0.16rem 0.4rem;
   border-radius: 20px;
   flex-shrink: 0;
