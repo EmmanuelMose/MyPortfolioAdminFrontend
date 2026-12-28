@@ -6,9 +6,10 @@
   height: 100%;
   max-height: 100%;
   overflow: hidden;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .ac-header {
@@ -25,11 +26,12 @@
   letter-spacing: -0.3px;
   margin: 0 0 0.15rem;
   line-height: 1.2;
+  color: var(--text-primary);
 }
 
 .ac-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   max-width: 620px;
@@ -47,10 +49,11 @@
 .ac-tabs {
   display: flex;
   gap: 0.2rem;
-  background: #0d0d0d;
+  background: var(--bg-elevated);
   padding: 0.18rem;
   border-radius: 7px;
-  border: 1px solid #1a1a1a;
+  border: 1px solid var(--border-soft);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .ac-tab {
@@ -61,7 +64,7 @@
   border-radius: 5px;
   background: transparent;
   border: none;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.6rem;
   font-weight: 700;
   cursor: pointer;
@@ -72,25 +75,25 @@
 
 .ac-tab span {
   font-size: 0.5rem;
-  background: rgba(255, 255, 255, 0.06);
-  color: #b8b8b8;
+  background: var(--bg-hover);
+  color: var(--text-muted);
   padding: 0.06rem 0.3rem;
   border-radius: 20px;
   font-weight: 700;
 }
 
 .ac-tab:hover {
-  color: #d0d0d0;
+  color: var(--text-secondary);
 }
 
 .ac-tab-active {
-  background: rgba(66, 230, 66, 0.12);
-  color: #42e642;
+  background: var(--primary-soft-2);
+  color: var(--primary);
 }
 
 .ac-tab-active span {
-  background: rgba(66, 230, 66, 0.2);
-  color: #42e642;
+  background: var(--primary-soft-2);
+  color: var(--primary);
 }
 
 .ac-search {
@@ -99,23 +102,23 @@
   max-width: 300px;
   padding: 0.38rem 0.6rem;
   border-radius: 7px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.62rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.35s ease;
   box-sizing: border-box;
   font-family: inherit;
 }
 
 .ac-search::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .ac-search:focus {
-  border-color: #42e642;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .ac-loading {
@@ -124,7 +127,7 @@
   justify-content: center;
   gap: 0.4rem;
   padding: 1.4rem 0.8rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.64rem;
 }
 
@@ -132,8 +135,8 @@
   display: inline-block;
   width: 12px;
   height: 12px;
-  border: 2px solid rgba(66, 230, 66, 0.25);
-  border-top-color: #42e642;
+  border: 2px solid var(--primary-border);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: ac-spin 0.8s linear infinite;
 }
@@ -144,9 +147,9 @@
 
 .ac-empty {
   padding: 1.4rem 0.8rem;
-  border: 1px dashed #262626;
+  border: 1px dashed var(--border-mid);
   border-radius: 10px;
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-size: 0.64rem;
   text-align: center;
 }
@@ -167,14 +170,14 @@
 }
 
 .ac-list::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
 .ac-row-wrap {
   border-radius: 9px;
-  background: #080808;
-  border: 1px solid #1a1a1a;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
   transition: border-color 0.2s ease, background 0.2s ease;
   overflow: hidden;
   min-width: 0;
@@ -182,12 +185,12 @@
 }
 
 .ac-row-wrap:hover {
-  border-color: rgba(66, 230, 66, 0.35);
-  background: #0a0a0a;
+  border-color: var(--primary-border);
+  background: var(--bg-card);
 }
 
 .ac-row-super {
-  border-left: 2px solid #42e642;
+  border-left: 2px solid var(--primary);
 }
 
 .ac-row-visitor {
@@ -195,7 +198,7 @@
 }
 
 .ac-row-super.ac-row-visitor {
-  border-left-color: #42e642;
+  border-left-color: var(--primary);
 }
 
 .ac-row {
@@ -219,17 +222,18 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   font-size: 8.5px;
   font-weight: 800;
-  border: 2px solid #080808;
+  border: 2px solid var(--bg-card-solid);
   flex-shrink: 0;
+  transition: border-color 0.35s ease;
 }
 
 .ac-avatar-second {
   margin-left: -10px;
-  background: linear-gradient(135deg, #429b42, #2d6b2d);
+  background: linear-gradient(135deg, var(--secondary), var(--accent-2));
 }
 
 .ac-dot {
@@ -239,16 +243,17 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 2px solid #080808;
+  border: 2px solid var(--bg-card-solid);
+  transition: border-color 0.35s ease;
 }
 
 .ac-dot-online {
-  background: #42e642;
-  box-shadow: 0 0 6px rgba(66, 230, 66, 0.8);
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary-glow-strong);
 }
 
 .ac-dot-offline {
-  background: #444444;
+  background: var(--text-faint);
 }
 
 .ac-row-main {
@@ -262,7 +267,7 @@
 .ac-row-title {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.28rem;
@@ -273,16 +278,16 @@
 }
 
 .ac-sep {
-  color: #6a6a6a;
+  color: var(--text-faint);
   font-weight: 700;
 }
 
 .ac-pill-super {
   font-size: 0.46rem;
   font-weight: 700;
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.1);
-  border: 1px solid rgba(66, 230, 66, 0.3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   padding: 0.04rem 0.28rem;
   border-radius: 20px;
   letter-spacing: 0.3px;
@@ -290,7 +295,7 @@
 
 .ac-row-preview {
   font-size: 0.6rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -299,7 +304,7 @@
 
 .ac-row-meta {
   font-size: 0.52rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   display: flex;
   align-items: center;
   gap: 0.28rem;
@@ -315,9 +320,9 @@
 .ac-view-btn {
   padding: 0.28rem 0.6rem;
   border-radius: 6px;
-  background: rgba(66, 230, 66, 0.08);
-  border: 1px solid rgba(66, 230, 66, 0.35);
-  color: #42e642;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
@@ -327,16 +332,16 @@
 }
 
 .ac-view-btn:hover {
-  background: rgba(66, 230, 66, 0.18);
-  border-color: #42e642;
+  background: var(--primary-soft-2);
+  border-color: var(--primary);
 }
 
 .ac-delete-btn {
   padding: 0.28rem 0.6rem;
   border-radius: 6px;
-  background: rgba(255, 85, 85, 0.08);
-  border: 1px solid rgba(255, 85, 85, 0.35);
-  color: #ff8888;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
   font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
@@ -347,13 +352,12 @@
 
 .ac-delete-btn:hover {
   background: rgba(255, 85, 85, 0.16);
-  border-color: #ff5555;
-  color: #ff7777;
+  border-color: var(--danger);
 }
 
 .ac-thread {
-  border-top: 1px solid #161616;
-  background: #060606;
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-card-solid);
   padding: 0.55rem 0.75rem 0.7rem;
   display: flex;
   flex-direction: column;
@@ -366,13 +370,13 @@
   justify-content: center;
   gap: 0.4rem;
   padding: 0.8rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-size: 0.6rem;
 }
 
 .ac-thread-empty {
   font-size: 0.6rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   text-align: center;
   padding: 0.8rem;
 }
@@ -392,7 +396,7 @@
 }
 
 .ac-thread-list::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -402,7 +406,7 @@
   gap: 0.16rem;
   padding: 0.45rem 0.6rem;
   border-radius: 9px;
-  border: 1px solid #1e1e1e;
+  border: 1px solid var(--border-soft);
   max-width: 82%;
   min-width: 0;
   word-break: break-word;
@@ -412,18 +416,23 @@
 
 .ac-msg-other {
   align-self: flex-start;
-  background: #101010;
+  background: var(--bg-elevated);
 }
 
 .ac-msg-mine {
   align-self: flex-end;
-  background: rgba(66, 230, 66, 0.08);
-  border-color: rgba(66, 230, 66, 0.3);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .ac-msg-visitor.ac-msg-other {
   background: rgba(255, 170, 68, 0.06);
   border-color: rgba(255, 170, 68, 0.25);
+}
+
+[data-theme="light"] .ac-msg-visitor.ac-msg-other {
+  background: rgba(184, 134, 11, 0.08);
+  border-color: rgba(184, 134, 11, 0.3);
 }
 
 .ac-msg-head {
@@ -449,10 +458,16 @@
   border-color: rgba(255, 170, 68, 0.4);
 }
 
+[data-theme="light"] .ac-msg-role-visitor {
+  color: #b06a00;
+  background: rgba(184, 134, 11, 0.1);
+  border-color: rgba(184, 134, 11, 0.4);
+}
+
 .ac-msg-role-admin {
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.1);
-  border-color: rgba(66, 230, 66, 0.35);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .ac-msg-role-super_admin {
@@ -461,14 +476,20 @@
   border-color: rgba(255, 215, 0, 0.35);
 }
 
+[data-theme="light"] .ac-msg-role-super_admin {
+  color: #b8860b;
+  background: rgba(184, 134, 11, 0.1);
+  border-color: rgba(184, 134, 11, 0.4);
+}
+
 .ac-msg-time {
   font-size: 0.48rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
 }
 
 .ac-msg-body {
   font-size: 0.64rem;
-  color: #e8e8e8;
+  color: var(--text-primary);
   line-height: 1.5;
   white-space: pre-wrap;
 }
@@ -476,13 +497,13 @@
 .ac-msg-status {
   align-self: flex-end;
   font-size: 0.46rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
 }
 
 .ac-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--overlay);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -493,31 +514,32 @@
 }
 
 .ac-confirm-card {
-  background: #0a0a0a;
-  border: 1px solid #262626;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-mid);
   border-radius: 10px;
   padding: 0.95rem 0.9rem 0.8rem;
   width: 100%;
   max-width: 360px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(66, 230, 66, 0.1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--primary-soft);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .ac-confirm-card h4 {
   font-size: 0.78rem;
   font-weight: 700;
   margin: 0 0 0.3rem;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .ac-confirm-card p {
   font-size: 0.64rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.55;
   margin: 0 0 0.8rem;
 }
 
 .ac-confirm-card p strong {
-  color: #42e642;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -540,14 +562,14 @@
 }
 
 .ac-confirm-cancel {
-  background: #141414;
-  border-color: #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border-color: var(--border-mid);
+  color: var(--text-muted);
 }
 
 .ac-confirm-cancel:hover:not(:disabled) {
-  background: #1a1a1a;
-  color: #ffffff;
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .ac-confirm-delete {
@@ -612,7 +634,7 @@
     display: flex;
     justify-content: flex-end;
     padding-top: 0.3rem;
-    border-top: 1px dashed #1e1e1e;
+    border-top: 1px dashed var(--border-soft);
   }
 
   .ac-confirm-card {
