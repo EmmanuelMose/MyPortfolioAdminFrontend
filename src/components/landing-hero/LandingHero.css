@@ -1,0 +1,198 @@
+.landing-hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3.2rem 1.2rem 2.4rem;
+  text-align: left;
+}
+
+.landing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: 50px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 16px var(--primary-glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.landing-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px var(--primary-glow-strong);
+}
+
+.landing-title {
+  font-size: 2.9rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1.6px;
+  margin-bottom: 1rem;
+  text-align: left;
+  color: var(--text-primary);
+  animation: fadeInUp 0.6s ease 0.08s both;
+}
+
+.landing-title span {
+  color: var(--primary);
+  text-shadow: 0 0 24px var(--primary-glow-strong);
+  position: relative;
+  display: inline-block;
+  transition: text-shadow 0.3s ease;
+}
+
+.landing-title:hover span {
+  text-shadow: 0 0 40px var(--primary-glow-strong);
+}
+
+.landing-title span::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  border-radius: 2px;
+  opacity: 0.35;
+}
+
+.landing-description {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.6rem;
+  text-align: left;
+  max-width: 640px;
+  animation: fadeInUp 0.6s ease 0.16s both;
+}
+
+.landing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.6s ease 0.24s both;
+}
+
+.landing-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.62rem 1.1rem;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+.landing-hero-btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000000;
+  box-shadow: 0 4px 16px var(--primary-glow);
+}
+
+.landing-hero-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--primary-glow-strong);
+}
+
+.landing-hero-btn-primary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.landing-hero-btn-ghost {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--surface-border);
+}
+
+.landing-hero-btn-ghost:hover {
+  transform: translateY(-2px);
+  color: var(--primary);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.landing-hero-note {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  letter-spacing: 0.3px;
+  animation: fadeInUp 0.6s ease 0.32s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .landing-hero {
+    padding: 2.6rem 1rem 2rem;
+  }
+
+  .landing-title {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-hero {
+    padding: 2rem 1rem 1.6rem;
+  }
+
+  .landing-title {
+    font-size: 1.85rem;
+    letter-spacing: -1px;
+  }
+
+  .landing-description {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    margin-bottom: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-hero {
+    padding: 1.6rem 0.85rem 1.3rem;
+  }
+
+  .landing-badge {
+    font-size: 0.54rem;
+    padding: 0.28rem 0.65rem;
+    letter-spacing: 0.9px;
+  }
+
+  .landing-title {
+    font-size: 1.55rem;
+    letter-spacing: -0.6px;
+  }
+
+  .landing-description {
+    font-size: 0.76rem;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .landing-hero-btn {
+    font-size: 0.72rem;
+    padding: 0.52rem 0.9rem;
+  }
+}

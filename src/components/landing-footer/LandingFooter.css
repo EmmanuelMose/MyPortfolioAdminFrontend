@@ -1,0 +1,137 @@
+.landing-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-faint);
+  background: var(--bg-footer);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.landing-footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.2rem 1.2rem 1.4rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 1.6rem;
+}
+
+.landing-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.landing-footer-brand-main {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.landing-footer-brand-accent {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-shadow: 0 0 10px var(--primary-glow-strong);
+  letter-spacing: -0.3px;
+}
+
+.landing-footer-tagline {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-top: 0.4rem;
+  max-width: 260px;
+}
+
+.landing-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.landing-footer-col-title {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.landing-footer-link {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  width: fit-content;
+}
+
+.landing-footer-link:hover {
+  color: var(--primary);
+  transform: translateX(2px);
+}
+
+.landing-footer-note {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.landing-footer-bottom {
+  border-top: 1px solid var(--border-faint);
+  padding: 0.9rem 1.4rem;
+  text-align: center;
+}
+
+.landing-footer-bottom p {
+  font-size: 0.66rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 900px) {
+  .landing-footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-footer-inner {
+    padding: 1.8rem 1rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 1.6rem 0.85rem 1rem;
+  }
+
+  .landing-footer-bottom {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .landing-footer-bottom p {
+    font-size: 0.62rem;
+  }
+
+  .landing-footer-brand-main,
+  .landing-footer-brand-accent {
+    font-size: 0.78rem;
+  }
+
+  .landing-footer-tagline {
+    font-size: 0.64rem;
+  }
+
+  .landing-footer-link {
+    font-size: 0.68rem;
+  }
+
+  .landing-footer-note {
+    font-size: 0.64rem;
+  }
+}

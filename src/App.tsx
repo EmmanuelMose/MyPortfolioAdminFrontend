@@ -2,7 +2,7 @@ import { BrowserRouter, useRoutes, Navigate, Outlet } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
-import LandingPage from "./dashboad/pages/LandingPage";
+import LandingPage from "./pages/LandingPage";
 import Login from "./dashboad/pages/Login";
 import Register from "./dashboad/pages/Register";
 import ForgotPassword from "./dashboad/pages/ForgetPassword";

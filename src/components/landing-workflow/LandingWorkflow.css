@@ -1,0 +1,185 @@
+.landing-workflow {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.4rem 1.2rem 2.8rem;
+}
+
+.landing-section-head {
+  margin-bottom: 1.4rem;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.landing-section-kicker {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.landing-section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  line-height: 1.15;
+}
+
+.landing-section-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.landing-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding-top: 0.7rem;
+}
+
+.landing-workflow-step {
+  position: relative;
+  padding: 1.4rem 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-workflow-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-card);
+}
+
+.landing-workflow-number {
+  position: absolute;
+  top: -0.7rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000000;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.landing-workflow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.landing-workflow-step:hover .landing-workflow-icon {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px var(--primary-glow);
+}
+
+.landing-workflow-step h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.landing-workflow-step:hover h3 {
+  color: var(--primary);
+}
+
+.landing-workflow-step p {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.landing-workflow-step:hover p {
+  color: var(--text-muted);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .landing-workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .landing-section-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-workflow {
+    padding: 1.8rem 1rem 2.2rem;
+  }
+
+  .landing-workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding-top: 0.7rem;
+  }
+
+  .landing-section-title {
+    font-size: 1.25rem;
+  }
+
+  .landing-section-desc {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-workflow {
+    padding: 1.6rem 0.85rem 2rem;
+  }
+
+  .landing-workflow-step {
+    padding: 1.2rem 0.9rem 1rem;
+  }
+
+  .landing-workflow-step h3 {
+    font-size: 0.76rem;
+  }
+
+  .landing-workflow-step p {
+    font-size: 0.66rem;
+  }
+
+  .landing-section-title {
+    font-size: 1.1rem;
+  }
+
+  .landing-section-desc {
+    font-size: 0.7rem;
+  }
+}
