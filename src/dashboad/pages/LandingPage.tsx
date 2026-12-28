@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Shield, Layers, Lock, Activity } from "lucide-react";
+import ThemeToggle from "../components/theme-toggle/ThemeToggle";
 import "./LandingPage.css";
 
 const LandingPage = () => {
@@ -13,9 +14,12 @@ const LandingPage = () => {
             Emmanuel Guru <span className="landing-logo-accent">Admin Panel</span>
           </span>
         </div>
-        <Link to="/register" className="landing-nav-btn">
-          Get Started
-        </Link>
+        <div className="landing-header-actions">
+          <ThemeToggle />
+          <Link to="/register" className="landing-nav-btn">
+            Get Started
+          </Link>
+        </div>
       </header>
 
       <main className="landing-main">

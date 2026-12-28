@@ -1,12 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
-:root {
-  --background: #000000;
-  --primary: #42e642;
-  --secondary: #429b42;
-  --text: #ffffff;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -20,7 +13,7 @@ body,
   padding: 0;
   width: 100%;
   min-height: 100%;
-  background: #000000;
+  background: var(--bg-page);
 }
 
 html,
@@ -31,21 +24,22 @@ body {
 .landing-container {
   min-height: 100vh;
   width: 100%;
-  background: #000000;
-  color: var(--text);
+  background: var(--bg-page);
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   position: relative;
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
 .landing-grid {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   pointer-events: none;
   z-index: 0;
@@ -60,7 +54,7 @@ body {
   padding: 0.9rem 1.4rem;
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border-faint);
   animation: slideDown 0.5s ease;
 }
 
@@ -85,7 +79,7 @@ body {
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: var(--text);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -93,7 +87,14 @@ body {
 
 .landing-logo-accent {
   color: var(--primary);
-  text-shadow: 0 0 10px rgba(66, 230, 66, 0.45);
+  text-shadow: 0 0 10px var(--primary-glow-strong);
+}
+
+.landing-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .landing-nav-btn {
@@ -108,12 +109,12 @@ body {
   white-space: nowrap;
   flex-shrink: 0;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 12px var(--primary-glow);
 }
 
 .landing-nav-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 6px 18px var(--primary-glow-strong);
 }
 
 .landing-nav-btn:active {
@@ -121,7 +122,7 @@ body {
 }
 
 .landing-nav-btn:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
@@ -148,21 +149,21 @@ body {
   gap: 0.4rem;
   padding: 0.34rem 0.8rem;
   border-radius: 50px;
-  background: rgba(66, 230, 66, 0.08);
-  border: 1px solid rgba(66, 230, 66, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 1.2px;
   margin-bottom: 1rem;
-  box-shadow: 0 0 16px rgba(66, 230, 66, 0.1);
+  box-shadow: 0 0 16px var(--primary-glow);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   animation: fadeInUp 0.6s ease both;
 }
 
 .landing-badge:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 22px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 0 22px var(--primary-glow-strong);
 }
 
 .landing-title {
@@ -172,20 +173,20 @@ body {
   letter-spacing: -1.4px;
   margin-bottom: 0.9rem;
   text-align: left;
-  color: var(--text);
+  color: var(--text-primary);
   animation: fadeInUp 0.6s ease 0.08s both;
 }
 
 .landing-title span {
   color: var(--primary);
-  text-shadow: 0 0 24px rgba(66, 230, 66, 0.4);
+  text-shadow: 0 0 24px var(--primary-glow-strong);
   position: relative;
   display: inline-block;
   transition: text-shadow 0.3s ease;
 }
 
 .landing-title:hover span {
-  text-shadow: 0 0 40px rgba(66, 230, 66, 0.65);
+  text-shadow: 0 0 40px var(--primary-glow-strong);
 }
 
 .landing-title span::after {
@@ -202,7 +203,7 @@ body {
 
 .landing-description {
   font-size: 0.86rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.7;
   margin-bottom: 1.8rem;
   text-align: left;
@@ -227,15 +228,15 @@ body {
   gap: 1.5rem;
   padding: 1rem 1.25rem;
   border-radius: 12px;
-  background: rgba(10, 10, 10, 0.75);
-  border: 1px solid #1a1a1a;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
   animation: fadeInUp 0.6s ease 0.24s both;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.35s ease;
 }
 
 .landing-stats:hover {
-  border-color: rgba(66, 230, 66, 0.28);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(66, 230, 66, 0.08);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-stats);
 }
 
 .landing-stat {
@@ -254,17 +255,17 @@ body {
   font-weight: 800;
   color: var(--primary);
   letter-spacing: -0.4px;
-  text-shadow: 0 0 14px rgba(66, 230, 66, 0.3);
+  text-shadow: 0 0 14px var(--primary-glow);
   transition: text-shadow 0.3s ease;
 }
 
 .landing-stat:hover .landing-stat-value {
-  text-shadow: 0 0 22px rgba(66, 230, 66, 0.6);
+  text-shadow: 0 0 22px var(--primary-glow-strong);
 }
 
 .landing-stat-label {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   font-weight: 500;
   letter-spacing: 0.3px;
 }
@@ -272,7 +273,7 @@ body {
 .landing-stat-divider {
   width: 1px;
   height: 28px;
-  background: linear-gradient(180deg, transparent, #2a2a2a, transparent);
+  background: linear-gradient(180deg, transparent, var(--divider), transparent);
   flex-shrink: 0;
 }
 
@@ -287,8 +288,8 @@ body {
 .landing-feature {
   padding: 1.25rem 1.05rem;
   border-radius: 14px;
-  background: rgba(10, 10, 10, 0.75);
-  border: 1px solid #1a1a1a;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
@@ -299,7 +300,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(66, 230, 66, 0.08), transparent);
+  background: linear-gradient(135deg, var(--primary-soft), transparent);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -312,15 +313,15 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(66, 230, 66, 0.06), transparent);
+  background: linear-gradient(90deg, transparent, var(--primary-soft), transparent);
   transition: left 0.7s ease;
   pointer-events: none;
 }
 
 .landing-feature:hover {
   transform: translateY(-5px);
-  border-color: rgba(66, 230, 66, 0.35);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6), 0 0 32px rgba(66, 230, 66, 0.1);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-card);
 }
 
 .landing-feature:hover::before {
@@ -338,8 +339,8 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(66, 230, 66, 0.16), rgba(66, 155, 66, 0.06));
-  border: 1px solid rgba(66, 230, 66, 0.25);
+  background: linear-gradient(135deg, var(--primary-soft), transparent);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
   margin-bottom: 0.85rem;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -349,14 +350,14 @@ body {
 
 .landing-feature:hover .landing-feature-icon {
   transform: scale(1.08) rotate(-5deg);
-  box-shadow: 0 0 22px rgba(66, 230, 66, 0.35);
-  border-color: rgba(66, 230, 66, 0.5);
+  box-shadow: 0 0 22px var(--primary-glow);
+  border-color: var(--primary-border);
 }
 
 .landing-feature h3 {
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--text-primary);
   margin-bottom: 0.35rem;
   position: relative;
   z-index: 1;
@@ -370,7 +371,7 @@ body {
 
 .landing-feature p {
   font-size: 0.74rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.6;
   position: relative;
   z-index: 1;
@@ -379,12 +380,12 @@ body {
 }
 
 .landing-feature:hover p {
-  color: #b8b8b8;
+  color: var(--text-muted);
 }
 
 .landing-footer {
   padding: 1rem 1.4rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-faint);
   text-align: center;
   position: relative;
   z-index: 2;
@@ -392,7 +393,7 @@ body {
 
 .landing-footer p {
   font-size: 0.7rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
 }
 
 @media (max-width: 900px) {
@@ -520,7 +521,7 @@ body {
   .landing-stat-divider {
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #2a2a2a, transparent);
+    background: linear-gradient(90deg, transparent, var(--divider), transparent);
   }
 
   .landing-feature {
