@@ -3,13 +3,14 @@
   flex-direction: column;
   gap: 0.7rem;
   padding: 1rem 1.2rem;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: "Inter", sans-serif;
   height: 100%;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+  transition: color 0.35s ease;
 }
 
 .security-page::-webkit-scrollbar {
@@ -17,7 +18,7 @@
 }
 
 .security-page::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -39,11 +40,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .security-subtitle {
   font-size: 0.62rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   line-height: 1.45;
   margin: 0;
   text-align: left;
@@ -61,12 +63,13 @@
 }
 
 .security-card {
-  background: linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
-  border: 1px solid rgba(66, 230, 66, 0.25);
+  background: var(--bg-card);
+  border: 1px solid var(--primary-border);
   border-radius: 10px;
   padding: 0.75rem;
   max-width: 720px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-card);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .security-card-head {
@@ -83,9 +86,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: rgba(66, 230, 66, 0.1);
-  border: 1px solid rgba(66, 230, 66, 0.3);
-  color: #42e642;
+  background: var(--primary-soft-2);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -102,11 +105,12 @@
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .security-card-head p {
   font-size: 0.56rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   margin: 0;
   line-height: 1.45;
   text-align: left;
@@ -120,14 +124,14 @@
   gap: 0.3rem;
   padding: 0.32rem 0.75rem;
   border-radius: 6px;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 12px var(--primary-glow);
   white-space: nowrap;
   font-family: inherit;
 }
@@ -139,7 +143,7 @@
 
 .security-primary-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 24px var(--primary-glow-strong);
 }
 
 .security-primary-btn:disabled {
@@ -183,7 +187,7 @@
 
 .security-manual-label {
   font-size: 0.54rem;
-  color: #8a8a8a;
+  color: var(--text-dim);
   margin: 0 0 0.3rem;
   line-height: 1.45;
 }
@@ -191,12 +195,12 @@
 .security-manual-key {
   display: inline-block;
   padding: 0.34rem 0.6rem;
-  background: #0d0d0d;
-  border: 1px solid #262626;
+  background: var(--bg-input);
+  border: 1px solid var(--border-mid);
   border-radius: 6px;
   font-family: "Courier New", monospace;
   font-size: 0.58rem;
-  color: #42e642;
+  color: var(--primary);
   word-break: break-all;
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -208,13 +212,13 @@
   flex-direction: column;
   gap: 0.35rem;
   padding-top: 0.6rem;
-  border-top: 1px dashed #1e1e1e;
+  border-top: 1px dashed var(--border-soft);
 }
 
 .security-verify-block label {
   font-size: 0.54rem;
   font-weight: 600;
-  color: #b8b8b8;
+  color: var(--text-muted);
   text-align: left;
   letter-spacing: 0.2px;
 }
@@ -231,9 +235,9 @@
   min-width: 140px;
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.82rem;
   letter-spacing: 6px;
   text-align: center;
@@ -245,19 +249,19 @@
 }
 
 .security-code-input::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
   letter-spacing: 4px;
 }
 
 .security-code-input:hover {
-  border-color: #3a3a3a;
-  background: #101010;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
 }
 
 .security-code-input:focus {
-  border-color: #42e642;
-  background: #101010;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .security-result {
@@ -279,6 +283,12 @@
   overflow-wrap: anywhere;
 }
 
+[data-theme="light"] .security-warning {
+  color: #8a5a00;
+  background: rgba(184, 134, 11, 0.08);
+  border-color: rgba(184, 134, 11, 0.4);
+}
+
 .security-warning code {
   background: rgba(255, 204, 102, 0.15);
   padding: 0.04rem 0.28rem;
@@ -287,11 +297,16 @@
   font-size: 0.54rem;
 }
 
+[data-theme="light"] .security-warning code {
+  background: rgba(184, 134, 11, 0.15);
+}
+
 .security-result-block {
-  background: #0a0a0a;
-  border: 1px solid #1a1a1a;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
   padding: 0.55rem 0.65rem;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .security-result-head {
@@ -306,7 +321,7 @@
 .security-result-head h4 {
   font-size: 0.54rem;
   font-weight: 700;
-  color: #b8b8b8;
+  color: var(--text-muted);
   margin: 0;
   letter-spacing: 0.4px;
   word-break: break-word;
@@ -319,9 +334,9 @@
   gap: 0.22rem;
   padding: 0.24rem 0.5rem;
   border-radius: 5px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-muted);
   font-size: 0.52rem;
   font-weight: 600;
   cursor: pointer;
@@ -336,15 +351,15 @@
 }
 
 .security-copy-btn:hover {
-  border-color: #42e642;
-  color: #42e642;
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .security-result-code {
   display: block;
   font-family: "Courier New", monospace;
   font-size: 0.58rem;
-  color: #42e642;
+  color: var(--primary);
   word-break: break-all;
   overflow-wrap: anywhere;
   padding: 0.25rem 0;
@@ -359,13 +374,13 @@
 
 .security-backup-code {
   padding: 0.28rem 0.4rem;
-  background: #0d0d0d;
-  border: 1px solid #262626;
+  background: var(--bg-input);
+  border: 1px solid var(--border-mid);
   border-radius: 5px;
   text-align: center;
   font-family: "Courier New", monospace;
   font-size: 0.56rem;
-  color: #ffffff;
+  color: var(--text-primary);
   letter-spacing: 1px;
   word-break: break-all;
   overflow-wrap: anywhere;
@@ -373,7 +388,7 @@
 
 .security-steps {
   font-size: 0.56rem;
-  color: #b8b8b8;
+  color: var(--text-muted);
   line-height: 1.65;
   padding-left: 1rem;
   margin: 0;
@@ -387,11 +402,11 @@
 }
 
 .security-steps code {
-  background: #1a1a1a;
+  background: var(--bg-elevated);
   padding: 0.04rem 0.28rem;
   border-radius: 4px;
   font-family: "Courier New", monospace;
-  color: #42e642;
+  color: var(--primary);
   font-size: 0.52rem;
 }
 
@@ -399,9 +414,9 @@
   align-self: flex-start;
   padding: 0.32rem 0.7rem;
   border-radius: 6px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #b8b8b8;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-muted);
   font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
@@ -411,9 +426,9 @@
 }
 
 .security-secondary-btn:hover {
-  border-color: rgba(66, 230, 66, 0.5);
-  color: #42e642;
-  background: rgba(66, 230, 66, 0.05);
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
 @media (max-width: 768px) {
