@@ -1,15 +1,14 @@
 .landing-roles {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 2.4rem 1.2rem 2.8rem;
+  width: 100%;
+  padding: 2.2rem 1.4rem 2.6rem 1.5rem;
 }
 
-.landing-section-head {
-  margin-bottom: 1.4rem;
-  animation: fadeInUp 0.6s ease both;
+.landing-roles .landing-section-head {
+  margin-bottom: 1.3rem;
+  animation: landingRolesFadeInUp 0.6s ease both;
 }
 
-.landing-section-kicker {
+.landing-roles .landing-section-kicker {
   display: inline-block;
   font-size: 0.6rem;
   font-weight: 700;
@@ -19,7 +18,7 @@
   margin-bottom: 0.4rem;
 }
 
-.landing-section-title {
+.landing-roles .landing-section-title {
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.8px;
@@ -28,7 +27,7 @@
   line-height: 1.15;
 }
 
-.landing-section-desc {
+.landing-roles .landing-section-desc {
   font-size: 0.8rem;
   color: var(--text-muted);
   line-height: 1.65;
@@ -196,7 +195,7 @@
   color: #1a5fb4;
 }
 
-@keyframes fadeInUp {
+@keyframes landingRolesFadeInUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -208,33 +207,37 @@
 }
 
 @media (max-width: 900px) {
+  .landing-roles {
+    padding: 2rem 1.2rem 2.4rem 1.3rem;
+  }
+
   .landing-roles-grid {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
 
-  .landing-section-title {
+  .landing-roles .landing-section-title {
     font-size: 1.4rem;
   }
 }
 
 @media (max-width: 768px) {
   .landing-roles {
-    padding: 1.8rem 1rem 2.2rem;
+    padding: 1.7rem 1rem 2rem 1.1rem;
   }
 
-  .landing-section-title {
+  .landing-roles .landing-section-title {
     font-size: 1.25rem;
   }
 
-  .landing-section-desc {
+  .landing-roles .landing-section-desc {
     font-size: 0.74rem;
   }
 }
 
 @media (max-width: 480px) {
   .landing-roles {
-    padding: 1.6rem 0.85rem 2rem;
+    padding: 1.5rem 0.9rem 1.8rem 0.9rem;
   }
 
   .landing-role {
@@ -253,11 +256,11 @@
     font-size: 0.64rem;
   }
 
-  .landing-section-title {
+  .landing-roles .landing-section-title {
     font-size: 1.1rem;
   }
 
-  .landing-section-desc {
+  .landing-roles .landing-section-desc {
     font-size: 0.7rem;
   }
 }

@@ -1,12 +1,11 @@
 .landing-features {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 2.4rem 1.2rem 2.8rem;
+  width: 100%;
+  padding: 2.2rem 1.4rem 2.6rem 1.5rem;
 }
 
 .landing-section-head {
-  margin-bottom: 1.4rem;
-  animation: fadeInUp 0.6s ease both;
+  margin-bottom: 1.3rem;
+  animation: landingFeaturesFadeInUp 0.6s ease both;
 }
 
 .landing-section-kicker {
@@ -139,7 +138,7 @@
   color: var(--text-muted);
 }
 
-@keyframes fadeInUp {
+@keyframes landingFeaturesFadeInUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -151,6 +150,10 @@
 }
 
 @media (max-width: 900px) {
+  .landing-features {
+    padding: 2rem 1.2rem 2.4rem 1.3rem;
+  }
+
   .landing-features-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -162,7 +165,7 @@
 
 @media (max-width: 768px) {
   .landing-features {
-    padding: 1.8rem 1rem 2.2rem;
+    padding: 1.7rem 1rem 2rem 1.1rem;
   }
 
   .landing-section-title {
@@ -181,7 +184,7 @@
 
 @media (max-width: 480px) {
   .landing-features {
-    padding: 1.6rem 0.85rem 2rem;
+    padding: 1.5rem 0.9rem 1.8rem 0.9rem;
   }
 
   .landing-feature {

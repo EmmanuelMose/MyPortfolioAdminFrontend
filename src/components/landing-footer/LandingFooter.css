@@ -1,14 +1,12 @@
 .landing-footer {
-  margin-top: auto;
+  width: 100%;
   border-top: 1px solid var(--border-faint);
   background: var(--bg-footer);
   transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .landing-footer-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 2.2rem 1.2rem 1.4rem;
+  padding: 2.2rem 1.4rem 1.4rem 1.5rem;
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 1.6rem;
@@ -81,8 +79,8 @@
 
 .landing-footer-bottom {
   border-top: 1px solid var(--border-faint);
-  padding: 0.9rem 1.4rem;
-  text-align: center;
+  padding: 0.9rem 1.4rem 0.9rem 1.5rem;
+  text-align: left;
 }
 
 .landing-footer-bottom p {
@@ -94,12 +92,17 @@
   .landing-footer-inner {
     grid-template-columns: 1fr 1fr;
     gap: 1.4rem;
+    padding: 2rem 1.2rem 1.2rem 1.3rem;
   }
 }
 
 @media (max-width: 768px) {
   .landing-footer-inner {
-    padding: 1.8rem 1rem 1.2rem;
+    padding: 1.8rem 1rem 1.2rem 1.1rem;
+  }
+
+  .landing-footer-bottom {
+    padding: 0.8rem 1rem 0.8rem 1.1rem;
   }
 }
 
@@ -107,11 +110,11 @@
   .landing-footer-inner {
     grid-template-columns: 1fr;
     gap: 1.2rem;
-    padding: 1.6rem 0.85rem 1rem;
+    padding: 1.6rem 0.9rem 1rem 0.9rem;
   }
 
   .landing-footer-bottom {
-    padding: 0.8rem 0.85rem;
+    padding: 0.8rem 0.9rem;
   }
 
   .landing-footer-bottom p {

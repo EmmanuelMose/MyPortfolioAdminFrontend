@@ -10,7 +10,7 @@ import LandingFooter from "../components/landing-footer/LandingFooter";
 
 const LandingPage = () => {
   return (
-    <div className="landing-page">
+    <>
       <LandingHeader />
       <LandingHero />
       <LandingStats />
@@ -20,7 +20,7 @@ const LandingPage = () => {
       <LandingFaq />
       <LandingCta />
       <LandingFooter />
-    </div>
+    </>
   );
 };
 
