@@ -3,15 +3,16 @@
   flex-direction: column;
   gap: 0.55rem;
   padding: 0.75rem;
-  border: 1px solid rgba(66, 230, 66, 0.25);
+  border: 1px solid var(--primary-border);
   border-radius: 10px;
-  background: linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
   animation: cpic-fade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   scroll-margin-top: 1rem;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .cpic-form::-webkit-scrollbar {
@@ -19,7 +20,7 @@
 }
 
 .cpic-form::-webkit-scrollbar-thumb {
-  background: rgba(66, 230, 66, 0.2);
+  background: var(--primary-border);
   border-radius: 4px;
 }
 
@@ -34,14 +35,14 @@
   justify-content: space-between;
   gap: 0.6rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-soft);
   flex-shrink: 0;
 }
 
 .cpic-form-header h3 {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: -0.2px;
 }
@@ -53,9 +54,9 @@
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  background: #141414;
-  border: 1px solid #262626;
-  color: #8a8a8a;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-dim);
   cursor: pointer;
   transition: all 0.25s ease;
   flex-shrink: 0;
@@ -67,9 +68,9 @@
 }
 
 .cpic-form-close:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.55);
-  color: #ff7777;
-  background: rgba(255, 85, 85, 0.08);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  background: var(--danger-bg);
   transform: rotate(90deg);
 }
 
@@ -93,14 +94,14 @@
 .cpic-field > label {
   font-size: 0.52rem;
   font-weight: 600;
-  color: #b8b8b8;
+  color: var(--text-muted);
   text-align: left;
   letter-spacing: 0.2px;
   transition: color 0.25s ease;
 }
 
 .cpic-field:focus-within > label {
-  color: #42e642;
+  color: var(--primary);
 }
 
 .cpic-input-wrapper {
@@ -113,7 +114,7 @@
 .cpic-input-icon {
   position: absolute;
   left: 0.42rem;
-  color: #6a6a6a;
+  color: var(--text-faint);
   pointer-events: none;
   width: 11px;
   height: 11px;
@@ -122,7 +123,7 @@
 }
 
 .cpic-field:focus-within .cpic-input-icon {
-  color: #42e642;
+  color: var(--primary);
   transform: scale(1.1);
 }
 
@@ -131,9 +132,9 @@
   width: 100%;
   padding: 0.34rem 0.5rem;
   border-radius: 6px;
-  border: 1.5px solid #262626;
-  background: #0d0d0d;
-  color: #ffffff;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-primary);
   font-size: 0.58rem;
   font-family: inherit;
   line-height: 1.45;
@@ -151,20 +152,20 @@
 }
 
 .cpic-field input::placeholder {
-  color: #555555;
+  color: var(--text-placeholder);
 }
 
 .cpic-field input:hover,
 .cpic-field select:hover {
-  border-color: #3a3a3a;
-  background: #101010;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
 }
 
 .cpic-field input:focus,
 .cpic-field select:focus {
-  border-color: #42e642;
-  background: #101010;
-  box-shadow: 0 0 0 3px rgba(66, 230, 66, 0.15);
+  border-color: var(--primary);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px var(--primary-soft-2);
 }
 
 .cpic-file-input {
@@ -173,9 +174,9 @@
   gap: 0.35rem;
   padding: 0.34rem 0.5rem;
   border-radius: 6px;
-  border: 1.5px dashed #262626;
-  background: #0d0d0d;
-  color: #8a8a8a;
+  border: 1.5px dashed var(--border-mid);
+  background: var(--bg-input);
+  color: var(--text-dim);
   font-size: 0.58rem;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -190,8 +191,8 @@
 }
 
 .cpic-file-input:hover {
-  border-color: rgba(66, 230, 66, 0.5);
-  color: #42e642;
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .cpic-file-input span {
@@ -210,7 +211,7 @@
   gap: 0.35rem;
   justify-content: flex-end;
   padding-top: 0.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-soft);
   flex-shrink: 0;
 }
 
@@ -218,8 +219,8 @@
   padding: 0.32rem 0.7rem;
   border-radius: 6px;
   background: transparent;
-  border: 1.5px solid #262626;
-  color: #b8b8b8;
+  border: 1.5px solid var(--border-mid);
+  color: var(--text-muted);
   font-size: 0.56rem;
   font-weight: 600;
   cursor: pointer;
@@ -229,9 +230,9 @@
 }
 
 .cpic-cancel-btn:hover:not(:disabled) {
-  border-color: rgba(255, 85, 85, 0.5);
-  color: #ff7777;
-  background: rgba(255, 85, 85, 0.08);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  background: var(--danger-bg);
 }
 
 .cpic-submit-btn {
@@ -240,14 +241,14 @@
   gap: 0.24rem;
   padding: 0.32rem 0.75rem;
   border-radius: 6px;
-  background: linear-gradient(135deg, #42e642, #429b42);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
   border: none;
   font-size: 0.56rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 3px 12px rgba(66, 230, 66, 0.25);
+  box-shadow: 0 3px 12px var(--primary-glow);
   white-space: nowrap;
   font-family: inherit;
 }
@@ -259,7 +260,7 @@
 
 .cpic-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(66, 230, 66, 0.45);
+  box-shadow: 0 8px 24px var(--primary-glow-strong);
 }
 
 .cpic-submit-btn:disabled,
