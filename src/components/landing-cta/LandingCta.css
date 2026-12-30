@@ -1,9 +1,12 @@
 .landing-cta {
+  position: relative;
   width: 100%;
   padding: 1.6rem 1.4rem 2.8rem 1.5rem;
+  margin: 0 0 1.5rem 0;
 }
 
 .landing-cta-inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,7 +17,49 @@
   background: var(--surface);
   border: 1px solid var(--primary-border);
   box-shadow: var(--shadow-card);
-  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.landing-cta-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--primary) 50%,
+    transparent 100%
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.landing-cta-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, var(--primary-soft) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, var(--primary-soft) 0%, transparent 45%);
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.landing-cta-inner:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-card), 0 0 44px var(--primary-soft);
+  transform: translateY(-3px);
+}
+
+.landing-cta-inner:hover::after {
+  opacity: 1;
 }
 
 .landing-cta-icon {
@@ -24,10 +69,28 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--primary-soft), transparent);
+  background: linear-gradient(135deg, var(--primary-soft-2), var(--primary-soft));
   border: 1px solid var(--primary-border);
   color: var(--primary);
   box-shadow: 0 0 22px var(--primary-glow);
+  position: relative;
+  z-index: 1;
+  animation: landingCtaPulse 2.6s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.landing-cta-inner:hover .landing-cta-icon {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 0 34px var(--primary-glow-strong);
+}
+
+@keyframes landingCtaPulse {
+  0%, 100% {
+    box-shadow: 0 0 22px var(--primary-glow);
+  }
+  50% {
+    box-shadow: 0 0 32px var(--primary-glow-strong);
+  }
 }
 
 .landing-cta-title {
@@ -36,6 +99,8 @@
   letter-spacing: -0.8px;
   color: var(--text-primary);
   margin: 0.3rem 0 0;
+  position: relative;
+  z-index: 1;
 }
 
 .landing-cta-desc {
@@ -43,6 +108,9 @@
   color: var(--text-muted);
   line-height: 1.65;
   max-width: 460px;
+  position: relative;
+  z-index: 1;
+  margin: 0;
 }
 
 .landing-cta-actions {
@@ -51,30 +119,73 @@
   gap: 0.6rem;
   justify-content: center;
   margin-top: 0.4rem;
+  position: relative;
+  z-index: 1;
 }
 
 .landing-cta-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   padding: 0.62rem 1.15rem;
   border-radius: 9px;
   font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.2px;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.landing-cta-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.landing-cta-btn:hover::before {
+  left: 100%;
+}
+
+.landing-cta-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .landing-cta-btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #000000;
+  border: 1px solid transparent;
   box-shadow: 0 4px 16px var(--primary-glow);
 }
 
 .landing-cta-btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px var(--primary-glow-strong);
+}
+
+.landing-cta-btn-primary:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 4px 16px var(--primary-glow);
 }
 
 .landing-cta-btn-ghost {
@@ -88,17 +199,24 @@
   color: var(--primary);
   border-color: var(--primary-border);
   background: var(--primary-soft);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.landing-cta-btn-ghost:active {
+  transform: translateY(0) scale(0.97);
 }
 
 @media (max-width: 900px) {
   .landing-cta {
     padding: 1.5rem 1.2rem 2.4rem 1.3rem;
+    margin: 0 0 1.2rem 0;
   }
 }
 
 @media (max-width: 768px) {
   .landing-cta {
     padding: 1.3rem 1rem 2.2rem 1.1rem;
+    margin: 0 0 1rem 0;
   }
 
   .landing-cta-inner {
@@ -117,6 +235,7 @@
 @media (max-width: 480px) {
   .landing-cta {
     padding: 1.1rem 0.9rem 2rem 0.9rem;
+    margin: 0 0 0.8rem 0;
   }
 
   .landing-cta-inner {
@@ -134,5 +253,27 @@
   .landing-cta-btn {
     font-size: 0.72rem;
     padding: 0.52rem 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-cta-inner,
+  .landing-cta-inner::after,
+  .landing-cta-icon,
+  .landing-cta-btn,
+  .landing-cta-btn::before {
+    animation: none;
+    transition: none;
+  }
+
+  .landing-cta-btn::before {
+    display: none;
+  }
+
+  .landing-cta-inner:hover,
+  .landing-cta-inner:hover .landing-cta-icon,
+  .landing-cta-btn-primary:hover,
+  .landing-cta-btn-ghost:hover {
+    transform: none;
   }
 }

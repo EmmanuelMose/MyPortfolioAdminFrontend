@@ -1,9 +1,42 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./LandingFooter.css";
 
 const LandingFooter = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const footerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const findScrollParent = (): HTMLElement | null => {
+      let el: HTMLElement | null = footerRef.current?.parentElement || null;
+      while (el) {
+        const style = window.getComputedStyle(el);
+        const overflowY = style.overflowY;
+        if (overflowY === "auto" || overflowY === "scroll") return el;
+        el = el.parentElement;
+      }
+      return null;
+    };
+
+    const scrollParent = findScrollParent();
+    const target: HTMLElement | Window = scrollParent ?? window;
+
+    const onScroll = () => {
+      const y =
+        target instanceof Window ? window.scrollY : (target as HTMLElement).scrollTop;
+      setScrolled(y > 20);
+    };
+
+    onScroll();
+    target.addEventListener("scroll", onScroll, { passive: true });
+    return () => target.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <footer className="landing-footer">
+    <footer
+      ref={footerRef}
+      className={`landing-footer ${scrolled ? "landing-footer-scrolled" : ""}`}
+    >
       <div className="landing-footer-inner">
         <div className="landing-footer-brand">
           <span className="landing-footer-brand-main">Emmanuel Guru</span>
@@ -11,6 +44,11 @@ const LandingFooter = () => {
           <p className="landing-footer-tagline">
             Secure portfolio management built for admins, trusted by visitors.
           </p>
+          <div className="landing-footer-badges">
+            <span className="landing-footer-badge">Invite only</span>
+            <span className="landing-footer-badge">2FA</span>
+            <span className="landing-footer-badge">Audited</span>
+          </div>
         </div>
 
         <div className="landing-footer-col">
@@ -52,6 +90,14 @@ const LandingFooter = () => {
 
       <div className="landing-footer-bottom">
         <p>All rights reserved &copy; EmmanuelMose {new Date().getFullYear()}</p>
+        <div className="landing-footer-bottom-links">
+          <Link to="/login" className="landing-footer-bottom-link">
+            Sign In
+          </Link>
+          <Link to="/register" className="landing-footer-bottom-link">
+            Register
+          </Link>
+        </div>
       </div>
     </footer>
   );

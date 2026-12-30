@@ -1,6 +1,5 @@
 import LandingHeader from "../components/landing-header/LandingHeader";
 import LandingHero from "../components/landing-hero/LandingHero";
-import LandingStats from "../components/landing-stats/LandingStarts";
 import LandingFeatures from "../components/LandingFeatures/LandingFeatures";
 import LandingWorkflow from "../components/landing-workflow/LandingWorkflow";
 import LandingRoles from "../components/landing-roles/LandingRoles";
@@ -14,7 +13,6 @@ const LandingPage = () => {
     <div className="landing-scroll">
       <LandingHeader />
       <LandingHero />
-      <LandingStats />
       <LandingFeatures />
       <LandingWorkflow />
       <LandingRoles />

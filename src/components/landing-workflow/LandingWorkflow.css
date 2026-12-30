@@ -1,6 +1,7 @@
 .landing-workflow {
   width: 100%;
   padding: 2.2rem 1.4rem 2.6rem 1.5rem;
+  margin: 0 0 2.4rem 0;
 }
 
 .landing-workflow .landing-section-head {
@@ -35,14 +36,35 @@
 }
 
 .landing-workflow-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   padding-top: 0.7rem;
 }
 
+.landing-workflow-grid::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: 2.5rem;
+  right: 2.5rem;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--primary-border) 20%,
+    var(--primary-border) 80%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .landing-workflow-step {
   position: relative;
+  z-index: 1;
   padding: 1.4rem 1rem 1.1rem;
   border-radius: 14px;
   background: var(--surface);
@@ -71,6 +93,12 @@
   font-size: 0.72rem;
   font-weight: 800;
   box-shadow: 0 4px 12px var(--primary-glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.landing-workflow-step:hover .landing-workflow-number {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px var(--primary-glow-strong);
 }
 
 .landing-workflow-icon {
@@ -130,10 +158,15 @@
 @media (max-width: 900px) {
   .landing-workflow {
     padding: 2rem 1.2rem 2.4rem 1.3rem;
+    margin: 0 0 2rem 0;
   }
 
   .landing-workflow-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .landing-workflow-grid::before {
+    display: none;
   }
 
   .landing-workflow .landing-section-title {
@@ -144,6 +177,7 @@
 @media (max-width: 768px) {
   .landing-workflow {
     padding: 1.7rem 1rem 2rem 1.1rem;
+    margin: 0 0 1.6rem 0;
   }
 
   .landing-workflow-grid {
@@ -164,6 +198,7 @@
 @media (max-width: 480px) {
   .landing-workflow {
     padding: 1.5rem 0.9rem 1.8rem 0.9rem;
+    margin: 0 0 1.4rem 0;
   }
 
   .landing-workflow-step {
@@ -184,5 +219,23 @@
 
   .landing-workflow .landing-section-desc {
     font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-workflow .landing-section-head,
+  .landing-workflow-step,
+  .landing-workflow-icon,
+  .landing-workflow-number,
+  .landing-workflow-step h3,
+  .landing-workflow-step p {
+    animation: none;
+    transition: none;
+  }
+
+  .landing-workflow-step:hover,
+  .landing-workflow-step:hover .landing-workflow-icon,
+  .landing-workflow-step:hover .landing-workflow-number {
+    transform: none;
   }
 }
