@@ -27,10 +27,10 @@ const Verify2FA = () => {
   }, [user, token, navigate]);
 
   useEffect(() => {
-    if (!tempToken) {
+    if (!tempToken && !(user && token)) {
       navigate("/login", { replace: true });
     }
-  }, [tempToken, navigate]);
+  }, [tempToken, user, token, navigate]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -77,8 +77,6 @@ const Verify2FA = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  if (!tempToken) return null;
-
   const handleVerify = async () => {
     if (!code.trim()) {
       toast.error("Enter the code");
@@ -87,7 +85,7 @@ const Verify2FA = () => {
 
     setVerifying(true);
     try {
-      const response = await verifyTotp({ tempToken, code: code.trim() });
+      const response = await verifyTotp({ tempToken: tempToken as string, code: code.trim() });
       sessionStorage.removeItem("tempToken");
       login(response.user, response.token);
       if (response.message) toast.success(response.message);
@@ -103,6 +101,8 @@ const Verify2FA = () => {
   const isRecovery = method === "recovery";
   const maxLen = isRecovery ? 8 : 6;
   const canSubmit = !verifying && (isRecovery ? code.length >= 6 : code.length === 6);
+
+  if (!tempToken) return null;
 
   return (
     <div className="v2fa-page" ref={pageRef} tabIndex={0}>
