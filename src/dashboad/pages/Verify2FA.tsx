@@ -1,20 +1,12 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import {
-  ShieldCheck,
-  Mail,
-  MessageCircle,
-  Smartphone,
-  ArrowLeft,
-  KeyRound,
-  Loader2,
-} from "lucide-react";
-import { verifyTotp, sendEmailOtp, sendWhatsAppOtp, verifyOtp } from "../../Features/auth/auth";
+import { ShieldCheck, KeyRound, ArrowLeft, Loader2 } from "lucide-react";
+import { verifyTotp } from "../../Features/auth/auth";
 import { useAuth } from "../../context/AuthContext";
 import "./Verify2FA.css";
 
-type Method = "totp" | "recovery" | "email" | "whatsapp";
+type Method = "totp" | "recovery";
 
 const Verify2FA = () => {
   const navigate = useNavigate();
@@ -23,7 +15,6 @@ const Verify2FA = () => {
 
   const [method, setMethod] = useState<Method>("totp");
   const [code, setCode] = useState("");
-  const [sending, setSending] = useState(false);
   const [verifying, setVerifying] = useState(false);
 
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -34,6 +25,12 @@ const Verify2FA = () => {
       navigate("/dashboard", { replace: true });
     }
   }, [user, token, navigate]);
+
+  useEffect(() => {
+    if (!tempToken) {
+      navigate("/login", { replace: true });
+    }
+  }, [tempToken, navigate]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -80,16 +77,7 @@ const Verify2FA = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  if (!tempToken) {
-    navigate("/login", { replace: true });
-    return null;
-  }
-
-  const finishLogin = (response: any) => {
-    sessionStorage.removeItem("tempToken");
-    login(response.user, response.token);
-    toast.success(response.message || "Welcome back");
-  };
+  if (!tempToken) return null;
 
   const handleVerify = async () => {
     if (!code.trim()) {
@@ -99,42 +87,16 @@ const Verify2FA = () => {
 
     setVerifying(true);
     try {
-      if (method === "totp" || method === "recovery") {
-        const response = await verifyTotp({ tempToken, code: code.trim() });
-        finishLogin(response);
-      } else {
-        const response = await verifyOtp({
-          tempToken,
-          code: code.trim(),
-          channel: method,
-        });
-        finishLogin(response);
-      }
+      const response = await verifyTotp({ tempToken, code: code.trim() });
+      sessionStorage.removeItem("tempToken");
+      login(response.user, response.token);
+      if (response.message) toast.success(response.message);
+      else toast.success("Welcome back");
+      navigate("/dashboard", { replace: true });
     } catch (err: any) {
       const message = err?.response?.data?.message || "Invalid code";
       toast.error(message);
       setVerifying(false);
-    }
-  };
-
-  const handleSendOtp = async (channel: "email" | "whatsapp") => {
-    setSending(true);
-    try {
-      if (channel === "email") {
-        await sendEmailOtp({ tempToken });
-      } else {
-        await sendWhatsAppOtp({ tempToken });
-      }
-      setMethod(channel);
-      setCode("");
-      toast.success(
-        channel === "email" ? "OTP sent to your email" : "OTP sent via WhatsApp"
-      );
-    } catch (err: any) {
-      const message = err?.response?.data?.message || "Failed to send OTP";
-      toast.error(message);
-    } finally {
-      setSending(false);
     }
   };
 
@@ -163,7 +125,7 @@ const Verify2FA = () => {
 
         <h2>Two-Factor Verification</h2>
         <p className="v2fa-subtitle">
-          Confirm your identity with an authenticator code, a recovery code, or a one-time code.
+          Confirm your identity with an authenticator code or one of your saved recovery codes.
         </p>
 
         <div className="v2fa-tabs" role="tablist">
@@ -177,7 +139,7 @@ const Verify2FA = () => {
               setCode("");
             }}
           >
-            <Smartphone size={14} />
+            <ShieldCheck size={14} />
             Authenticator
           </button>
           <button
@@ -193,43 +155,11 @@ const Verify2FA = () => {
             <KeyRound size={14} />
             Recovery
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={method === "email"}
-            className={`v2fa-tab ${method === "email" ? "active" : ""}`}
-            onClick={() => handleSendOtp("email")}
-            disabled={sending}
-          >
-            {sending && method !== "email" ? (
-              <Loader2 size={14} className="v2fa-spin" />
-            ) : (
-              <Mail size={14} />
-            )}
-            Email
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={method === "whatsapp"}
-            className={`v2fa-tab ${method === "whatsapp" ? "active" : ""}`}
-            onClick={() => handleSendOtp("whatsapp")}
-            disabled={sending}
-          >
-            {sending && method !== "whatsapp" ? (
-              <Loader2 size={14} className="v2fa-spin" />
-            ) : (
-              <MessageCircle size={14} />
-            )}
-            WhatsApp
-          </button>
         </div>
 
         <label className="v2fa-label" htmlFor="v2fa-code">
           {method === "totp" && "Enter the 6-digit code from your authenticator app"}
           {method === "recovery" && "Enter one of your saved recovery codes"}
-          {method === "email" && "Enter the 6-digit code sent to your email"}
-          {method === "whatsapp" && "Enter the 6-digit code sent to your WhatsApp"}
         </label>
 
         <input
@@ -268,17 +198,6 @@ const Verify2FA = () => {
             "Verify & Continue"
           )}
         </button>
-
-        {(method === "email" || method === "whatsapp") && (
-          <button
-            type="button"
-            className="v2fa-resend"
-            onClick={() => handleSendOtp(method as "email" | "whatsapp")}
-            disabled={sending}
-          >
-            {sending ? "Sending..." : "Resend code"}
-          </button>
-        )}
 
         {isRecovery && (
           <p className="v2fa-recovery-note">

@@ -11,44 +11,8 @@ export const loginWithTotpOnly = async (data: { code: string }) => {
   return response.data;
 };
 
-export const sendOtpForTotpLogin = async (data: {
-  tempToken: string;
-  channel: "email" | "whatsapp";
-}) => {
-  const response = await axios.post(`${ApiDomain}/auth/login-totp-only/send-otp`, data);
-  return response.data;
-};
-
-export const verifyOtpForTotpLogin = async (data: {
-  tempToken: string;
-  code: string;
-  channel: "email" | "whatsapp";
-}) => {
-  const response = await axios.post(`${ApiDomain}/auth/login-totp-only/verify-otp`, data);
-  return response.data;
-};
-
 export const verifyTotp = async (data: { tempToken: string; code: string }) => {
   const response = await axios.post(`${ApiDomain}/auth/verify-totp`, data);
-  return response.data;
-};
-
-export const sendEmailOtp = async (data: { tempToken: string }) => {
-  const response = await axios.post(`${ApiDomain}/auth/send-email-otp`, data);
-  return response.data;
-};
-
-export const sendWhatsAppOtp = async (data: { tempToken: string }) => {
-  const response = await axios.post(`${ApiDomain}/auth/send-whatsapp-otp`, data);
-  return response.data;
-};
-
-export const verifyOtp = async (data: {
-  tempToken: string;
-  code: string;
-  channel: "email" | "whatsapp";
-}) => {
-  const response = await axios.post(`${ApiDomain}/auth/verify-otp`, data);
   return response.data;
 };
 

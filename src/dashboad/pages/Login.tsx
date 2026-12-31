@@ -2,12 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import {
-  loginUser,
-  loginWithTotpOnly,
-  sendOtpForTotpLogin,
-  verifyOtpForTotpLogin,
-} from "../../Features/auth/auth";
+import { loginUser, loginWithTotpOnly } from "../../Features/auth/auth";
 import { useAuth } from "../../context/AuthContext";
 import {
   Eye,
@@ -16,14 +11,12 @@ import {
   Lock,
   ArrowLeft,
   ShieldCheck,
-  MessageCircle,
   Loader2,
 } from "lucide-react";
 import loginHero from "../../assets/images/login-hero.jpg";
 import "./Login.css";
 
 type LoginForm = { email: string; password: string };
-type TotpStep = "code" | "channel" | "otp";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -33,11 +26,6 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   const [totpCode, setTotpCode] = useState("");
-  const [totpTempToken, setTotpTempToken] = useState<string>("");
-  const [totpStep, setTotpStep] = useState<TotpStep>("code");
-  const [otpChannel, setOtpChannel] = useState<"email" | "whatsapp">("email");
-  const [otpCode, setOtpCode] = useState("");
-  const [sending, setSending] = useState(false);
   const pageRef = useRef<HTMLDivElement | null>(null);
 
   const {
@@ -92,9 +80,6 @@ const Login = () => {
 
   const resetTotpFlow = () => {
     setTotpCode("");
-    setTotpTempToken("");
-    setTotpStep("code");
-    setOtpCode("");
   };
 
   const onSubmit = async (data: LoginForm) => {
@@ -133,55 +118,11 @@ const Login = () => {
     setLoading(true);
     try {
       const response = await loginWithTotpOnly({ code: totpCode.trim() });
-      if (response.requiresOtp) {
-        setTotpTempToken(response.tempToken);
-        setTotpStep("channel");
-        toast.success(response.message || "Code verified. Choose a channel.");
-        return;
-      }
       login(response.user, response.token);
       toast.success("Welcome back");
       navigate("/dashboard", { replace: true });
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Invalid code");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const chooseChannel = async (channel: "email" | "whatsapp") => {
-    setSending(true);
-    try {
-      await sendOtpForTotpLogin({ tempToken: totpTempToken, channel });
-      setOtpChannel(channel);
-      setTotpStep("otp");
-      setOtpCode("");
-      toast.success(channel === "email" ? "OTP sent to your email" : "OTP sent via WhatsApp");
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to send OTP");
-    } finally {
-      setSending(false);
-    }
-  };
-
-  const submitOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (otpCode.length !== 6) {
-      toast.error("Enter the 6-digit code");
-      return;
-    }
-    setLoading(true);
-    try {
-      const response = await verifyOtpForTotpLogin({
-        tempToken: totpTempToken,
-        code: otpCode,
-        channel: otpChannel,
-      });
-      login(response.user, response.token);
-      toast.success("Welcome back");
-      navigate("/dashboard", { replace: true });
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Invalid or expired OTP");
     } finally {
       setLoading(false);
     }
@@ -304,7 +245,7 @@ const Login = () => {
                 }}
               >
                 <ShieldCheck size={13} />
-                Forgot password? Sign in with authenticator
+                Sign in with authenticator
               </button>
 
               <p className="login-register">
@@ -313,7 +254,7 @@ const Login = () => {
             </form>
           )}
 
-          {mode === "totp" && totpStep === "code" && (
+          {mode === "totp" && (
             <form onSubmit={submitTotpCode} className="login-form" noValidate>
               <div className="login-form-group">
                 <label htmlFor="totp">Authenticator or Recovery Code</label>
@@ -332,7 +273,7 @@ const Login = () => {
                   />
                 </div>
                 <span className="login-hint-text">
-                  You will then receive a second code on email or WhatsApp to finish signing in.
+                  Enter the code from your authenticator app, or use a saved recovery code.
                 </span>
               </div>
 
@@ -357,107 +298,6 @@ const Login = () => {
               >
                 <ArrowLeft size={13} />
                 Back to password login
-              </button>
-            </form>
-          )}
-
-          {mode === "totp" && totpStep === "channel" && (
-            <div className="login-form" style={{ gap: "0.7rem" }}>
-              <p className="login-channel-text">
-                Choose where to receive your second code
-              </p>
-
-              <button
-                type="button"
-                className="btn-primary"
-                disabled={sending}
-                onClick={() => chooseChannel("email")}
-              >
-                {sending ? (
-                  <Loader2 size={14} className="login-spin" />
-                ) : (
-                  <Mail size={14} />
-                )}
-                {sending ? "Sending..." : "Send code to Email"}
-              </button>
-
-              <button
-                type="button"
-                className="btn-primary"
-                disabled={sending}
-                onClick={() => chooseChannel("whatsapp")}
-              >
-                {sending ? (
-                  <Loader2 size={14} className="login-spin" />
-                ) : (
-                  <MessageCircle size={14} />
-                )}
-                {sending ? "Sending..." : "Send code via WhatsApp"}
-              </button>
-
-              <button
-                type="button"
-                className="login-alt-btn"
-                onClick={() => {
-                  resetTotpFlow();
-                  setMode("password");
-                }}
-              >
-                <ArrowLeft size={13} />
-                Cancel
-              </button>
-            </div>
-          )}
-
-          {mode === "totp" && totpStep === "otp" && (
-            <form onSubmit={submitOtp} className="login-form" noValidate>
-              <div className="login-form-group">
-                <label htmlFor="otp">
-                  {otpChannel === "email"
-                    ? "Enter the code sent to your email"
-                    : "Enter the code sent to your WhatsApp"}
-                </label>
-                <div className="login-input-wrapper">
-                  <Lock className="login-input-icon" size={14} />
-                  <input
-                    type="text"
-                    id="otp"
-                    inputMode="numeric"
-                    maxLength={6}
-                    autoComplete="one-time-code"
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
-                    placeholder="______"
-                    className="login-otp-input"
-                  />
-                </div>
-                <span className="login-hint-text">
-                  The code expires in 5 minutes.
-                </span>
-              </div>
-
-              <button
-                type="submit"
-                className="btn-primary"
-                disabled={loading || otpCode.length !== 6}
-              >
-                {loading ? (
-                  <>
-                    <Loader2 size={14} className="login-spin" />
-                    Verifying...
-                  </>
-                ) : (
-                  "Verify & Sign In"
-                )}
-              </button>
-
-              <button
-                type="button"
-                className="login-alt-btn"
-                onClick={() => chooseChannel(otpChannel)}
-                disabled={sending}
-              >
-                {sending ? "Sending..." : "Resend code"}
               </button>
             </form>
           )}

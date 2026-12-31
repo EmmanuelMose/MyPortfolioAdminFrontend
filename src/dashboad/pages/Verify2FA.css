@@ -224,38 +224,6 @@
   cursor: not-allowed;
 }
 
-.v2fa-resend {
-  width: 100%;
-  margin-top: 0.6rem;
-  padding: 0.55rem 1rem;
-  border-radius: 9px;
-  background: transparent;
-  border: 1.5px solid var(--border-mid);
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  font-family: inherit;
-}
-
-.v2fa-resend:hover:not(:disabled) {
-  border-color: var(--primary-border);
-  color: var(--primary);
-  background: var(--primary-soft);
-  transform: translateY(-1px);
-}
-
-.v2fa-resend:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-.v2fa-resend:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .v2fa-recovery-note {
   margin-top: 0.85rem;
   font-size: 0.72rem;
