@@ -17,6 +17,20 @@
   color: var(--primary);
   text-transform: uppercase;
   margin-bottom: 0.4rem;
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.landing-faq .landing-section-kicker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
 }
 
 .landing-faq .landing-section-title {
@@ -46,16 +60,17 @@
   background: var(--surface);
   border: 1px solid var(--surface-border);
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease, transform 0.3s ease;
 }
 
 .landing-faq-item:hover {
   border-color: var(--primary-border);
+  transform: translateY(-1px);
 }
 
 .landing-faq-item-open {
   border-color: var(--primary-border);
-  box-shadow: var(--shadow-stats);
+  box-shadow: var(--shadow-stats), 0 0 24px var(--primary-soft);
 }
 
 .landing-faq-q {
@@ -195,5 +210,9 @@
   .landing-faq-a {
     animation: none;
     transition: none;
+  }
+
+  .landing-faq-item:hover {
+    transform: none;
   }
 }

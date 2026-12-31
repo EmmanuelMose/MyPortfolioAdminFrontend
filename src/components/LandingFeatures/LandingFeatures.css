@@ -17,6 +17,20 @@
   color: var(--primary);
   text-transform: uppercase;
   margin-bottom: 0.4rem;
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.landing-section-kicker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
 }
 
 .landing-section-title {
@@ -77,7 +91,7 @@
 .landing-feature:hover {
   transform: translateY(-5px);
   border-color: var(--primary-border);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), 0 0 28px var(--primary-soft);
 }
 
 .landing-feature:hover::before {

@@ -12,6 +12,7 @@
   color: var(--text-primary);
   font-family: "Inter", sans-serif;
   transition: background 0.35s ease, color 0.35s ease;
+  scroll-padding-top: 80px;
 }
 
 .landing-scroll::-webkit-scrollbar {

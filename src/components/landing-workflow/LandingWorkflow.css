@@ -17,6 +17,20 @@
   color: var(--primary);
   text-transform: uppercase;
   margin-bottom: 0.4rem;
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.landing-workflow .landing-section-kicker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
 }
 
 .landing-workflow .landing-section-title {
@@ -75,7 +89,7 @@
 .landing-workflow-step:hover {
   transform: translateY(-4px);
   border-color: var(--primary-border);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), 0 0 24px var(--primary-soft);
 }
 
 .landing-workflow-number {
@@ -97,7 +111,7 @@
 }
 
 .landing-workflow-step:hover .landing-workflow-number {
-  transform: scale(1.08);
+  transform: scale(1.12) rotate(-6deg);
   box-shadow: 0 6px 18px var(--primary-glow-strong);
 }
 

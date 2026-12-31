@@ -69,6 +69,16 @@
   pointer-events: none;
   opacity: 0.9;
   transition: opacity 0.35s ease;
+  animation: landingHeroGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes landingHeroGlow {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .landing-hero-content {
@@ -118,12 +128,7 @@
   left: -100%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.65),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
   animation: landingBadgeShine 3.2s ease-in-out infinite;
   pointer-events: none;
 }
@@ -233,11 +238,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem;
   margin-top: 0.4rem;
   width: 100%;
-  align-self: center;
   animation: landingFadeInUp 0.6s ease 0.24s both;
 }
 
@@ -277,12 +281,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
   transition: left 0.6s ease;
   pointer-events: none;
 }
@@ -326,6 +325,16 @@
 .landing-hero-note-sep {
   color: var(--primary);
   font-weight: 700;
+  animation: landingPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes landingPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .landing-hero-stats {
@@ -361,7 +370,7 @@
 }
 
 .landing-hero-stat:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .landing-hero-stat-value {
@@ -370,11 +379,13 @@
   color: var(--primary);
   letter-spacing: -0.4px;
   text-shadow: 0 0 14px var(--primary-glow);
-  transition: text-shadow 0.3s ease;
+  transition: text-shadow 0.3s ease, transform 0.3s ease;
+  display: inline-block;
 }
 
 .landing-hero-stat:hover .landing-hero-stat-value {
   text-shadow: 0 0 22px var(--primary-glow-strong);
+  transform: scale(1.05);
 }
 
 .landing-hero-stat-label {
@@ -506,19 +517,11 @@
   }
 
   .landing-hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.92) 0%,
-      rgba(0, 0, 0, 0.82) 100%
-    );
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.82) 100%);
   }
 
   [data-theme="light"] .landing-hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0.88) 100%
-    );
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.88) 100%);
   }
 
   .landing-hero-content {
@@ -733,12 +736,14 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-hero,
   .landing-hero-bg,
+  .landing-hero-glow,
   .landing-badge,
   .landing-badge::before,
   .landing-title,
   .landing-description,
   .landing-hero-actions,
   .landing-hero-note,
+  .landing-hero-note-sep,
   .landing-hero-btn,
   .landing-hero-stats {
     animation: none;

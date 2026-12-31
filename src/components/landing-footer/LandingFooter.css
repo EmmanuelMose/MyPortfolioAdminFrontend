@@ -20,12 +20,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--primary) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, var(--primary) 50%, transparent 100%);
   opacity: 0.6;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -83,6 +78,11 @@
   text-shadow: 0 0 12px var(--primary-glow-strong);
   letter-spacing: -0.3px;
   line-height: 1.2;
+  transition: text-shadow 0.3s ease;
+}
+
+.landing-footer-brand:hover .landing-footer-brand-accent {
+  text-shadow: 0 0 22px var(--primary-glow-strong);
 }
 
 .landing-footer-tagline {
@@ -118,7 +118,7 @@
 }
 
 .landing-footer-badge:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   background: var(--primary-soft-2);
   box-shadow: 0 0 14px var(--primary-glow);
 }
@@ -150,6 +150,11 @@
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--primary), transparent);
+  transition: width 0.3s ease;
+}
+
+.landing-footer-col:hover .landing-footer-col-title::after {
+  width: 40px;
 }
 
 .landing-footer-link {
@@ -205,10 +210,20 @@
   background: var(--primary);
   box-shadow: 0 0 8px var(--primary-glow-strong);
   flex-shrink: 0;
+  animation: landingPulse 2.4s ease-in-out infinite;
 }
 
 .landing-footer-note:hover {
   color: var(--text-secondary);
+}
+
+@keyframes landingPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .landing-footer-bottom {
@@ -379,13 +394,21 @@
   .landing-footer-link,
   .landing-footer-badge,
   .landing-footer-note,
+  .landing-footer-note::before,
   .landing-footer::before,
   .landing-footer::after,
-  .landing-footer-bottom {
+  .landing-footer-bottom,
+  .landing-footer-col-title::after,
+  .landing-footer-brand-accent {
     transition: none;
+    animation: none;
   }
 
   .landing-footer-link:hover {
+    transform: none;
+  }
+
+  .landing-footer-badge:hover {
     transform: none;
   }
 }
